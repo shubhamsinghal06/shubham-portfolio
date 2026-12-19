@@ -30,7 +30,7 @@ class GothamNavbar extends StatelessWidget {
           // Bat logo
           Icon(Icons.bathtub_rounded, color: AppColors.batYellow),
           const SizedBox(width: 8),
-          Text('GOTHAM.DEV', style: AppTextStyles.accent()),
+          Text('SHUBHAM.DEV', style: AppTextStyles.accent()),
           const Spacer(),
           if (!isMobile) ...[
             _NavItem('ABOUT', () => onNavigate('about')),

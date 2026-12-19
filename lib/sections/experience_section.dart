@@ -38,7 +38,7 @@ class ExperienceSection extends StatelessWidget {
                     isLast: i == PortfolioData.experiences.length - 1,
                   ),
                 );
-              }).toList(),
+              }),
             ],
           ),
         ),
@@ -55,6 +55,7 @@ class _ExperienceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isMobile = MediaQuery.of(context).size.width < 700;
+
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -130,31 +131,74 @@ class _ExperienceCard extends StatelessWidget {
                         ],
                       ),
                     const SizedBox(height: 6),
-                    Row(
-                      children: [
-                        const LottieBox(
-                          assetPath: 'assets/lottie/calendar.json',
-                          width: 15,
-                          height: 15,
-                        ),
-                        const SizedBox(width: 6),
-                        Text(exp.period, style: AppTextStyles.muted()),
-                        const SizedBox(width: 16),
-                        const LottieBox(
-                          assetPath: 'assets/lottie/map-pin.json',
-                          width: 15,
-                          height: 15,
-                        ),
-                        const SizedBox(width: 6),
-                        Flexible(
-                          child: Text(
-                            exp.location,
-                            style: AppTextStyles.muted(),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
+
+                    // ── Period + Location: 2-line stack on narrow, single row on wide ──
+                    Builder(
+                      builder: (context) {
+                        final screenW = MediaQuery.of(context).size.width;
+                        final narrow = screenW < 500;
+
+                        Widget periodRow() => Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const LottieBox(
+                              assetPath: 'assets/lottie/calendar.json',
+                              width: 15,
+                              height: 15,
+                            ),
+                            const SizedBox(width: 6),
+                            Flexible(
+                              child: Text(
+                                exp.period,
+                                style: AppTextStyles.muted(),
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 1,
+                              ),
+                            ),
+                          ],
+                        );
+
+                        Widget locationRow() => Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const LottieBox(
+                              assetPath: 'assets/lottie/map-pin.json',
+                              width: 15,
+                              height: 15,
+                            ),
+                            const SizedBox(width: 6),
+                            Flexible(
+                              child: Text(
+                                exp.location,
+                                style: AppTextStyles.muted(),
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 1,
+                              ),
+                            ),
+                          ],
+                        );
+
+                        if (narrow) {
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              periodRow(),
+                              const SizedBox(height: 4),
+                              locationRow(),
+                            ],
+                          );
+                        }
+
+                        return Row(
+                          children: [
+                            Flexible(child: periodRow()),
+                            const SizedBox(width: 16),
+                            Flexible(child: locationRow()),
+                          ],
+                        );
+                      },
                     ),
+
                     const SizedBox(height: 14),
                     ...exp.achievements.map(
                       (a) => Padding(

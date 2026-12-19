@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -7,10 +9,33 @@ import '../widgets/bat_particles.dart';
 import '../widgets/lottie_box.dart';
 import '../widgets/rain_effect.dart';
 
-class HeroSection extends StatelessWidget {
+class HeroSection extends StatefulWidget {
   final VoidCallback onExplore;
 
   const HeroSection({super.key, required this.onExplore});
+
+  @override
+  State<HeroSection> createState() => _HeroSectionState();
+}
+
+class _HeroSectionState extends State<HeroSection>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _batController;
+
+  @override
+  void initState() {
+    super.initState();
+    _batController = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 7),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _batController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,24 +56,8 @@ class HeroSection extends StatelessWidget {
               ),
             ),
           ),
-          // Rain
           const Positioned.fill(child: RainEffect(dropCount: 60)),
-          // Bat particles
           const Positioned.fill(child: BatParticles(count: 14)),
-          // Bat signal Lottie
-          // Positioned(
-          //   top: 40,
-          //   right: isMobile ? -40 : 40,
-          //   child: Opacity(
-          //     opacity: 0.35,
-          //     child: LottieBox(
-          //       assetPath: 'assets/lottie/bat_signal.json',
-          //       width: isMobile ? 260 : 460,
-          //       height: isMobile ? 260 : 460,
-          //     ),
-          //   ),
-          // ),
-          // Content
           Center(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -76,15 +85,6 @@ class HeroSection extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Transform.rotate(
-                        angle: 30 * (3.141592653589793 / 180),
-                        child: LottieBox(
-                          assetPath: 'assets/lottie/bat_morph_white.json',
-                          width: isMobile ? 40 : 140,
-                          height: isMobile ? 40 : 140,
-                        ),
-                      ),
-                      SizedBox(width: isMobile ? 8 : 16),
                       Flexible(
                         child: Text(
                           PortfolioData.name,
@@ -122,7 +122,7 @@ class HeroSection extends StatelessWidget {
                       _BatButton(
                         label: 'EXPLORE THE BATCAVE',
                         filled: true,
-                        onTap: onExplore,
+                        onTap: widget.onExplore,
                       ),
                       _BatButton(
                         label: 'SIGNAL THE BAT',
@@ -134,6 +134,63 @@ class HeroSection extends StatelessWidget {
                     ],
                   ),
                 ],
+              ),
+            ),
+          ),
+          // Flying bat overlay:
+          // diagonal bottom-left -> top-right with smooth wave, low opacity
+          Positioned.fill(
+            child: IgnorePointer(
+              child: AnimatedBuilder(
+                animation: _batController,
+                builder: (context, child) {
+                  final t = _batController.value; // 0..1
+                  final screenW = MediaQuery.of(context).size.width;
+                  final screenH = isMobile ? 700.0 : 820.0;
+                  final batHeight = isMobile ? 70.0 : 110.0;
+
+                  // Diagonal travel: start off bottom-left, exit off top-right
+                  final startX = -batHeight;
+                  final endX = screenW + batHeight;
+                  final startY = screenH + batHeight * -5.5;
+                  final endY = -batHeight * 3.5;
+
+                  final x = startX + (endX - startX) * t;
+                  final y = startY + (endY - startY) * t;
+
+                  // Smooth perpendicular wave along the diagonal path
+                  // (perpendicular to the travel direction so it bobs
+                  // sideways across the path, not fighting the diagonal).
+                  final wave = math.sin(t * math.pi * 2 * 2) * 45;
+                  final dx = endX - startX;
+                  final dy = endY - startY;
+                  final len = math.sqrt(dx * dx + dy * dy);
+                  // Unit normal to the path
+                  final nx = -dy / len;
+                  final ny = dx / len;
+
+                  final batX = x + nx * wave - batHeight / 2;
+                  final batY = y + ny * wave - batHeight / 2 - 240;
+
+                  // Fade in/out at edges of the sweep, capped at low opacity
+                  final opacity =
+                      (math.sin(t * math.pi)).clamp(0.0, 1.0) * 0.35;
+
+                  return Opacity(
+                    opacity: opacity,
+                    child: Transform.translate(
+                      offset: Offset(batX, batY),
+                      child: Transform.rotate(
+                        angle: 0.45,
+                        child: LottieBox(
+                          assetPath: 'assets/lottie/bat_morph_white.json',
+                          width: batHeight,
+                          height: batHeight,
+                        ),
+                      ),
+                    ),
+                  );
+                },
               ),
             ),
           ),

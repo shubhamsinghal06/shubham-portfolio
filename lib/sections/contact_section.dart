@@ -12,6 +12,9 @@ class ContactSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    final cols = width > 700 ? 2 : 1;
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 80),
       color: const Color(0xFF0D1220),
@@ -27,20 +30,11 @@ class ContactSection extends StatelessWidget {
                   subtitle: 'Have a mission? Light up the sky.',
                 ),
               ),
-              // RevealOnScroll(
-              //   child: LottieBox(
-              //     assetPath: 'assets/lottie/bat_power.json',
-              //     width: 300,
-              //     height: 300,
-              //   ),
-              // ),
-              const SizedBox(height: 15.0),
+              const SizedBox(height: 15),
               RevealOnScroll(
-                child: Wrap(
-                  spacing: 20,
-                  runSpacing: 20,
-                  alignment: WrapAlignment.center,
-                  children: [
+                child: _ContactGrid(
+                  columns: cols,
+                  tiles: [
                     _ContactTile(
                       icon: 'mail',
                       label: 'EMAIL',
@@ -76,6 +70,47 @@ class ContactSection extends StatelessWidget {
   }
 }
 
+/// Row-based grid: tiles share equal width per row, auto-wrap to next row.
+class _ContactGrid extends StatelessWidget {
+  final int columns;
+  final List<Widget> tiles;
+  const _ContactGrid({required this.columns, required this.tiles});
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = <Widget>[];
+    for (var i = 0; i < tiles.length; i += columns) {
+      final slice = tiles.sublist(
+        i,
+        (i + columns).clamp(0, tiles.length),
+      );
+      final padded = List<Widget?>.from(slice);
+      while (padded.length < columns) {
+        padded.add(null);
+      }
+      rows.add(
+        Padding(
+          padding: const EdgeInsets.only(bottom: 20),
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var c = 0; c < padded.length; c++) ...[
+                  Expanded(
+                    child: padded[c] ?? const SizedBox(),
+                  ),
+                  if (c != padded.length - 1) const SizedBox(width: 20),
+                ],
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+    return Column(children: rows);
+  }
+}
+
 class _ContactTile extends StatefulWidget {
   final String icon;
   final String label;
@@ -104,7 +139,7 @@ class _ContactTileState extends State<_ContactTile> {
         onTap: () => launchUrl(Uri.parse(widget.url)),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
-          width: 260,
+          // ✅ No fixed width — fills its Expanded slot from _ContactGrid
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: AppColors.cardSurface,
@@ -116,11 +151,11 @@ class _ContactTileState extends State<_ContactTile> {
             ),
             boxShadow: _hovered
                 ? [
-                    BoxShadow(
-                      color: AppColors.batYellow.withOpacity(0.3),
-                      blurRadius: 20,
-                    ),
-                  ]
+              BoxShadow(
+                color: AppColors.batYellow.withOpacity(0.3),
+                blurRadius: 20,
+              ),
+            ]
                 : null,
           ),
           child: Row(
@@ -134,6 +169,7 @@ class _ContactTileState extends State<_ContactTile> {
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
                       widget.label,

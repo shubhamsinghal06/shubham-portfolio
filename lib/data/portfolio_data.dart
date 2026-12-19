@@ -116,48 +116,90 @@ class PortfolioData {
       description: 'Designed UI components & WebView-based flows for in-app credit applications and purchases. Shipped as Android SDK, CocoaPods SDK & Swift Package Manager SDK.',
       tags: ['Android SDK', 'CocoaPods', 'SPM', 'FinTech'],
       highlight: 'Millions in new revenue',
+      links: [
+        ProjectLink('Android SDK', 'https://github.com/shubhamsinghal06'),
+        ProjectLink('CocoaPods', 'https://github.com/shubhamsinghal06'),
+        ProjectLink('Swift Package', 'https://github.com/shubhamsinghal06'),
+      ],
     ),
     Project(
       name: 'HTH GeoBlue',
       description: 'Optimized for inclusive use — from finding doctors to submitting claims. Built a native Okta Flutter plugin enabling secure global healthcare services. Full TalkBack & VoiceOver support.',
       tags: ['Flutter', 'Okta Plugin', 'Accessibility', 'Healthcare'],
       highlight: 'Global healthcare at scale',
+      links: [
+        ProjectLink(
+          'apps.apple',
+          'https://apps.apple.com/us/app/bcbs-global-solutions/id500753535',
+        ),
+      ],
     ),
     Project(
       name: 'Bread Financial',
       description: 'Banking app providing payment solutions & credit cards for 400+ brands. Integrated FraudNet SDK, screen recordings, Crashlytics, and brand-specific theming.',
       tags: ['iOS', 'Android', 'FinTech', 'FraudNet', 'Crashlytics'],
       highlight: '400+ brands served',
+      links: [
+        ProjectLink(
+          'play.google',
+          'https://play.google.com/store/apps/details?id=com.lonoperationsllc.breadmobile&hl=en_IN',
+        ),
+      ],
     ),
     Project(
       name: 'Republic of Chicken',
       description: 'Integrated Google Maps with polylines for real-time delivery tracking. Razorpay & Paytm payments. WooCommerce serverless backend for fast, scalable performance.',
       tags: ['Flutter', 'Google Maps', 'Razorpay', 'WooCommerce'],
       highlight: 'Real-time delivery tracking',
+      links: [
+        ProjectLink(
+          'web site',
+          'https://fisheyedesign.in/republic-of-chicken/',
+        ),
+      ],
     ),
     Project(
       name: 'Flowly App',
       description: 'Relaxation training app with Unity modules for immersive experiences. GraphQL APIs for real-time data flow.',
       tags: ['Flutter', 'Unity', 'GraphQL'],
       highlight: 'Immersive Unity modules',
+      links: [
+        ProjectLink(
+          'apps.apple',
+          'https://apps.apple.com/us/app/flowly-relaxation-training/id1485955236',
+        ),
+      ],
     ),
     Project(
       name: 'Shadow Book App',
       description: 'Rifle inventory app for Army personnel. CSV creator, PDF generator, custom themes, local DB migration, light & dark modes.',
       tags: ['Flutter', 'SQLite', 'PDF', 'Defense'],
       highlight: 'Mission-critical inventory',
+      links: [
+        ProjectLink(
+          'apps.apple',
+          'https://apps.apple.com/tr/app/shadow-book-enterprise/id1536476052',
+        ),
+      ],
     ),
     Project(
       name: 'Base Classes Package',
       description: 'Published reusable widget package on pub.dev — easy integration for widget creation.',
       tags: ['pub.dev', 'Flutter', 'Open Source'],
       highlight: 'Open source on pub.dev',
+      links: [ProjectLink('pub.dev', 'https://pub.dev/packages/base_classes')],
     ),
     Project(
       name: 'SkWids',
       description: 'Maintained & enhanced Android app with custom bundle library (local assets, MP3s, images, SQLite). Integrated haptic feedback.',
       tags: ['Android', 'SQLite', 'Haptics'],
       highlight: 'Custom bundle library',
+      links: [
+        ProjectLink(
+          'play.google',
+          'https://play.google.com/store/apps/details?id=com.southwestern.skwids.kids',
+        ),
+      ],
     ),
   ];
 
@@ -304,12 +346,24 @@ class Project {
   final String description;
   final List<String> tags;
   final String highlight;
+  final List<ProjectLink> links;
+
   const Project({
     required this.name,
     required this.description,
     required this.tags,
     required this.highlight,
+    this.links = const [],
   });
+
+  bool get hasLink => links.isNotEmpty;
+  String? get primaryUrl => links.isEmpty ? null : links.first.url;
+}
+
+class ProjectLink {
+  final String label;
+  final String url;
+  const ProjectLink(this.label, this.url);
 }
 
 class Experience {

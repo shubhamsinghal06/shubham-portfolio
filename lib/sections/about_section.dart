@@ -144,7 +144,13 @@ class _DomainChip extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 10),
-          Text(label, style: AppTextStyles.body().copyWith(fontSize: 14)),
+          Flexible(
+            child: Text(
+              label,
+              style: AppTextStyles.body().copyWith(fontSize: 14),
+              softWrap: true,
+            ),
+          ),
         ],
       ),
     );
