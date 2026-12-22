@@ -25,18 +25,10 @@ class _PortfolioPageState extends State<PortfolioPage> {
   final _scrollController = ScrollController();
   final _scrollContentKey = GlobalKey();
 
+  // Use the same labels as the navigation menu so section titles, menu
+  // entries and navigation identifiers cannot drift apart.
   final _keys = <String, GlobalKey>{
-    for (final label in [
-      'About',
-      'Experience',
-      'Projects',
-      'Skills',
-      'Achievements',
-      'Education',
-      'Certifications',
-      'Contact',
-    ])
-      label: GlobalKey(),
+    for (final label in PortfolioHeader.items) label: GlobalKey(),
   };
 
   void _navigate(String label) {
@@ -126,18 +118,17 @@ class _PortfolioPageState extends State<PortfolioPage> {
                               PortfolioSection(
                                 headingKey: _keys['Projects'],
                                 number: '03',
-                                title: 'Selected work',
-                                subtitle: 'Products, platforms and SDKs I have helped build.',
+                                title: 'Projects',
                                 child: ProjectsSection(onOpen: _open),
                               ),
                               PortfolioSection(
                                 headingKey: _keys['Skills'],
                                 number: '04',
-                                title: 'Skills & tools',
+                                title: 'Skills',
                                 child: SkillsSection(),
                               ),
                               PortfolioSection(
-                                headingKey: _keys['Achievements'],
+                                headingKey: _keys['Recognition'],
                                 number: '05',
                                 title: 'Recognition',
                                 child: RecognitionSection(),
@@ -157,7 +148,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
                               PortfolioSection(
                                 headingKey: _keys['Contact'],
                                 number: '08',
-                                title: 'Get in touch',
+                                title: 'Contact',
                                 child: ContactSection(onOpen: _open),
                               ),
                               const SizedBox(height: 42),
