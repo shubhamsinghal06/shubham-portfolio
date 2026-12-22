@@ -9,86 +9,105 @@ class ProjectsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-    children: PortfolioData.projects.asMap().entries.map((entry) {
-      final project = entry.value;
+    children: PortfolioData.projects.map((project) {
       return Container(
         width: double.infinity,
-        margin: const EdgeInsets.only(bottom: 12),
-        padding: const EdgeInsets.all(18),
+        margin: const EdgeInsets.only(bottom: 10),
         decoration: BoxDecoration(
           color: Colors.white,
           border: Border.all(color: AppColors.line),
           borderRadius: BorderRadius.circular(8),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Text(
-                    project.name,
-                    softWrap: true,
-                    style: const TextStyle(
-                      color: AppColors.ink,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  (entry.key + 1).toString().padLeft(2, '0'),
-                  style: const TextStyle(color: AppColors.muted, fontSize: 11),
-                ),
-              ],
+        child: ExpansionTile(
+          leading: Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: const Color(0xFFF7F8FA),
+              borderRadius: BorderRadius.circular(7),
             ),
-            const SizedBox(height: 8),
-            Text(
-              project.description,
-              style: const TextStyle(
-                color: AppColors.muted,
-                fontSize: 13,
-                height: 1.65,
+            child: const Icon(
+              Icons.apps_rounded,
+              color: AppColors.accent,
+              size: 19,
+            ),
+          ),
+          title: Text(
+            project.name,
+            style: const TextStyle(
+              color: AppColors.ink,
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          subtitle: Text(
+            project.description,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: AppColors.muted,
+              fontSize: 11,
+              height: 1.4,
+            ),
+          ),
+          tilePadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+          childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          iconColor: AppColors.accent,
+          collapsedIconColor: AppColors.muted,
+          children: [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                project.description,
+                style: const TextStyle(
+                  color: AppColors.muted,
+                  fontSize: 13,
+                  height: 1.6,
+                ),
               ),
             ),
             const SizedBox(height: 12),
-            Wrap(
-              spacing: 7,
-              runSpacing: 7,
-              children: project.tags
-                  .map((tag) => TagChip(tag, compact: true))
-                  .toList(),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Wrap(
+                spacing: 7,
+                runSpacing: 7,
+                children: project.tags
+                    .map((tag) => TagChip(tag, compact: true))
+                    .toList(),
+              ),
             ),
             const SizedBox(height: 12),
-            Wrap(
-              spacing: 12,
-              runSpacing: 8,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                Text(
-                  project.highlight,
-                  style: const TextStyle(
-                    color: AppColors.accent,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Wrap(
+                spacing: 12,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    project.highlight,
+                    style: const TextStyle(
+                      color: AppColors.accent,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                ),
-                ...project.links.map(
-                  (link) => InkWell(
-                    onTap: () => onOpen(link.url),
-                    child: Text(
-                      link.label,
-                      style: const TextStyle(
-                        color: AppColors.ink,
-                        fontSize: 12,
-                        decoration: TextDecoration.underline,
+                  ...project.links.map(
+                    (link) => InkWell(
+                      onTap: () => onOpen(link.url),
+                      child: Text(
+                        link.label,
+                        style: const TextStyle(
+                          color: AppColors.ink,
+                          fontSize: 12,
+                          decoration: TextDecoration.underline,
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         ),
