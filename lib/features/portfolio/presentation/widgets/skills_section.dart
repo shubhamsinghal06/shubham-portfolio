@@ -76,7 +76,7 @@ class SkillsSection extends StatelessWidget {
         ),
         child: ExpansionTile(
           tilePadding: const EdgeInsets.symmetric(horizontal: 12),
-          childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+          childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
           title: const Text(
             'Explore all skills',
             style: TextStyle(
@@ -91,28 +91,38 @@ class SkillsSection extends StatelessWidget {
           ),
           iconColor: AppColors.accent,
           collapsedIconColor: AppColors.muted,
-          children: _additionalGroups.map((group) {
-            return Padding(
-              padding: const EdgeInsets.only(top: 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    group.title,
-                    style: const TextStyle(
-                      color: AppColors.ink,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                    ),
+          children: _additionalGroups.asMap().entries.map((entry) {
+            final index = entry.key;
+            final group = entry.value;
+
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (index > 0)
+                  const Divider(height: 1, color: AppColors.line),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        group.title,
+                        style: const TextStyle(
+                          color: AppColors.ink,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 7,
+                        runSpacing: 7,
+                        children: group.skills.map(_buildChip).toList(),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 7,
-                    runSpacing: 7,
-                    children: group.skills.map(_buildChip).toList(),
-                  ),
-                ],
-              ),
+                ),
+              ],
             );
           }).toList(),
         ),
