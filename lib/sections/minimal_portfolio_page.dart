@@ -40,47 +40,60 @@ class _MinimalPortfolioPageState extends State<MinimalPortfolioPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: _C.paper,
-      body: Column(
-        children: [
-          _Header(onNavigate: _navigate),
-          Expanded(
-            child: SelectionArea(
-              child: SingleChildScrollView(
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 920),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 34),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          _Hero(onNavigate: _navigate, onOpen: _open),
-                          const SizedBox(height: 30),
-                          _Section(key: _keys['About'], number: '01', title: 'About', child: _About()),
-                          _Section(key: _keys['Experience'], number: '02', title: 'Experience', child: _Experience()),
-                          _Section(key: _keys['Projects'], number: '03', title: 'Selected work', subtitle: 'Products, platforms and SDKs I have helped build.', child: _Projects(onOpen: _open)),
-                          _Section(key: _keys['Skills'], number: '04', title: 'Skills & tools', child: _Skills()),
-                          _Section(key: _keys['Achievements'], number: '05', title: 'Recognition', child: _Awards()),
-                          _Section(key: _keys['Education'], number: '06', title: 'Education', child: _Education()),
-                          _Section(key: _keys['Certifications'], number: '07', title: 'Certifications', child: _Certifications()),
-                          _Section(key: _keys['Contact'], number: '08', title: 'Get in touch', child: _Contact(onOpen: _open)),
-                          const SizedBox(height: 42),
-                          const Divider(color: _C.line),
-                          const SizedBox(height: 16),
-                          Text(
-                            '© ' + DateTime.now().year.toString() + ' Shubham Singhal',
-                            style: const TextStyle(color: _C.muted, fontSize: 12),
+      body: LayoutBuilder(
+        builder: (context, constraints) => InteractiveViewer(
+          minScale: 0.8,
+          maxScale: 2.5,
+          scaleEnabled: true,
+          panEnabled: true,
+          clipBehavior: Clip.hardEdge,
+          child: SizedBox(
+            width: constraints.maxWidth,
+            height: constraints.maxHeight,
+            child: Column(
+              children: [
+                _Header(onNavigate: _navigate),
+                Expanded(
+                  child: SelectionArea(
+                    child: SingleChildScrollView(
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 920),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 34),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                _Hero(onNavigate: _navigate, onOpen: _open),
+                                const SizedBox(height: 30),
+                                _Section(key: _keys['About'], number: '01', title: 'About', child: _About()),
+                                _Section(key: _keys['Experience'], number: '02', title: 'Experience', child: _Experience()),
+                                _Section(key: _keys['Projects'], number: '03', title: 'Selected work', subtitle: 'Products, platforms and SDKs I have helped build.', child: _Projects(onOpen: _open)),
+                                _Section(key: _keys['Skills'], number: '04', title: 'Skills & tools', child: _Skills()),
+                                _Section(key: _keys['Achievements'], number: '05', title: 'Recognition', child: _Awards()),
+                                _Section(key: _keys['Education'], number: '06', title: 'Education', child: _Education()),
+                                _Section(key: _keys['Certifications'], number: '07', title: 'Certifications', child: _Certifications()),
+                                _Section(key: _keys['Contact'], number: '08', title: 'Get in touch', child: _Contact(onOpen: _open)),
+                                const SizedBox(height: 42),
+                                const Divider(color: _C.line),
+                                const SizedBox(height: 16),
+                                Text(
+                                  '© ' + DateTime.now().year.toString() + ' Shubham Singhal',
+                                  style: const TextStyle(color: _C.muted, fontSize: 12),
+                                ),
+                                const SizedBox(height: 20),
+                              ],
+                            ),
                           ),
-                          const SizedBox(height: 20),
-                        ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
+              ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
@@ -206,11 +219,23 @@ class _Section extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(top: number == '01' ? 24 : 36, bottom: 14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Text(number, style: const TextStyle(color: _C.accent, fontSize: 12, fontWeight: FontWeight.w700)),
-          const SizedBox(width: 13),
-          Text(title, style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: _C.ink, fontWeight: FontWeight.w800, letterSpacing: -1)),
-        ]),
+        Wrap(
+          spacing: 13,
+          runSpacing: 4,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(number, style: const TextStyle(color: _C.accent, fontSize: 12, fontWeight: FontWeight.w700)),
+            Text(
+              title,
+              softWrap: true,
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                color: _C.ink,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -1,
+              ),
+            ),
+          ],
+        ),
         if (subtitle != null) ...[
           const SizedBox(height: 7),
           Text(subtitle!, style: const TextStyle(color: _C.muted, height: 1.6)),
