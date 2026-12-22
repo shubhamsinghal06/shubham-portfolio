@@ -32,7 +32,7 @@ class _RevealOnScrollState extends State<RevealOnScroll> {
         duration: const Duration(milliseconds: 550),
         curve: Curves.easeOutCubic,
         child: AnimatedSlide(
-          offset: _isVisible ? Offset.zero : const Offset(0, 0.045),
+          offset: _isVisible ? Offset.zero : const Offset(0, 0.012),
           duration: const Duration(milliseconds: 550),
           curve: Curves.easeOutCubic,
           child: widget.child,
