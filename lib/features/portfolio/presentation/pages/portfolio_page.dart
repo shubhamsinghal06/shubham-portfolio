@@ -12,6 +12,7 @@ import '../widgets/portfolio_header.dart';
 import '../widgets/portfolio_section.dart';
 import '../widgets/projects_section.dart';
 import '../widgets/recognition_section.dart';
+import '../widgets/reveal_on_scroll.dart';
 import '../widgets/skills_section.dart';
 
 class PortfolioPage extends StatefulWidget {
@@ -106,53 +107,77 @@ class _PortfolioPageState extends State<PortfolioPage> {
                             children: [
                               HeroSection(onNavigate: _navigate, onOpen: _open),
                               const SizedBox(height: 30),
-                              PortfolioSection(
-                                headingKey: _keys['About'],
-                                number: '01',
-                                title: 'About',
-                                child: AboutSection(),
+                              RevealOnScroll(
+                                id: 'about',
+                                child: PortfolioSection(
+                                  headingKey: _keys['About'],
+                                  number: '01',
+                                  title: 'About',
+                                  child: AboutSection(),
+                                ),
                               ),
-                              PortfolioSection(
-                                headingKey: _keys['Experience'],
-                                number: '02',
-                                title: 'Experience',
-                                child: ExperienceSection(),
+                              RevealOnScroll(
+                                id: 'experience',
+                                child: PortfolioSection(
+                                  headingKey: _keys['Experience'],
+                                  number: '02',
+                                  title: 'Experience',
+                                  child: ExperienceSection(),
+                                ),
                               ),
-                              PortfolioSection(
-                                headingKey: _keys['Projects'],
-                                number: '03',
-                                title: 'Projects',
-                                child: ProjectsSection(onOpen: _open),
+                              RevealOnScroll(
+                                id: 'projects',
+                                child: PortfolioSection(
+                                  headingKey: _keys['Projects'],
+                                  number: '03',
+                                  title: 'Projects',
+                                  child: ProjectsSection(onOpen: _open),
+                                ),
                               ),
-                              PortfolioSection(
-                                headingKey: _keys['Skills'],
-                                number: '04',
-                                title: 'Skills',
-                                child: SkillsSection(),
+                              RevealOnScroll(
+                                id: 'skills',
+                                child: PortfolioSection(
+                                  headingKey: _keys['Skills'],
+                                  number: '04',
+                                  title: 'Skills',
+                                  child: SkillsSection(),
+                                ),
                               ),
-                              PortfolioSection(
-                                headingKey: _keys['Recognition'],
-                                number: '05',
-                                title: 'Recognition',
-                                child: RecognitionSection(),
+                              RevealOnScroll(
+                                id: 'recognition',
+                                child: PortfolioSection(
+                                  headingKey: _keys['Recognition'],
+                                  number: '05',
+                                  title: 'Recognition',
+                                  child: RecognitionSection(),
+                                ),
                               ),
-                              PortfolioSection(
-                                headingKey: _keys['Education'],
-                                number: '06',
-                                title: 'Education',
-                                child: EducationSection(),
+                              RevealOnScroll(
+                                id: 'education',
+                                child: PortfolioSection(
+                                  headingKey: _keys['Education'],
+                                  number: '06',
+                                  title: 'Education',
+                                  child: EducationSection(),
+                                ),
                               ),
-                              PortfolioSection(
-                                headingKey: _keys['Certifications'],
-                                number: '07',
-                                title: 'Certifications',
-                                child: CertificationsSection(),
+                              RevealOnScroll(
+                                id: 'certifications',
+                                child: PortfolioSection(
+                                  headingKey: _keys['Certifications'],
+                                  number: '07',
+                                  title: 'Certifications',
+                                  child: CertificationsSection(),
+                                ),
                               ),
-                              PortfolioSection(
-                                headingKey: _keys['Contact'],
-                                number: '08',
-                                title: 'Contact',
-                                child: ContactSection(onOpen: _open),
+                              RevealOnScroll(
+                                id: 'contact',
+                                child: PortfolioSection(
+                                  headingKey: _keys['Contact'],
+                                  number: '08',
+                                  title: 'Contact',
+                                  child: ContactSection(onOpen: _open),
+                                ),
                               ),
                               const SizedBox(height: 42),
                               const Divider(color: AppColors.line),
