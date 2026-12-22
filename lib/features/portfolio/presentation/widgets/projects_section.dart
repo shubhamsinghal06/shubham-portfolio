@@ -12,7 +12,7 @@ class ProjectsSection extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
       final width = constraints.maxWidth;
-      final columns = width >= 900 ? 3 : width >= 560 ? 2 : 1;
+      final columns = width >= 900 ? 3 : width >= 360 ? 2 : 1;
 
       return GridView.builder(
         shrinkWrap: true,
@@ -22,7 +22,7 @@ class ProjectsSection extends StatelessWidget {
           crossAxisCount: columns,
           crossAxisSpacing: 14,
           mainAxisSpacing: 14,
-          childAspectRatio: columns == 1 ? 2.15 : 1.48,
+          childAspectRatio: columns == 1 ? 2.15 : width < 560 ? 1.05 : 1.4,
         ),
         itemBuilder: (context, index) {
           final project = PortfolioData.projects[index];
