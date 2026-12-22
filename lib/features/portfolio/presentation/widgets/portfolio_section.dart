@@ -20,7 +20,7 @@ class PortfolioSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(top: number == '01' ? 24 : 0, bottom: 14),
+      padding: EdgeInsets.zero,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -44,7 +44,7 @@ class PortfolioSection extends StatelessWidget {
                   borderRadius: BorderRadius.circular(7),
                 ),
                 child: Text(
-                  number,
+                  "★",
                   style: const TextStyle(
                     color: AppColors.accent,
                     fontSize: 12,
