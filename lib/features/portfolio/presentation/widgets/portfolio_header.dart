@@ -4,12 +4,16 @@ import '../../../../core/theme/app_colors.dart';
 class PortfolioHeader extends StatelessWidget {
   const PortfolioHeader({super.key, required this.onNavigate});
   final ValueChanged<String> onNavigate;
+
+  // The shared section labels used by both desktop and mobile navigation.
   static const items = [
     'About',
     'Experience',
     'Projects',
     'Skills',
-    'Achievements',
+    'Recognition',
+    'Education',
+    'Certifications',
     'Contact',
   ];
 
