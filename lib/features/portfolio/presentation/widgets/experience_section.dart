@@ -15,8 +15,12 @@ class ExperienceSection extends StatelessWidget {
 
       return Padding(
         padding: EdgeInsets.only(bottom: isLast ? 0 : 25),
-        child: IntrinsicHeight(
-          child: Row(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final timelineTop = constraints.maxWidth < 600 ? 16.0 : 7.0;
+
+            return IntrinsicHeight(
+              child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SizedBox(
@@ -26,7 +30,7 @@ class ExperienceSection extends StatelessWidget {
                   children: [
                     Positioned(
                       left: 4,
-                      top: 14,
+                      top: timelineTop,
                       bottom: isLast ? null : -25,
                       child: Container(
                         width: 1.5,
@@ -36,7 +40,7 @@ class ExperienceSection extends StatelessWidget {
                     ),
                     Positioned(
                       left: 0,
-                      top: 9,
+                      top: timelineTop,
                       child: Container(
                         width: 10,
                         height: 10,
@@ -155,8 +159,10 @@ class ExperienceSection extends StatelessWidget {
                   ],
                 ),
               ),
-            ],
-          ),
+              ],
+            ),
+          );
+          },
         ),
       );
     }).toList(),
