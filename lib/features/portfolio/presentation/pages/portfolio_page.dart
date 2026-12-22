@@ -61,7 +61,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
     final destination = targetOffset.clamp(
       position.minScrollExtent,
       position.maxScrollExtent,
-    );
+    ).toDouble();
 
     _scrollController.animateTo(
       destination,
