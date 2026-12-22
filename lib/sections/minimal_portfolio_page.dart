@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/portfolio_data.dart';
@@ -241,10 +242,214 @@ class _Experience extends StatelessWidget {
         Container(margin: const EdgeInsets.only(top: 7), width: 9, height: 9, decoration: BoxDecoration(color: _C.accent, borderRadius: BorderRadius.circular(2))),
         const SizedBox(width: 15),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Wrap(spacing: 10, runSpacing: 4, children: [
-            Text(job.role, style: const TextStyle(color: _C.ink, fontSize: 16, fontWeight: FontWeight.w700)),
-            Text(job.period, style: const TextStyle(color: _C.muted, fontSize: 12)),
+          Wrap(
+            spacing: 10,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(job.role, style: const TextStyle(color: _C.ink, fontSize: 16, fontWeight: FontWeight.w700)),
+              Text(job.period, style: const TextStyle(color: _C.muted, fontSize: 12)),
+              TextButton.icon(
+                onPressed: () async {
+                  final paragraph = job.achievements
+                      .map((item) => item.trim().replaceAll(RegExp(r'[.!?]+
+          const SizedBox(height: 5),
+          Text(job.company + ' · ' + job.location, style: const TextStyle(color: _C.accent, fontSize: 12, fontWeight: FontWeight.w600)),
+          const SizedBox(height: 10),
+          ...job.achievements.map((item) => Padding(
+            padding: const EdgeInsets.only(bottom: 7),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Text('—  ', style: TextStyle(color: _C.muted)),
+              Expanded(child: Text(item, style: const TextStyle(color: _C.muted, fontSize: 13, height: 1.6))),
+            ]),
+          )),
+        ])),
+      ]),
+    )).toList(),
+  );
+}
+
+class _Projects extends StatelessWidget {
+  const _Projects({required this.onOpen});
+  final ValueChanged<String> onOpen;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: PortfolioData.projects.asMap().entries.map((entry) {
+      final project = entry.value;
+      return Container(
+        width: double.infinity,
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(color: Colors.white, border: Border.all(color: _C.line), borderRadius: BorderRadius.circular(8)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Expanded(child: Text(project.name, style: const TextStyle(color: _C.ink, fontSize: 15, fontWeight: FontWeight.w700))),
+            Text((entry.key + 1).toString().padLeft(2, '0'), style: const TextStyle(color: _C.muted, fontSize: 11)),
           ]),
+          const SizedBox(height: 8),
+          Text(project.description, style: const TextStyle(color: _C.muted, fontSize: 13, height: 1.65)),
+          const SizedBox(height: 12),
+          Wrap(spacing: 7, runSpacing: 7, children: project.tags.map((tag) => _Tag(tag, compact: true)).toList()),
+          const SizedBox(height: 12),
+          Wrap(spacing: 12, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            Text(project.highlight, style: const TextStyle(color: _C.accent, fontSize: 12, fontWeight: FontWeight.w700)),
+            ...project.links.map((link) => InkWell(
+              onTap: () => onOpen(link.url),
+              child: Text(link.label, style: const TextStyle(color: _C.ink, fontSize: 12, decoration: TextDecoration.underline)),
+            )),
+          ]),
+        ]),
+      );
+    }).toList(),
+  );
+}
+
+class _Skills extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, constraints) {
+    final columns = constraints.maxWidth > 640 ? 2 : 1;
+    final width = (constraints.maxWidth - (columns - 1) * 12) / columns;
+    return Wrap(spacing: 12, runSpacing: 12, children: PortfolioData.skills.map((group) => SizedBox(
+      width: width,
+      child: Container(
+        padding: const EdgeInsets.all(15),
+        decoration: BoxDecoration(color: Colors.white, border: Border.all(color: _C.line), borderRadius: BorderRadius.circular(7)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(group.title, style: const TextStyle(color: _C.ink, fontSize: 13, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 8),
+          Text(group.skills.join('  ·  '), style: const TextStyle(color: _C.muted, fontSize: 12, height: 1.7)),
+        ]),
+      ),
+    )).toList());
+  });
+}
+
+class _Awards extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Column(children: PortfolioData.awards.map((award) => Padding(
+    padding: const EdgeInsets.only(bottom: 17),
+    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const Icon(Icons.verified_outlined, color: _C.accent, size: 19),
+      const SizedBox(width: 12),
+      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(award.title, style: const TextStyle(color: _C.ink, fontWeight: FontWeight.w700, fontSize: 14)),
+        const SizedBox(height: 4),
+        Text(award.description, style: const TextStyle(color: _C.muted, height: 1.6, fontSize: 13)),
+      ])),
+    ]),
+  )).toList());
+}
+
+class _Education extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Column(children: PortfolioData.education.map((item) => Padding(
+    padding: const EdgeInsets.only(bottom: 16),
+    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const Icon(Icons.school_outlined, color: _C.accent, size: 19),
+      const SizedBox(width: 12),
+      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(item.degree, style: const TextStyle(color: _C.ink, fontSize: 14, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 4),
+        Text(item.institution, style: const TextStyle(color: _C.muted, fontSize: 13)),
+        const SizedBox(height: 3),
+        Text(item.detail, style: const TextStyle(color: _C.muted, fontSize: 12)),
+      ])),
+    ]),
+  )).toList());
+}
+
+class _Certifications extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Wrap(
+    spacing: 8,
+    runSpacing: 8,
+    children: PortfolioData.certifications.map((item) => _Tag(item)).toList(),
+  );
+}
+
+class _Contact extends StatelessWidget {
+  const _Contact({required this.onOpen});
+  final ValueChanged<String> onOpen;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.all(21),
+    decoration: BoxDecoration(color: _C.soft, borderRadius: BorderRadius.circular(9)),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const Text('Have a product to build or a problem to solve?', style: TextStyle(color: _C.ink, fontSize: 19, fontWeight: FontWeight.w700, height: 1.35)),
+      const SizedBox(height: 8),
+      const Text('I would be happy to connect and talk about mobile engineering, product development or collaboration.', style: TextStyle(color: _C.muted, height: 1.65, fontSize: 13)),
+      const SizedBox(height: 16),
+      Wrap(spacing: 9, runSpacing: 9, children: [
+        FilledButton.icon(
+          onPressed: () => onOpen('mailto:' + PortfolioData.email),
+          icon: const Icon(Icons.mail_outline, size: 17),
+          label: Text(PortfolioData.email),
+          style: FilledButton.styleFrom(backgroundColor: _C.ink, foregroundColor: Colors.white),
+        ),
+        OutlinedButton(onPressed: () => onOpen(PortfolioData.linkedin), child: const Text('LinkedIn')),
+        OutlinedButton(onPressed: () => onOpen(PortfolioData.github), child: const Text('GitHub')),
+      ]),
+      const SizedBox(height: 12),
+      Text(PortfolioData.phone + ' · ' + PortfolioData.location, style: const TextStyle(color: _C.muted, fontSize: 12)),
+    ]),
+  );
+}
+
+class _Tag extends StatelessWidget {
+  const _Tag(this.label, {this.compact = false});
+  final String label;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: EdgeInsets.symmetric(horizontal: compact ? 9 : 11, vertical: compact ? 5 : 7),
+    decoration: BoxDecoration(color: _C.soft, borderRadius: BorderRadius.circular(5)),
+    child: Text(label, style: TextStyle(color: _C.muted, fontSize: compact ? 10 : 11, fontWeight: FontWeight.w500)),
+  );
+}
+
+class _Link extends StatelessWidget {
+  const _Link(this.label, this.onTap);
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+    onTap: onTap,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Text(label, style: const TextStyle(color: _C.muted, fontSize: 12, decoration: TextDecoration.underline)),
+    ),
+  );
+}
+), ''))
+                      .where((item) => item.isNotEmpty)
+                      .join('. ') + '.';
+                  await Clipboard.setData(ClipboardData(text: paragraph));
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Experience achievements copied'),
+                        duration: Duration(seconds: 2),
+                      ),
+                    );
+                  }
+                },
+                icon: const Icon(Icons.copy_rounded, size: 14),
+                label: const Text('Copy achievements'),
+                style: TextButton.styleFrom(
+                  foregroundColor: _C.accent,
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  textStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+                ),
+              ),
+            ],
+          ),
           const SizedBox(height: 5),
           Text(job.company + ' · ' + job.location, style: const TextStyle(color: _C.accent, fontSize: 12, fontWeight: FontWeight.w600)),
           const SizedBox(height: 10),
