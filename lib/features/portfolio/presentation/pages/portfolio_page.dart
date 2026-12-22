@@ -38,8 +38,8 @@ class _PortfolioPageState extends State<PortfolioPage> {
       return;
     }
 
-    // Navigate to each section's divider (or the first section heading) so
-    // the heading remains comfortably visible below it. Measuring within the
+    // Navigate to each section's divider so the heading remains comfortably
+    // visible below it. Measuring within the
     // scroll content avoids ensureVisible issues with browser pinch-zoom.
     final targetObject = target.findRenderObject();
     final contentObject = contentContext.findRenderObject();
