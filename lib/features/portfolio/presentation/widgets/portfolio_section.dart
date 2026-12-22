@@ -28,7 +28,12 @@ class PortfolioSection extends StatelessWidget {
         children: [
           if (!isFirstSection) ...[
             const SizedBox(height: 28),
-            const Divider(height: 1, thickness: 1, color: AppColors.line),
+            Divider(
+              key: headingKey,
+              height: 1,
+              thickness: 1,
+              color: AppColors.line,
+            ),
             const SizedBox(height: 28),
           ],
           Row(
@@ -56,7 +61,7 @@ class PortfolioSection extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  key: headingKey,
+                  key: isFirstSection ? headingKey : null,
                   softWrap: true,
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     color: AppColors.ink,
