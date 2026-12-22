@@ -54,7 +54,7 @@ class _MinimalPortfolioPageState extends State<MinimalPortfolioPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           _Hero(onNavigate: _navigate, onOpen: _open),
-                          const SizedBox(height: 62),
+                          const SizedBox(height: 30),
                           _Section(key: _keys['About'], number: '01', title: 'About', child: _About()),
                           _Section(key: _keys['Experience'], number: '02', title: 'Experience', child: _Experience()),
                           _Section(key: _keys['Projects'], number: '03', title: 'Selected work', subtitle: 'Products, platforms and SDKs I have helped build.', child: _Projects(onOpen: _open)),
@@ -203,7 +203,7 @@ class _Section extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top: 48, bottom: 20),
+      padding: EdgeInsets.only(top: number == '01' ? 24 : 36, bottom: 14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Text(number, style: const TextStyle(color: _C.accent, fontSize: 12, fontWeight: FontWeight.w700)),
@@ -214,7 +214,7 @@ class _Section extends StatelessWidget {
           const SizedBox(height: 7),
           Text(subtitle!, style: const TextStyle(color: _C.muted, height: 1.6)),
         ],
-        const SizedBox(height: 22),
+        const SizedBox(height: 16),
         child,
       ]),
     );
