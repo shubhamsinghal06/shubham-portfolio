@@ -19,32 +19,50 @@ class PortfolioSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isFirstSection = number == '01';
+
     return Padding(
-      padding: EdgeInsets.only(top: number == '01' ? 24 : 36, bottom: 14),
+      padding: EdgeInsets.only(top: isFirstSection ? 24 : 0, bottom: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Wrap(
-            spacing: 13,
-            runSpacing: 4,
-            crossAxisAlignment: WrapCrossAlignment.center,
+          if (!isFirstSection) ...[
+            const SizedBox(height: 28),
+            const Divider(height: 1, thickness: 1, color: AppColors.line),
+            const SizedBox(height: 28),
+          ],
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Text(
-                number,
-                style: const TextStyle(
-                  color: AppColors.accent,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
+              Container(
+                width: 36,
+                height: 36,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  border: Border.all(color: AppColors.line, width: 1),
+                  borderRadius: BorderRadius.circular(7),
+                ),
+                child: Text(
+                  number,
+                  style: const TextStyle(
+                    color: AppColors.accent,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.3,
+                  ),
                 ),
               ),
-              Text(
-                title,
-                key: headingKey,
-                softWrap: true,
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  color: AppColors.ink,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -1,
+              const SizedBox(width: 13),
+              Expanded(
+                child: Text(
+                  title,
+                  key: headingKey,
+                  softWrap: true,
+                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    color: AppColors.ink,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -1,
+                  ),
                 ),
               ),
             ],
