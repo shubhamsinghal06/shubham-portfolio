@@ -506,7 +506,8 @@ class _Experience extends StatelessWidget {
                               fontSize: 12,
                             ),
                           ),
-                          TextButton.icon(
+                          IconButton(
+                            tooltip: 'Copy achievements',
                             onPressed: () async {
                               final paragraph = job.achievements
                                   .map((item) => item.trim())
@@ -526,21 +527,14 @@ class _Experience extends StatelessWidget {
                                 );
                               }
                             },
-                            icon: const Icon(Icons.copy_rounded, size: 14),
-                            label: const Text('Copy achievements'),
-                            style: TextButton.styleFrom(
-                              foregroundColor: _C.accent,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 4,
-                              ),
-                              minimumSize: Size.zero,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                              textStyle: const TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                              ),
+                            icon: const Icon(Icons.copy_rounded, size: 16),
+                            color: _C.accent,
+                            padding: const EdgeInsets.all(4),
+                            constraints: const BoxConstraints(
+                              minWidth: 28,
+                              minHeight: 28,
                             ),
+                            visualDensity: VisualDensity.compact,
                           ),
                         ],
                       ),
@@ -560,10 +554,17 @@ class _Experience extends StatelessWidget {
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text(
-                                '—  ',
-                                style: TextStyle(color: _C.muted),
+                              const Padding(
+                                padding: EdgeInsets.only(top: 1),
+                                child: Text(
+                                  '•',
+                                  style: TextStyle(
+                                    color: _C.accent,
+                                    fontSize: 14,
+                                  ),
+                                ),
                               ),
+                              const SizedBox(width: 9),
                               Expanded(
                                 child: Text(
                                   item,
