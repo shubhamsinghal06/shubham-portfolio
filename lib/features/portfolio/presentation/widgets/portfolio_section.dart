@@ -19,23 +19,19 @@ class PortfolioSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isFirstSection = number == '01';
-
     return Padding(
-      padding: EdgeInsets.only(top: isFirstSection ? 24 : 0, bottom: 14),
+      padding: EdgeInsets.only(top: number == '01' ? 24 : 0, bottom: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (!isFirstSection) ...[
-            const SizedBox(height: 28),
-            Divider(
-              key: headingKey,
-              height: 1,
-              thickness: 1,
-              color: AppColors.line,
-            ),
-            const SizedBox(height: 28),
-          ],
+          const SizedBox(height: 28),
+          Divider(
+            key: headingKey,
+            height: 1,
+            thickness: 1,
+            color: AppColors.line,
+          ),
+          const SizedBox(height: 28),
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -61,7 +57,6 @@ class PortfolioSection extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  key: isFirstSection ? headingKey : null,
                   softWrap: true,
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     color: AppColors.ink,
