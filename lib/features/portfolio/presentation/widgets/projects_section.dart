@@ -23,11 +23,11 @@ class ProjectsSection extends StatelessWidget {
           crossAxisSpacing: 14,
           mainAxisSpacing: 14,
           childAspectRatio: columns == 1
-              ? 2.15
+              ? 2.0
               : width < 560
-              ? 1.05
+              ? 0.9
               : width >= 900
-              ? 1.65
+              ? 2.0
               : 1.4,
         ),
         itemBuilder: (context, index) {
@@ -210,7 +210,7 @@ class _ProjectCard extends StatelessWidget {
           border: Border.all(color: AppColors.line),
           borderRadius: BorderRadius.circular(14),
         ),
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -237,7 +237,7 @@ class _ProjectCard extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 10),
             Text(
               project.name,
               maxLines: 1,
@@ -248,20 +248,18 @@ class _ProjectCard extends StatelessWidget {
                 fontWeight: FontWeight.w800,
               ),
             ),
-            const SizedBox(height: 7),
-            Expanded(
-              child: Text(
-                project.description,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: AppColors.muted,
-                  fontSize: 12,
-                  height: 1.5,
-                ),
+            const SizedBox(height: 6),
+            Text(
+              project.description,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: AppColors.muted,
+                fontSize: 12,
+                height: 1.4,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
             Text(
               project.highlight,
               maxLines: 1,
