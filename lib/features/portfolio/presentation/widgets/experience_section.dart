@@ -28,24 +28,17 @@ class ExperienceSection extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Wrap(
-                        spacing: 10,
-                        runSpacing: 6,
-                        crossAxisAlignment: WrapCrossAlignment.center,
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          Text(
-                            job.role,
-                            style: const TextStyle(
-                              color: AppColors.ink,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          Text(
-                            job.period,
-                            style: const TextStyle(
-                              color: AppColors.muted,
-                              fontSize: 12,
+                          Expanded(
+                            child: Text(
+                              job.role,
+                              style: const TextStyle(
+                                color: AppColors.ink,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
                           IconButton(
@@ -79,6 +72,14 @@ class ExperienceSection extends StatelessWidget {
                             visualDensity: VisualDensity.compact,
                           ),
                         ],
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        job.period,
+                        style: const TextStyle(
+                          color: AppColors.muted,
+                          fontSize: 12,
+                        ),
                       ),
                       const SizedBox(height: 5),
                       Text(
