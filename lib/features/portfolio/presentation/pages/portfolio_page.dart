@@ -43,7 +43,8 @@ class _PortfolioPageState extends State<PortfolioPage> {
         target,
         duration: const Duration(milliseconds: 420),
         curve: Curves.easeOutCubic,
-        alignment: 0.03,
+        // Keep section headings comfortably below the top edge on phones.
+        alignment: MediaQuery.sizeOf(context).width < 650 ? 0.12 : 0.03,
       );
     }
   }
