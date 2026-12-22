@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../../../core/theme/app_colors.dart';
 import '../../data/portfolio_data.dart';
 import '../../domain/entities/portfolio_entities.dart';
@@ -12,7 +13,7 @@ class ProjectsSection extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
       final width = constraints.maxWidth;
-      final columns = width >= 900 ? 3 : width >= 360 ? 2 : 1;
+      final columns = width >= 900 ? 3 : 2;
 
       return GridView.builder(
         shrinkWrap: true,
@@ -22,13 +23,7 @@ class ProjectsSection extends StatelessWidget {
           crossAxisCount: columns,
           crossAxisSpacing: 14,
           mainAxisSpacing: 14,
-          childAspectRatio: columns == 1
-              ? 2.0
-              : width < 560
-              ? 0.9
-              : width >= 900
-              ? 2.0
-              : 1.4,
+          childAspectRatio: width >= 900 ? 2.0 : 1.4,
         ),
         itemBuilder: (context, index) {
           final project = PortfolioData.projects[index];
@@ -47,10 +42,7 @@ class ProjectsSection extends StatelessWidget {
       builder: (dialogContext) => Dialog(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,
-        insetPadding: const EdgeInsets.symmetric(
-          horizontal: 20,
-          vertical: 24,
-        ),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
           side: const BorderSide(color: AppColors.line),
@@ -67,22 +59,19 @@ class ProjectsSection extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: .spaceBetween,
                   children: [
-                    Container(
-                      width: 44,
-                      height: 44,
-                      decoration: BoxDecoration(
-                        color: AppColors.soft,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: const Icon(
-                        Icons.apps_rounded,
-                        color: AppColors.accent,
-                        size: 23,
+                    Expanded(
+                      child: Text(
+                        project.name,
+                        style: const TextStyle(
+                          color: AppColors.ink,
+                          fontSize: 21,
+                          fontWeight: FontWeight.w800,
+                          height: 1.2,
+                        ),
                       ),
                     ),
-                    const Spacer(),
                     IconButton(
                       tooltip: 'Close',
                       onPressed: () => Navigator.of(dialogContext).pop(),
@@ -91,17 +80,7 @@ class ProjectsSection extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 14),
-                Text(
-                  project.name,
-                  style: const TextStyle(
-                    color: AppColors.ink,
-                    fontSize: 21,
-                    fontWeight: FontWeight.w800,
-                    height: 1.2,
-                  ),
-                ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 5),
                 Text(
                   project.description,
                   style: const TextStyle(
@@ -214,39 +193,28 @@ class _ProjectCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            const SizedBox(height: 5),
             Row(
+              mainAxisAlignment: .spaceBetween,
               children: [
-                Container(
-                  width: 38,
-                  height: 38,
-                  decoration: BoxDecoration(
-                    color: AppColors.soft,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: const Icon(
-                    Icons.apps_rounded,
-                    color: AppColors.accent,
-                    size: 20,
+                Expanded(
+                  child: Text(
+                    project.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: AppColors.ink,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                 ),
-                const Spacer(),
                 const Icon(
                   Icons.arrow_outward_rounded,
                   color: AppColors.muted,
                   size: 18,
                 ),
               ],
-            ),
-            const SizedBox(height: 10),
-            Text(
-              project.name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: AppColors.ink,
-                fontSize: 14,
-                fontWeight: FontWeight.w800,
-              ),
             ),
             const SizedBox(height: 6),
             Text(
