@@ -4,11 +4,14 @@ import '../../../../core/theme/app_colors.dart';
 class PortfolioSection extends StatelessWidget {
   const PortfolioSection({
     super.key,
+    this.headingKey,
     required this.number,
     required this.title,
     required this.child,
     this.subtitle,
   });
+
+  final Key? headingKey;
   final String number;
   final String title;
   final String? subtitle;
@@ -36,6 +39,7 @@ class PortfolioSection extends StatelessWidget {
               ),
               Text(
                 title,
+                key: headingKey,
                 softWrap: true,
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   color: AppColors.ink,

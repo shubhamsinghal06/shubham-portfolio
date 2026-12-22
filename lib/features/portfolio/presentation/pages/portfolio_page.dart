@@ -40,8 +40,8 @@ class _PortfolioPageState extends State<PortfolioPage> {
     final target = _keys[label]?.currentContext;
     if (target == null) return;
 
-    // The header is outside the scroll view, so aligning the section to the
-    // top of the scroll viewport places its heading directly below the header.
+    // Anchor navigation to the actual heading, not the section's outer
+    // padding/container. This keeps headings visible on narrow screens too.
     Scrollable.ensureVisible(
       target,
       duration: const Duration(milliseconds: 500),
@@ -84,50 +84,50 @@ class _PortfolioPageState extends State<PortfolioPage> {
                               HeroSection(onNavigate: _navigate, onOpen: _open),
                               const SizedBox(height: 30),
                               PortfolioSection(
-                                key: _keys['About'],
+                                headingKey: _keys['About'],
                                 number: '01',
                                 title: 'About',
                                 child: AboutSection(),
                               ),
                               PortfolioSection(
-                                key: _keys['Experience'],
+                                headingKey: _keys['Experience'],
                                 number: '02',
                                 title: 'Experience',
                                 child: ExperienceSection(),
                               ),
                               PortfolioSection(
-                                key: _keys['Projects'],
+                                headingKey: _keys['Projects'],
                                 number: '03',
                                 title: 'Selected work',
                                 subtitle: 'Products, platforms and SDKs I have helped build.',
                                 child: ProjectsSection(onOpen: _open),
                               ),
                               PortfolioSection(
-                                key: _keys['Skills'],
+                                headingKey: _keys['Skills'],
                                 number: '04',
                                 title: 'Skills & tools',
                                 child: SkillsSection(),
                               ),
                               PortfolioSection(
-                                key: _keys['Achievements'],
+                                headingKey: _keys['Achievements'],
                                 number: '05',
                                 title: 'Recognition',
                                 child: RecognitionSection(),
                               ),
                               PortfolioSection(
-                                key: _keys['Education'],
+                                headingKey: _keys['Education'],
                                 number: '06',
                                 title: 'Education',
                                 child: EducationSection(),
                               ),
                               PortfolioSection(
-                                key: _keys['Certifications'],
+                                headingKey: _keys['Certifications'],
                                 number: '07',
                                 title: 'Certifications',
                                 child: CertificationsSection(),
                               ),
                               PortfolioSection(
-                                key: _keys['Contact'],
+                                headingKey: _keys['Contact'],
                                 number: '08',
                                 title: 'Get in touch',
                                 child: ContactSection(onOpen: _open),
