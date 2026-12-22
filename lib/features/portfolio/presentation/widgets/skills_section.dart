@@ -74,57 +74,58 @@ class SkillsSection extends StatelessWidget {
           border: Border.all(color: AppColors.line),
           borderRadius: BorderRadius.circular(7),
         ),
-        child: ExpansionTile(
-          tilePadding: const EdgeInsets.symmetric(horizontal: 12),
-          childrenPadding: const EdgeInsets.only(bottom: 8),
-          title: const Text(
-            'Explore all skills',
-            style: TextStyle(
-              color: AppColors.ink,
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
+        child: Material(
+          color: Colors.transparent,
+          borderRadius: BorderRadius.circular(7),
+          clipBehavior: Clip.antiAlias,
+          child: ExpansionTile(
+            tilePadding: const EdgeInsets.symmetric(horizontal: 12),
+            childrenPadding: const EdgeInsets.only(bottom: 8),
+            title: const Text(
+              'Explore all skills',
+              style: TextStyle(
+                color: AppColors.ink,
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
             ),
-          ),
-          subtitle: const Text(
-            'More tools, frameworks & technologies',
-            style: TextStyle(color: AppColors.muted, fontSize: 11),
-          ),
-          iconColor: AppColors.accent,
-          collapsedIconColor: AppColors.muted,
-          children: _additionalGroups.asMap().entries.map((entry) {
-            final index = entry.key;
-            final group = entry.value;
-
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (index > 0)
+            subtitle: const Text(
+              'More tools, frameworks & technologies',
+              style: TextStyle(color: AppColors.muted, fontSize: 11),
+            ),
+            iconColor: AppColors.accent,
+            collapsedIconColor: AppColors.muted,
+            children: _additionalGroups.map((group) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
                   const Divider(height: 1, color: AppColors.line),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        group.title,
-                        style: const TextStyle(
-                          color: AppColors.ink,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          group.title,
+                          style: const TextStyle(
+                            color: AppColors.ink,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 8),
-                      Wrap(
-                        spacing: 7,
-                        runSpacing: 7,
-                        children: group.skills.map(_buildChip).toList(),
-                      ),
-                    ],
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 7,
+                          runSpacing: 7,
+                          children: group.skills.map(_buildChip).toList(),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
-            );
-          }).toList(),
+                ],
+              );
+            }).toList(),
+          ),
         ),
       ),
     ],
