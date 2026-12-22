@@ -26,7 +26,7 @@ class ExperienceSection extends StatelessWidget {
                   children: [
                     Positioned(
                       left: 4,
-                      top: 19,
+                      top: 14,
                       bottom: isLast ? null : -25,
                       child: Container(
                         width: 1.5,
@@ -36,7 +36,7 @@ class ExperienceSection extends StatelessWidget {
                     ),
                     Positioned(
                       left: 0,
-                      top: 16,
+                      top: 9,
                       child: Container(
                         width: 10,
                         height: 10,
