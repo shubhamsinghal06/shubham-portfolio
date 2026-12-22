@@ -176,45 +176,87 @@ class _PortfolioPageState extends State<PortfolioPage> {
       ),
       bottomNavigationBar: MediaQuery.sizeOf(context).width < 650
           ? Container(
-              decoration: const BoxDecoration(
-                color: AppColors.paper,
-                border: Border(top: BorderSide(color: AppColors.line)),
+              decoration: BoxDecoration(
+                color: AppColors.soft,
+                border: const Border(top: BorderSide(color: AppColors.line)),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.ink.withValues(alpha: 0.06),
+                    blurRadius: 14,
+                    offset: const Offset(0, -4),
+                  ),
+                ],
               ),
               child: SafeArea(
                 top: false,
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 5,
-                  ),
-                  child: Row(
-                    children: PortfolioHeader.items
-                        .map(
-                          (item) => Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 3),
-                            child: TextButton(
-                              onPressed: () => _navigate(item),
-                              style: TextButton.styleFrom(
-                                foregroundColor: AppColors.ink,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                ),
-                                minimumSize: const Size(0, 40),
-                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                              ),
-                              child: Text(
-                                item,
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 9, 16, 2),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.grid_view_rounded,
+                            size: 13,
+                            color: AppColors.accent,
+                          ),
+                          const SizedBox(width: 7),
+                          Text(
+                            'JUMP TO SECTION',
+                            style: TextStyle(
+                              color: AppColors.muted,
+                              fontSize: 9,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1.25,
                             ),
                           ),
-                        )
-                        .toList(),
-                  ),
+                        ],
+                      ),
+                    ),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.fromLTRB(12, 5, 12, 9),
+                      child: Row(
+                        children: PortfolioHeader.items
+                            .map(
+                              (item) => Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 4),
+                                child: TextButton(
+                                  onPressed: () => _navigate(item),
+                                  style: TextButton.styleFrom(
+                                    foregroundColor: AppColors.ink,
+                                    backgroundColor: AppColors.paper,
+                                    side: const BorderSide(
+                                      color: AppColors.line,
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(20),
+                                    ),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 14,
+                                      vertical: 8,
+                                    ),
+                                    minimumSize: const Size(0, 36),
+                                    tapTargetSize:
+                                        MaterialTapTargetSize.shrinkWrap,
+                                  ),
+                                  child: Text(
+                                    item,
+                                    style: const TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            )
+                            .toList(),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             )
