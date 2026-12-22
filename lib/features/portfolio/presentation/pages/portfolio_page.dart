@@ -79,7 +79,10 @@ class _PortfolioPageState extends State<PortfolioPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.paper,
-      body: LayoutBuilder(
+      body: SafeArea(
+        top: true,
+        bottom: MediaQuery.sizeOf(context).width >= 650,
+        child: LayoutBuilder(
         builder: (context, constraints) => Column(
           children: [
             PortfolioHeader(onNavigate: _navigate),
@@ -173,6 +176,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
             ),
           ],
         ),
+      ),
       ),
       bottomNavigationBar: MediaQuery.sizeOf(context).width < 650
           ? Container(
