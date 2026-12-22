@@ -1,0 +1,94 @@
+import 'package:flutter/material.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../data/portfolio_data.dart';
+import '../../domain/entities/portfolio_entities.dart';
+
+class PortfolioHeader extends StatelessWidget {
+  const PortfolioHeader({required this.onNavigate});
+  final ValueChanged<String> onNavigate;
+  static const items = [
+    'About',
+    'Experience',
+    'Projects',
+    'Skills',
+    'Achievements',
+    'Contact',
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(
+        color: AppColors.paper,
+        border: Border(bottom: BorderSide(color: AppColors.line)),
+      ),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 920),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final compact = constraints.maxWidth < 650;
+                return Row(
+                  children: [
+                    InkWell(
+                      onTap: () => onNavigate('About'),
+                      child: const Text(
+                        'SS.',
+                        style: TextStyle(
+                          fontSize: 23,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: -1.5,
+                          color: AppColors.ink,
+                        ),
+                      ),
+                    ),
+                    const Spacer(),
+                    if (compact)
+                      PopupMenuButton<String>(
+                        tooltip: 'Navigate',
+                        icon: const Icon(Icons.menu_rounded, color: AppColors.ink),
+                        onSelected: onNavigate,
+                        itemBuilder: (context) => items
+                            .map(
+                              (item) =>
+                                  PopupMenuItem(value: item, child: Text(item)),
+                            )
+                            .toList(),
+                      )
+                    else
+                      Wrap(
+                        spacing: 18,
+                        children: items
+                            .map(
+                              (item) => TextButton(
+                                onPressed: () => onNavigate(item),
+                                style: TextButton.styleFrom(
+                                  foregroundColor: AppColors.muted,
+                                  padding: EdgeInsets.zero,
+                                  minimumSize: const Size(0, 40),
+                                  tapTargetSize:
+                                      MaterialTapTargetSize.shrinkWrap,
+                                ),
+                                child: Text(
+                                  item,
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                            )
+                            .toList(),
+                      ),
+                  ],
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

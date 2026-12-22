@@ -1,0 +1,59 @@
+/// Domain entities used by the portfolio feature.
+class SkillGroup {
+  final String title;
+  final List<String> skills;
+  const SkillGroup(this.title, this.skills);
+}
+
+class Project {
+  final String name;
+  final String description;
+  final List<String> tags;
+  final String highlight;
+  final List<ProjectLink> links;
+
+  const Project({
+    required this.name,
+    required this.description,
+    required this.tags,
+    required this.highlight,
+    this.links = const [],
+  });
+
+  bool get hasLink => links.isNotEmpty;
+  String? get primaryUrl => links.isEmpty ? null : links.first.url;
+}
+
+class ProjectLink {
+  final String label;
+  final String url;
+  const ProjectLink(this.label, this.url);
+}
+
+class Experience {
+  final String company;
+  final String role;
+  final String period;
+  final String location;
+  final List<String> achievements;
+  const Experience({
+    required this.company,
+    required this.role,
+    required this.period,
+    required this.location,
+    required this.achievements,
+  });
+}
+
+class Award {
+  final String title;
+  final String description;
+  const Award(this.title, this.description);
+}
+
+class Education {
+  final String institution;
+  final String degree;
+  final String detail;
+  const Education(this.institution, this.degree, this.detail);
+}
