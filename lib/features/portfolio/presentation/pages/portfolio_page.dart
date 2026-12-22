@@ -38,9 +38,9 @@ class _PortfolioPageState extends State<PortfolioPage> {
       return;
     }
 
-    // Calculate the heading's position in the scroll content itself. This is
-    // more reliable than ensureVisible when browser pinch-zoom changes the
-    // mobile viewport's visual scale.
+    // Navigate to each section's divider (or the first section heading) so
+    // the heading remains comfortably visible below it. Measuring within the
+    // scroll content avoids ensureVisible issues with browser pinch-zoom.
     final targetObject = target.findRenderObject();
     final contentObject = contentContext.findRenderObject();
     if (targetObject is! RenderBox || contentObject is! RenderBox) return;
