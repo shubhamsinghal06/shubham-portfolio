@@ -13,7 +13,7 @@ class ProjectsSection extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
       final width = constraints.maxWidth;
-      final columns = width >= 900 ? 3 : 2;
+      final columns = width >= 500 ? 3 : 2;
 
       return GridView.builder(
         shrinkWrap: true,
