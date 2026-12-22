@@ -22,6 +22,9 @@ class PortfolioPage extends StatefulWidget {
 }
 
 class _PortfolioPageState extends State<PortfolioPage> {
+  final _scrollController = ScrollController();
+  final _scrollContentKey = GlobalKey();
+
   final _keys = <String, GlobalKey>{
     for (final label in [
       'About',
@@ -38,16 +41,39 @@ class _PortfolioPageState extends State<PortfolioPage> {
 
   void _navigate(String label) {
     final target = _keys[label]?.currentContext;
-    if (target == null) return;
+    final contentContext = _scrollContentKey.currentContext;
+    if (target == null || contentContext == null || !_scrollController.hasClients) {
+      return;
+    }
 
-    // Anchor navigation to the actual heading, not the section's outer
-    // padding/container. This keeps headings visible on narrow screens too.
-    Scrollable.ensureVisible(
-      target,
+    // Calculate the heading's position in the scroll content itself. This is
+    // more reliable than ensureVisible when browser pinch-zoom changes the
+    // mobile viewport's visual scale.
+    final targetObject = target.findRenderObject();
+    final contentObject = contentContext.findRenderObject();
+    if (targetObject is! RenderBox || contentObject is! RenderBox) return;
+
+    final targetOffset = targetObject.localToGlobal(
+      Offset.zero,
+      ancestor: contentObject,
+    ).dy;
+    final position = _scrollController.position;
+    final destination = targetOffset.clamp(
+      position.minScrollExtent,
+      position.maxScrollExtent,
+    );
+
+    _scrollController.animateTo(
+      destination,
       duration: const Duration(milliseconds: 500),
       curve: Curves.easeInOutCubic,
-      alignment: 0,
     );
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
   }
 
   Future<void> _open(String value) async {
@@ -68,7 +94,9 @@ class _PortfolioPageState extends State<PortfolioPage> {
             Expanded(
               child: SelectionArea(
                 child: SingleChildScrollView(
+                  controller: _scrollController,
                   child: SizedBox(
+                    key: _scrollContentKey,
                     width: constraints.maxWidth,
                     child: Center(
                       child: ConstrainedBox(
