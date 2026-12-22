@@ -174,6 +174,51 @@ class _PortfolioPageState extends State<PortfolioPage> {
           ],
         ),
       ),
+      bottomNavigationBar: MediaQuery.sizeOf(context).width < 650
+          ? Container(
+              decoration: const BoxDecoration(
+                color: AppColors.paper,
+                border: Border(top: BorderSide(color: AppColors.line)),
+              ),
+              child: SafeArea(
+                top: false,
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 5,
+                  ),
+                  child: Row(
+                    children: PortfolioHeader.items
+                        .map(
+                          (item) => Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 3),
+                            child: TextButton(
+                              onPressed: () => _navigate(item),
+                              style: TextButton.styleFrom(
+                                foregroundColor: AppColors.ink,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                ),
+                                minimumSize: const Size(0, 40),
+                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                              ),
+                              child: Text(
+                                item,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                ),
+              ),
+            )
+          : null,
     );
   }
 }
