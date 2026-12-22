@@ -22,7 +22,13 @@ class ProjectsSection extends StatelessWidget {
           crossAxisCount: columns,
           crossAxisSpacing: 14,
           mainAxisSpacing: 14,
-          childAspectRatio: columns == 1 ? 2.15 : width < 560 ? 1.05 : 1.4,
+          childAspectRatio: columns == 1
+              ? 2.15
+              : width < 560
+              ? 1.05
+              : width >= 900
+              ? 1.65
+              : 1.4,
         ),
         itemBuilder: (context, index) {
           final project = PortfolioData.projects[index];
