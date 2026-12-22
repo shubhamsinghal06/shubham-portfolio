@@ -120,9 +120,18 @@ class PortfolioData {
       tags: ['Android SDK', 'CocoaPods', 'SPM', 'FinTech'],
       highlight: 'Millions in new revenue',
       links: [
-        ProjectLink('Android SDK', 'https://github.com/shubhamsinghal06'),
-        ProjectLink('CocoaPods', 'https://github.com/shubhamsinghal06'),
-        ProjectLink('Swift Package', 'https://github.com/shubhamsinghal06'),
+        ProjectLink(
+          'Android SDK',
+          'https://github.com/bppub/breadfinancial-brand-partners-android',
+        ),
+        ProjectLink(
+          'CocoaPods',
+          'https://github.com/bppub/breadfinancial-brand-partners-ios',
+        ),
+        ProjectLink(
+          'Swift Package',
+          'https://github.com/bppub/breadfinancial-brand-partners-ios-swift',
+        ),
       ],
     ),
     Project(
