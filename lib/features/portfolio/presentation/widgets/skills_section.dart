@@ -76,7 +76,7 @@ class SkillsSection extends StatelessWidget {
         ),
         child: ExpansionTile(
           tilePadding: const EdgeInsets.symmetric(horizontal: 12),
-          childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+          childrenPadding: const EdgeInsets.only(bottom: 8),
           title: const Text(
             'Explore all skills',
             style: TextStyle(
@@ -101,7 +101,7 @@ class SkillsSection extends StatelessWidget {
                 if (index > 0)
                   const Divider(height: 1, color: AppColors.line),
                 Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
