@@ -38,15 +38,16 @@ class _PortfolioPageState extends State<PortfolioPage> {
 
   void _navigate(String label) {
     final target = _keys[label]?.currentContext;
-    if (target != null) {
-      Scrollable.ensureVisible(
-        target,
-        duration: const Duration(milliseconds: 420),
-        curve: Curves.easeOutCubic,
-        // Keep section headings comfortably below the top edge on phones.
-        alignment: MediaQuery.sizeOf(context).width < 650 ? 0.12 : 0.03,
-      );
-    }
+    if (target == null) return;
+
+    // The header is outside the scroll view, so aligning the section to the
+    // top of the scroll viewport places its heading directly below the header.
+    Scrollable.ensureVisible(
+      target,
+      duration: const Duration(milliseconds: 500),
+      curve: Curves.easeInOutCubic,
+      alignment: 0,
+    );
   }
 
   Future<void> _open(String value) async {
@@ -61,110 +62,97 @@ class _PortfolioPageState extends State<PortfolioPage> {
     return Scaffold(
       backgroundColor: AppColors.paper,
       body: LayoutBuilder(
-        builder: (context, constraints) => InteractiveViewer(
-          minScale: 0.9,
-          maxScale: 1.5,
-          scaleEnabled: true,
-          panEnabled: true,
-          alignment: Alignment.topCenter,
-          boundaryMargin: EdgeInsets.zero,
-          clipBehavior: Clip.hardEdge,
-          child: SizedBox(
-            width: constraints.maxWidth,
-            height: constraints.maxHeight,
-            child: Column(
-              children: [
-                PortfolioHeader(onNavigate: _navigate),
-                Expanded(
-                  child: SelectionArea(
-                    child: SingleChildScrollView(
-                      child: SizedBox(
-                        width: constraints.maxWidth,
-                        child: Center(
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 920),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 24,
-                                vertical: 34,
+        builder: (context, constraints) => Column(
+          children: [
+            PortfolioHeader(onNavigate: _navigate),
+            Expanded(
+              child: SelectionArea(
+                child: SingleChildScrollView(
+                  child: SizedBox(
+                    width: constraints.maxWidth,
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 920),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 24,
+                            vertical: 34,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              HeroSection(onNavigate: _navigate, onOpen: _open),
+                              const SizedBox(height: 30),
+                              PortfolioSection(
+                                key: _keys['About'],
+                                number: '01',
+                                title: 'About',
+                                child: AboutSection(),
                               ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  HeroSection(onNavigate: _navigate, onOpen: _open),
-                                  const SizedBox(height: 30),
-                                  PortfolioSection(
-                                    key: _keys['About'],
-                                    number: '01',
-                                    title: 'About',
-                                    child: AboutSection(),
-                                  ),
-                                  PortfolioSection(
-                                    key: _keys['Experience'],
-                                    number: '02',
-                                    title: 'Experience',
-                                    child: ExperienceSection(),
-                                  ),
-                                  PortfolioSection(
-                                    key: _keys['Projects'],
-                                    number: '03',
-                                    title: 'Selected work',
-                                    subtitle: 'Products, platforms and SDKs I have helped build.',
-                                    child: ProjectsSection(onOpen: _open),
-                                  ),
-                                  PortfolioSection(
-                                    key: _keys['Skills'],
-                                    number: '04',
-                                    title: 'Skills & tools',
-                                    child: SkillsSection(),
-                                  ),
-                                  PortfolioSection(
-                                    key: _keys['Achievements'],
-                                    number: '05',
-                                    title: 'Recognition',
-                                    child: RecognitionSection(),
-                                  ),
-                                  PortfolioSection(
-                                    key: _keys['Education'],
-                                    number: '06',
-                                    title: 'Education',
-                                    child: EducationSection(),
-                                  ),
-                                  PortfolioSection(
-                                    key: _keys['Certifications'],
-                                    number: '07',
-                                    title: 'Certifications',
-                                    child: CertificationsSection(),
-                                  ),
-                                  PortfolioSection(
-                                    key: _keys['Contact'],
-                                    number: '08',
-                                    title: 'Get in touch',
-                                    child: ContactSection(onOpen: _open),
-                                  ),
-                                  const SizedBox(height: 42),
-                                  const Divider(color: AppColors.line),
-                                  const SizedBox(height: 16),
-                                  Text(
-                                    '© ${DateTime.now().year} Shubham Singhal',
-                                    style: const TextStyle(
-                                      color: AppColors.muted,
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 20),
-                                ],
+                              PortfolioSection(
+                                key: _keys['Experience'],
+                                number: '02',
+                                title: 'Experience',
+                                child: ExperienceSection(),
                               ),
-                            ),
+                              PortfolioSection(
+                                key: _keys['Projects'],
+                                number: '03',
+                                title: 'Selected work',
+                                subtitle: 'Products, platforms and SDKs I have helped build.',
+                                child: ProjectsSection(onOpen: _open),
+                              ),
+                              PortfolioSection(
+                                key: _keys['Skills'],
+                                number: '04',
+                                title: 'Skills & tools',
+                                child: SkillsSection(),
+                              ),
+                              PortfolioSection(
+                                key: _keys['Achievements'],
+                                number: '05',
+                                title: 'Recognition',
+                                child: RecognitionSection(),
+                              ),
+                              PortfolioSection(
+                                key: _keys['Education'],
+                                number: '06',
+                                title: 'Education',
+                                child: EducationSection(),
+                              ),
+                              PortfolioSection(
+                                key: _keys['Certifications'],
+                                number: '07',
+                                title: 'Certifications',
+                                child: CertificationsSection(),
+                              ),
+                              PortfolioSection(
+                                key: _keys['Contact'],
+                                number: '08',
+                                title: 'Get in touch',
+                                child: ContactSection(onOpen: _open),
+                              ),
+                              const SizedBox(height: 42),
+                              const Divider(color: AppColors.line),
+                              const SizedBox(height: 16),
+                              Text(
+                                '© ${DateTime.now().year} Shubham Singhal',
+                                style: const TextStyle(
+                                  color: AppColors.muted,
+                                  fontSize: 12,
+                                ),
+                              ),
+                              const SizedBox(height: 20),
+                            ],
                           ),
                         ),
                       ),
                     ),
                   ),
                 ),
-              ],
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );
