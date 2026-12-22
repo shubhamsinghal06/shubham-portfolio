@@ -1,10 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../data/portfolio_data.dart';
-import '../../domain/entities/portfolio_entities.dart';
 
 class PortfolioHeader extends StatelessWidget {
-  const PortfolioHeader({required this.onNavigate});
+  const PortfolioHeader({super.key, required this.onNavigate});
   final ValueChanged<String> onNavigate;
   static const items = [
     'About',

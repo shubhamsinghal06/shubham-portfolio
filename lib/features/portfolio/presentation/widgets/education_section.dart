@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../data/portfolio_data.dart';
-import '../../domain/entities/portfolio_entities.dart';
 
 class EducationSection extends StatelessWidget {
+  const EducationSection({super.key});
   @override
   Widget build(BuildContext context) => Column(
     children: PortfolioData.education

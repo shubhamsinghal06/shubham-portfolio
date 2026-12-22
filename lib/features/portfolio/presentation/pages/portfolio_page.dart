@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/theme/app_colors.dart';
-import '../../data/portfolio_data.dart';
 import '../widgets/about_section.dart';
 import '../widgets/contact_section.dart';
+import '../widgets/certifications_section.dart';
 import '../widgets/education_section.dart';
 import '../widgets/experience_section.dart';
 import '../widgets/hero_section.dart';
@@ -146,9 +145,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
                                   const Divider(color: AppColors.line),
                                   const SizedBox(height: 16),
                                   Text(
-                                    '© ' +
-                                        DateTime.now().year.toString() +
-                                        ' Shubham Singhal',
+                                    '© ${DateTime.now().year} Shubham Singhal',
                                     style: const TextStyle(
                                       color: AppColors.muted,
                                       fontSize: 12,

@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
 
 class TagChip extends StatelessWidget {
-  const TagChip(this.label, {this.compact = false});
+  const TagChip(this.label, {super.key, this.compact = false});
   final String label;
   final bool compact;
 

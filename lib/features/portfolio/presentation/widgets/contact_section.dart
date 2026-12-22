@@ -1,10 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../data/portfolio_data.dart';
-import '../../domain/entities/portfolio_entities.dart';
 
 class ContactSection extends StatelessWidget {
-  const ContactSection({required this.onOpen});
+  const ContactSection({super.key, required this.onOpen});
   final ValueChanged<String> onOpen;
 
   @override
@@ -38,7 +37,7 @@ class ContactSection extends StatelessWidget {
           runSpacing: 9,
           children: [
             FilledButton.icon(
-              onPressed: () => onOpen('mailto:' + PortfolioData.email),
+              onPressed: () => onOpen('mailto:${PortfolioData.email}'),
               icon: const Icon(Icons.mail_outline, size: 17),
               label: Text(PortfolioData.email),
               style: FilledButton.styleFrom(
@@ -58,7 +57,7 @@ class ContactSection extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         Text(
-          PortfolioData.phone + ' · ' + PortfolioData.location,
+          '${PortfolioData.phone} · ${PortfolioData.location}',
           style: const TextStyle(color: AppColors.muted, fontSize: 12),
         ),
       ],

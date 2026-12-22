@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
 
 class TextLink extends StatelessWidget {
-  const TextLink(this.label, this.onTap);
+  const TextLink(this.label, this.onTap, {super.key});
   final String label;
   final VoidCallback onTap;
 

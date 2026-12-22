@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../data/portfolio_data.dart';
-import '../../domain/entities/portfolio_entities.dart';
 import '../shared/text_link.dart';
 
 class HeroSection extends StatelessWidget {
-  const HeroSection({required this.onNavigate, required this.onOpen});
+  const HeroSection({super.key, required this.onNavigate, required this.onOpen});
   final ValueChanged<String> onNavigate;
   final ValueChanged<String> onOpen;
 
@@ -105,7 +104,7 @@ class HeroSection extends StatelessWidget {
           children: [
             TextLink('LinkedIn', () => onOpen(PortfolioData.linkedin)),
             TextLink('GitHub', () => onOpen(PortfolioData.github)),
-            TextLink('Email', () => onOpen('mailto:' + PortfolioData.email)),
+            TextLink('Email', () => onOpen('mailto:${PortfolioData.email}')),
             Text(
               PortfolioData.location,
               style: const TextStyle(color: AppColors.muted, fontSize: 12),

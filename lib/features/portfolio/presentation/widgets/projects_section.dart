@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../data/portfolio_data.dart';
-import '../../domain/entities/portfolio_entities.dart';
 import '../shared/tag_chip.dart';
 
 class ProjectsSection extends StatelessWidget {
-  const ProjectsSection({required this.onOpen});
+  const ProjectsSection({super.key, required this.onOpen});
   final ValueChanged<String> onOpen;
 
   @override
