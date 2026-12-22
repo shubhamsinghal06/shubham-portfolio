@@ -11,7 +11,7 @@ Future<void> main() async {
   // Keep Android's gesture/three-button navigation and iOS system gestures
   // enabled while drawing edge-to-edge with correctly styled system icons.
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-  await SystemChrome.setSystemUIOverlayStyle(
+  SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.dark,
