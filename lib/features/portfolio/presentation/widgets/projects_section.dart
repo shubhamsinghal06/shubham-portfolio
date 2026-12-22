@@ -18,7 +18,11 @@ class ProjectsSection extends StatelessWidget {
           border: Border.all(color: AppColors.line),
           borderRadius: BorderRadius.circular(8),
         ),
-        child: ExpansionTile(
+        child: Material(
+          color: Colors.transparent,
+          borderRadius: BorderRadius.circular(8),
+          clipBehavior: Clip.antiAlias,
+          child: ExpansionTile(
           leading: Container(
             width: 36,
             height: 36,
@@ -110,6 +114,7 @@ class ProjectsSection extends StatelessWidget {
               ),
             ),
           ],
+          ),
         ),
       );
     }).toList(),
