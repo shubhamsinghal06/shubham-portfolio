@@ -35,8 +35,8 @@ class _RecommendationsSectionState extends State<RecommendationsSection> {
         final compact = constraints.maxWidth < 650;
         // On mobile, keep each card narrower than the viewport so the next
         // recommendation remains visible as a clear horizontal-scroll cue.
-        final cardWidth = compact
-            ? (constraints.maxWidth * 0.78).clamp(250.0, 310.0)
+        final double cardWidth = compact
+            ? (constraints.maxWidth * 0.78).clamp(250.0, 310.0).toDouble()
             : 440.0;
         const cardGap = 16.0;
         final sideInset = (constraints.maxWidth - cardWidth) / 2;
