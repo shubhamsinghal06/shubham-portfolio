@@ -110,6 +110,14 @@ class PortfolioData {
       'DispatchQueue (Swift)',
     ]),
     SkillGroup('Dev Tools', ['Dart DevTools', 'Flutter Inspector']),
+    SkillGroup('AI & Developer Tools', [
+      'Claude Code',
+      'Cursor',
+      'GitHub Copilot',
+      'AI-Assisted Software Development',
+      'AI-Driven SDLC',
+      'Prompt Engineering',
+    ]),
     SkillGroup('Conversational UI', ['Dialogflow', 'Chatbot']),
   ];
 
