@@ -61,40 +61,52 @@ class HeroSection extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 24),
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
+        Row(
           children: [
-            FilledButton(
-              onPressed: () => onNavigate('Projects'),
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.ink,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 15,
+            Expanded(
+              child: FilledButton(
+                onPressed: () => onNavigate('Projects'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.ink,
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size(0, 50),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 14,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(6),
+                  ),
                 ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(6),
-                ),
-              ),
-              child: const Text('Explore my work'),
-            ),
-            OutlinedButton(
-              onPressed: () => onNavigate('Contact'),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.ink,
-                side: const BorderSide(color: AppColors.line),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 15,
-                ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(6),
+                child: const FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text('Explore my work', maxLines: 1),
                 ),
               ),
-              child: const Text('Get in touch'),
             ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: OutlinedButton(
+                onPressed: () => onNavigate('Contact'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.ink,
+                  side: const BorderSide(color: AppColors.line),
+                  minimumSize: const Size(0, 50),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 14,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                ),
+                child: const FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text('Get in touch', maxLines: 1),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
             Tooltip(
               message: 'Download resume (PDF)',
               child: OutlinedButton(
@@ -104,11 +116,8 @@ class HeroSection extends StatelessWidget {
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.ink,
                   side: const BorderSide(color: AppColors.line),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 15,
-                    vertical: 15,
-                  ),
-                  minimumSize: const Size(0, 50),
+                  minimumSize: const Size(50, 50),
+                  padding: EdgeInsets.zero,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(6),
                   ),
