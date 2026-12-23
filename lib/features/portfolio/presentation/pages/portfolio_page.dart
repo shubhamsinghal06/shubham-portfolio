@@ -73,7 +73,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
       return;
     }
 
-    // Align the section heading itself at the top of the scroll content.
+    // Align the divider above the section heading at the top of the scroll content.
     // Measuring within the scroll content avoids ensureVisible issues with browser pinch-zoom.
     final targetObject = target.findRenderObject();
     final contentObject = contentContext.findRenderObject();
