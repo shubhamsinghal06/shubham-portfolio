@@ -1,21 +1,21 @@
-# Shubham Singhal
+# Shubham Singhal — Portfolio
 
-Mobile App Developer with **8.6 years of experience** building mobile applications and SDKs.
+Source code for my personal developer portfolio, built with **Flutter** and deployed to GitHub Pages.
 
-🌐 **[View my portfolio](https://shubhamsinghal06.github.io/shubham-portfolio/)**
+🌐 **Live site:** [shubhamsinghal06.github.io/shubham-portfolio](https://shubhamsinghal06.github.io/shubham-portfolio/)
 
-## Tech Stack
+## Repository overview
 
-- Flutter and Dart
-- iOS (Swift) and Android (Kotlin)
-- Mobile architecture, SDK development and integrations
-- Testing, CI/CD and app delivery
+This repository contains the Flutter web application and deployment workflow for my personal portfolio. The site brings together my professional experience, technical skills, selected projects, and recommendations.
 
-## About This Project
+## Tech stack
 
-This repository contains the source code for my personal portfolio, built with Flutter.
+- **Flutter** and **Dart**
+- Responsive UI for desktop and mobile web
+- GitHub Actions for build and deployment
+- GitHub Pages for hosting
 
-## Run Locally
+## Run locally
 
 ```bash
 git clone https://github.com/shubhamsinghal06/shubham-portfolio.git
@@ -24,12 +24,18 @@ flutter pub get
 flutter run -d chrome
 ```
 
-## Build for Web
+## Build for web
 
 ```bash
 flutter build web
 ```
 
+## Links
+
+- **Portfolio:** https://shubhamsinghal06.github.io/shubham-portfolio/
+- **LinkedIn:** https://www.linkedin.com/in/shubhamsinghal06/
+- **GitHub:** https://github.com/shubhamsinghal06
+
 ---
 
-[Portfolio](https://shubhamsinghal06.github.io/shubham-portfolio/) · [GitHub](https://github.com/shubhamsinghal06) · [LinkedIn](https://www.linkedin.com/in/shubhamsinghal06/)
+© Shubham Singhal
