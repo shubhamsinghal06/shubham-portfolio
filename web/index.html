@@ -141,17 +141,20 @@
               scope.pathname.startsWith(baseUrl.pathname);
           });
 
+          const currentUrl = new URL(window.location.href);
           if (portfolioRegistrations.length > 0) {
             await Promise.all(
               portfolioRegistrations.map((registration) => registration.unregister())
             );
 
-            const currentUrl = new URL(window.location.href);
             if (currentUrl.searchParams.get(cleanupParameter) !== '1') {
               currentUrl.searchParams.set(cleanupParameter, '1');
               window.location.replace(currentUrl.href);
               return;
             }
+          } else if (currentUrl.searchParams.has(cleanupParameter)) {
+            currentUrl.searchParams.delete(cleanupParameter);
+            window.history.replaceState({}, '', currentUrl.href);
           }
         }
 
