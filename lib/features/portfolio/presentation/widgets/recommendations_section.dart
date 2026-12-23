@@ -33,13 +33,12 @@ class _RecommendationsSectionState extends State<RecommendationsSection> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final compact = constraints.maxWidth < 650;
-        // On mobile, keep each card narrower than the viewport so the next
-        // recommendation remains visible as a clear horizontal-scroll cue.
+        // Keep the carousel anchored to the section's left edge. On mobile,
+        // narrower cards intentionally reveal the next card on the right.
         final double cardWidth = compact
             ? (constraints.maxWidth * 0.78).clamp(250.0, 310.0).toDouble()
             : 440.0;
         const cardGap = 16.0;
-        final sideInset = (constraints.maxWidth - cardWidth) / 2;
         final itemExtent = cardWidth + cardGap;
 
         return Column(
@@ -53,10 +52,10 @@ class _RecommendationsSectionState extends State<RecommendationsSection> {
                 physics: _RecommendationSnapPhysics(itemExtent: itemExtent),
                 clipBehavior: Clip.none,
                 padding: EdgeInsets.only(
-                  left: sideInset,
+                  left: 0,
                   top: 4,
                   bottom: 14,
-                  right: sideInset,
+                  right: compact ? 20 : 0,
                 ),
                 itemCount: PortfolioData.recommendations.length,
                 separatorBuilder: (context, index) =>
