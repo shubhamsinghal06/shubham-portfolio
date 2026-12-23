@@ -79,19 +79,23 @@ class _RecommendationsSectionState extends State<RecommendationsSection> {
             separatorBuilder: (context, index) => const SizedBox(width: 16),
             itemBuilder: (context, index) => SizedBox(
               width: compact ? 300 : 440,
-              child: _RecommendationCard(
-                recommendation: PortfolioData.recommendations[index],
-                width: compact ? 300 : 440,
-                pageScrollController: widget.pageScrollController,
-                carouselScrollController: _scrollController,
-                onExpand: (collapse) {
-                  _collapseExpandedCard = collapse;
-                  widget.onRegisterCollapse(collapse);
-                },
-                onCollapse: () {
-                  _collapseExpandedCard = null;
-                  widget.onRegisterCollapse(null);
-                },
+              child: Align(
+                alignment: Alignment.topLeft,
+                heightFactor: 1,
+                child: _RecommendationCard(
+                  recommendation: PortfolioData.recommendations[index],
+                  width: compact ? 300 : 440,
+                  pageScrollController: widget.pageScrollController,
+                  carouselScrollController: _scrollController,
+                  onExpand: (collapse) {
+                    _collapseExpandedCard = collapse;
+                    widget.onRegisterCollapse(collapse);
+                  },
+                  onCollapse: () {
+                    _collapseExpandedCard = null;
+                    widget.onRegisterCollapse(null);
+                  },
+                ),
               ),
             ),
             ),
