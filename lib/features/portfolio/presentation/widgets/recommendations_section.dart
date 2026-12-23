@@ -22,18 +22,6 @@ class RecommendationsSection extends StatefulWidget {
 class _RecommendationsSectionState extends State<RecommendationsSection> {
   final _scrollController = ScrollController();
 
-  void _scroll(bool forward) {
-    if (!_scrollController.hasClients) return;
-    final distance = MediaQuery.sizeOf(context).width < 650 ? 300.0 : 460.0;
-    final target = (_scrollController.offset + (forward ? distance : -distance))
-        .clamp(0.0, _scrollController.position.maxScrollExtent);
-    _scrollController.animateTo(
-      target,
-      duration: const Duration(milliseconds: 420),
-      curve: Curves.easeOutCubic,
-    );
-  }
-
   @override
   void dispose() {
     _scrollController.dispose();
@@ -47,26 +35,6 @@ class _RecommendationsSectionState extends State<RecommendationsSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (!compact)
-          Align(
-            alignment: Alignment.centerRight,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _CarouselButton(
-                  icon: Icons.arrow_back_rounded,
-                  tooltip: 'Previous recommendations',
-                  onPressed: () => _scroll(false),
-                ),
-                const SizedBox(width: 8),
-                _CarouselButton(
-                  icon: Icons.arrow_forward_rounded,
-                  tooltip: 'Next recommendations',
-                  onPressed: () => _scroll(true),
-                ),
-              ],
-            ),
-          ),
         SizedBox(
             height: 300,
             child: ListView.separated(
@@ -351,35 +319,6 @@ class _RecommendationCardState extends State<_RecommendationCard> {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _CarouselButton extends StatelessWidget {
-  const _CarouselButton({
-    required this.icon,
-    required this.tooltip,
-    required this.onPressed,
-  });
-
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    return IconButton(
-      tooltip: tooltip,
-      onPressed: onPressed,
-      icon: Icon(icon, size: 17),
-      color: AppColors.ink,
-      style: IconButton.styleFrom(
-        backgroundColor: Colors.white,
-        side: const BorderSide(color: AppColors.line),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        minimumSize: const Size(34, 34),
-        padding: EdgeInsets.zero,
       ),
     );
   }
