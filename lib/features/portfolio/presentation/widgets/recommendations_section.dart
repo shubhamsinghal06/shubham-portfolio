@@ -6,7 +6,12 @@ import '../../data/portfolio_data.dart';
 import '../../domain/entities/portfolio_entities.dart';
 
 class RecommendationsSection extends StatefulWidget {
-  const RecommendationsSection({super.key});
+  const RecommendationsSection({
+    super.key,
+    required this.pageScrollController,
+  });
+
+  final ScrollController pageScrollController;
 
   @override
   State<RecommendationsSection> createState() => _RecommendationsSectionState();
@@ -75,6 +80,7 @@ class _RecommendationsSectionState extends State<RecommendationsSection> {
               child: _RecommendationCard(
                 recommendation: PortfolioData.recommendations[index],
                 width: compact ? 300 : 440,
+                pageScrollController: widget.pageScrollController,
               ),
             ),
           ),
@@ -97,10 +103,12 @@ class _RecommendationCard extends StatefulWidget {
   const _RecommendationCard({
     required this.recommendation,
     required this.width,
+    required this.pageScrollController,
   });
 
   final Recommendation recommendation;
   final double width;
+  final ScrollController pageScrollController;
 
   @override
   State<_RecommendationCard> createState() => _RecommendationCardState();
@@ -139,7 +147,19 @@ class _RecommendationCardState extends State<_RecommendationCard> {
           heightFactor: 1,
           child: SizedBox(
             width: widget.width,
-            child: _buildCard(expanded: true),
+            child: GestureDetector(
+              // The expanded card lives in an overlay, so the page's
+              // SingleChildScrollView cannot receive vertical drag gestures.
+              // Forward those drags to the page while preserving button taps.
+              behavior: HitTestBehavior.translucent,
+              onVerticalDragUpdate: (details) {
+                final controller = widget.pageScrollController;
+                if (controller.hasClients) {
+                  controller.position.pointerScroll(-details.delta.dy);
+                }
+              },
+              child: _buildCard(expanded: true),
+            ),
           ),
         ),
       ),
