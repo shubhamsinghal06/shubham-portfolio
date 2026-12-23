@@ -99,7 +99,7 @@ class HeroSection extends StatelessWidget {
               message: 'Download resume (PDF)',
               child: OutlinedButton(
                 onPressed: () => onOpen(
-                  Uri.base.resolve('resume/Shubham_Singhal_Resume.pdf').toString(),
+                  'https://shubhamsinghal06.github.io/shubham-portfolio/resume/Shubham_Singhal_Resume.pdf',
                 ),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.ink,
