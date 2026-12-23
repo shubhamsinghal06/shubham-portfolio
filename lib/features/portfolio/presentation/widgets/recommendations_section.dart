@@ -103,10 +103,15 @@ class _RecommendationsSectionState extends State<RecommendationsSection> {
                   Positioned(
                     top: 0,
                     left: 0,
-                    child: SizedBox(
-                      width: compact ? 300 : 440,
-                      child: _RecommendationCard(
-                        recommendation: _recommendations[index],
+                    child: OverflowBox(
+                      alignment: Alignment.topLeft,
+                      minHeight: 0,
+                      maxHeight: double.infinity,
+                      child: SizedBox(
+                        width: compact ? 300 : 440,
+                        child: _RecommendationCard(
+                          recommendation: _recommendations[index],
+                        ),
                       ),
                     ),
                   ),
