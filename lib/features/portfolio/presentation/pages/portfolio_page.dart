@@ -168,7 +168,9 @@ class _PortfolioPageState extends State<PortfolioPage> {
                                 onHeadingTap: () => _navigate('Recommendations'),
                                 number: '03',
                                 title: 'Recommendations',
-                                child: RecommendationsSection(),
+                                child: RecommendationsSection(
+                                  pageScrollController: _scrollController,
+                                ),
                               ),
                               PortfolioSection(
                                 headingKey: _keys['Projects'],
