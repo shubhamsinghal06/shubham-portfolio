@@ -133,9 +133,14 @@ class _RecommendationCardState extends State<_RecommendationCard> {
         showWhenUnlinked: false,
         targetAnchor: Alignment.topLeft,
         followerAnchor: Alignment.topLeft,
-        child: SizedBox(
-          width: widget.width,
-          child: _buildCard(expanded: true),
+        child: Align(
+          alignment: Alignment.topLeft,
+          widthFactor: 1,
+          heightFactor: 1,
+          child: SizedBox(
+            width: widget.width,
+            child: _buildCard(expanded: true),
+          ),
         ),
       ),
       child: CompositedTransformTarget(
