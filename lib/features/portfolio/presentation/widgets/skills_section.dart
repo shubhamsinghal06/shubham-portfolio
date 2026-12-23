@@ -107,7 +107,7 @@ class SkillsSection extends StatelessWidget {
             onPressed: () => Navigator.of(dialogContext).pop(),
             style: TextButton.styleFrom(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              minimumSize: const Size(0, 34),
+              minimumSize: const Size(0, 45),
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               visualDensity: VisualDensity.compact,
             ),
