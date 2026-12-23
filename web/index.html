@@ -131,6 +131,25 @@
       ).content;
       const cleanupParameter = 'portfolio-sw-cleanup';
 
+      // Flutter's local development server does not receive the deployment
+      // version injected by GitHub Actions. Skip deployment cache checks locally.
+      if (
+        buildVersion === '__PORTFOLIO_BUILD_VERSION__' ||
+        window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1'
+      ) {
+        const localUrl = new URL(window.location.href);
+        localUrl.searchParams.delete('portfolio-version');
+        localUrl.searchParams.delete(cleanupParameter);
+        window.history.replaceState({}, '', localUrl.href);
+
+        const bootstrap = document.createElement('script');
+        bootstrap.src = new URL('flutter_bootstrap.js', baseUrl).href;
+        bootstrap.async = true;
+        document.body.appendChild(bootstrap);
+        return;
+      }
+
       try {
         // Only unregister service workers scoped to this portfolio path.
         if ('serviceWorker' in navigator) {
@@ -175,11 +194,15 @@
 
         if (response.ok) {
           const deployment = await response.json();
-          if (deployment.version && deployment.version !== buildVersion) {
-            const latestUrl = new URL(window.location.href);
-            latestUrl.searchParams.set('portfolio-version', deployment.version);
-            latestUrl.searchParams.delete(cleanupParameter);
-            window.location.replace(latestUrl.href);
+          const currentUrl = new URL(window.location.href);
+          if (
+            deployment.version &&
+            deployment.version !== buildVersion &&
+            currentUrl.searchParams.get('portfolio-version') !== deployment.version
+          ) {
+            currentUrl.searchParams.set('portfolio-version', deployment.version);
+            currentUrl.searchParams.delete(cleanupParameter);
+            window.location.replace(currentUrl.href);
             return;
           }
         }
