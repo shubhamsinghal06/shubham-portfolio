@@ -42,7 +42,7 @@ class _RecommendationsSectionState extends State<RecommendationsSection> {
 
   void _scroll(bool forward) {
     if (!_scrollController.hasClients) return;
-    final distance = MediaQuery.sizeOf(context).width < 650 ? 300.0 : 370.0;
+    final distance = MediaQuery.sizeOf(context).width < 650 ? 300.0 : 460.0;
     final target = (_scrollController.offset + (forward ? distance : -distance))
         .clamp(0.0, _scrollController.position.maxScrollExtent);
     _scrollController.animateTo(
@@ -95,7 +95,7 @@ class _RecommendationsSectionState extends State<RecommendationsSection> {
             itemCount: _recommendations.length,
             separatorBuilder: (context, index) => const SizedBox(width: 16),
             itemBuilder: (context, index) => SizedBox(
-              width: compact ? 300 : 350,
+              width: compact ? 300 : 440,
               height: 330,
               child: Stack(
                 clipBehavior: Clip.none,
@@ -104,7 +104,7 @@ class _RecommendationsSectionState extends State<RecommendationsSection> {
                     top: 0,
                     left: 0,
                     child: SizedBox(
-                      width: compact ? 300 : 350,
+                      width: compact ? 300 : 440,
                       child: _RecommendationCard(
                         recommendation: _recommendations[index],
                       ),
@@ -140,6 +140,7 @@ class _RecommendationCard extends StatefulWidget {
 
 class _RecommendationCardState extends State<_RecommendationCard> {
   bool _expanded = false;
+  bool _hovered = false;
 
   Future<void> _openProfile() async {
     final uri = Uri.parse(widget.recommendation.profileUrl);
@@ -152,6 +153,8 @@ class _RecommendationCardState extends State<_RecommendationCard> {
 
     return MouseRegion(
       cursor: SystemMouseCursors.basic,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 260),
         curve: Curves.easeOutCubic,
@@ -161,9 +164,11 @@ class _RecommendationCardState extends State<_RecommendationCard> {
           border: Border.all(color: AppColors.line),
           boxShadow: [
             BoxShadow(
-              color: AppColors.ink.withValues(alpha: _expanded ? 0.13 : 0.055),
-              blurRadius: _expanded ? 28 : 14,
-              offset: Offset(0, _expanded ? 12 : 5),
+              color: AppColors.ink.withValues(
+                alpha: _expanded ? 0.13 : (_hovered ? 0.09 : 0.055),
+              ),
+              blurRadius: _expanded ? 28 : (_hovered ? 20 : 14),
+              offset: Offset(0, _expanded ? 12 : (_hovered ? 8 : 5)),
             ),
           ],
         ),
