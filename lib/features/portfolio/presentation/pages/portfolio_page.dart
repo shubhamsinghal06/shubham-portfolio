@@ -149,7 +149,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               HeroSection(onNavigate: _navigate, onOpen: _open),
-                              const SizedBox(height: 30),
+                              const SizedBox(height: 10),
                               PortfolioSection(
                                 headingKey: _keys['About'],
                                 number: '01',
