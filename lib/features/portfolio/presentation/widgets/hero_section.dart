@@ -95,6 +95,31 @@ class HeroSection extends StatelessWidget {
               ),
               child: const Text('Get in touch'),
             ),
+            Tooltip(
+              message: 'Download resume (PDF)',
+              child: OutlinedButton(
+                onPressed: () => onOpen(
+                  Uri.base.resolve('resume/Shubham_Singhal_Resume.pdf').toString(),
+                ),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.ink,
+                  side: const BorderSide(color: AppColors.line),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 15,
+                    vertical: 15,
+                  ),
+                  minimumSize: const Size(0, 50),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                ),
+                child: const Icon(
+                  Icons.download_rounded,
+                  size: 19,
+                  semanticLabel: 'Download resume (PDF)',
+                ),
+              ),
+            ),
           ],
         ),
         const SizedBox(height: 22),
