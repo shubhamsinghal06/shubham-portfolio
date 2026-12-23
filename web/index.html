@@ -121,6 +121,79 @@
       }, 200);
     });
   </script>
-  <script src="flutter_bootstrap.js" async></script>
+  <meta name="portfolio-build-version" content="__PORTFOLIO_BUILD_VERSION__">
+
+  <script>
+    (async function () {
+      const baseUrl = new URL(document.querySelector('base').href);
+      const buildVersion = document.querySelector(
+        'meta[name="portfolio-build-version"]'
+      ).content;
+      const cleanupParameter = 'portfolio-sw-cleanup';
+
+      try {
+        // Only unregister service workers scoped to this portfolio path.
+        if ('serviceWorker' in navigator) {
+          const registrations = await navigator.serviceWorker.getRegistrations();
+          const portfolioRegistrations = registrations.filter((registration) => {
+            const scope = new URL(registration.scope);
+            return scope.origin === baseUrl.origin &&
+              scope.pathname.startsWith(baseUrl.pathname);
+          });
+
+          if (portfolioRegistrations.length > 0) {
+            await Promise.all(
+              portfolioRegistrations.map((registration) => registration.unregister())
+            );
+
+            const currentUrl = new URL(window.location.href);
+            if (currentUrl.searchParams.get(cleanupParameter) !== '1') {
+              currentUrl.searchParams.set(cleanupParameter, '1');
+              window.location.replace(currentUrl.href);
+              return;
+            }
+          }
+        }
+
+        // Remove only caches explicitly owned by this portfolio.
+        if ('caches' in window) {
+          const cacheNames = await caches.keys();
+          await Promise.all(
+            cacheNames
+              .filter((name) => name.startsWith('shubham-portfolio:'))
+              .map((name) => caches.delete(name))
+          );
+        }
+
+        // Check the deployed version without relying on the browser HTTP cache.
+        const versionUrl = new URL('version.json', baseUrl);
+        versionUrl.searchParams.set('check', Date.now().toString());
+        const response = await fetch(versionUrl.href, { cache: 'no-store' });
+
+        if (response.ok) {
+          const deployment = await response.json();
+          if (deployment.version && deployment.version !== buildVersion) {
+            const latestUrl = new URL(window.location.href);
+            latestUrl.searchParams.set('portfolio-version', deployment.version);
+            latestUrl.searchParams.delete(cleanupParameter);
+            window.location.replace(latestUrl.href);
+            return;
+          }
+        }
+      } catch (error) {
+        // A cache/version check must never prevent the portfolio from opening.
+        console.warn('Portfolio cache refresh check failed:', error);
+      }
+
+      // The build ID gives the bootstrap script a fresh URL after each deploy.
+      const bootstrap = document.createElement('script');
+      bootstrap.src = new URL(
+        'flutter_bootstrap.js?v=' + encodeURIComponent(buildVersion),
+        baseUrl
+      ).href;
+      bootstrap.async = true;
+      document.body.appendChild(bootstrap);
+    })();
+  </script>
 </body>
 </html>
