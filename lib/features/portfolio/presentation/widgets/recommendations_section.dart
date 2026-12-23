@@ -19,6 +19,7 @@ class RecommendationsSection extends StatefulWidget {
 
 class _RecommendationsSectionState extends State<RecommendationsSection> {
   final _scrollController = ScrollController();
+  VoidCallback? _collapseExpandedCard;
 
   void _scroll(bool forward) {
     if (!_scrollController.hasClients) return;
@@ -65,9 +66,13 @@ class _RecommendationsSectionState extends State<RecommendationsSection> {
               ],
             ),
           ),
-        SizedBox(
-          height: 350,
-          child: ListView.separated(
+        Listener(
+          // A tap outside the overlay lands on the underlying page. Close
+          // the expanded card without consuming that underlying interaction.
+          onPointerDown: (_) => _collapseExpandedCard?.call(),
+          child: SizedBox(
+            height: 350,
+            child: ListView.separated(
             controller: _scrollController,
             scrollDirection: Axis.horizontal,
             clipBehavior: Clip.none,
@@ -81,7 +86,11 @@ class _RecommendationsSectionState extends State<RecommendationsSection> {
                 recommendation: PortfolioData.recommendations[index],
                 width: compact ? 300 : 440,
                 pageScrollController: widget.pageScrollController,
+                carouselScrollController: _scrollController,
+                onExpand: (collapse) => _collapseExpandedCard = collapse,
+                onCollapse: () => _collapseExpandedCard = null,
               ),
+            ),
             ),
           ),
         ),
@@ -104,11 +113,17 @@ class _RecommendationCard extends StatefulWidget {
     required this.recommendation,
     required this.width,
     required this.pageScrollController,
+    required this.carouselScrollController,
+    required this.onExpand,
+    required this.onCollapse,
   });
 
   final Recommendation recommendation;
   final double width;
   final ScrollController pageScrollController;
+  final ScrollController carouselScrollController;
+  final ValueChanged<VoidCallback> onExpand;
+  final VoidCallback onCollapse;
 
   @override
   State<_RecommendationCard> createState() => _RecommendationCardState();
@@ -125,11 +140,13 @@ class _RecommendationCardState extends State<_RecommendationCard> {
   }
 
   void _expand() {
+    widget.onExpand(_collapse);
     _overlayController.show();
   }
 
   void _collapse() {
     _overlayController.hide();
+    widget.onCollapse();
   }
 
   @override
@@ -158,6 +175,13 @@ class _RecommendationCardState extends State<_RecommendationCard> {
                   controller.position.pointerScroll(-details.delta.dy);
                 }
               },
+              onHorizontalDragUpdate: (details) {
+                final controller = widget.carouselScrollController;
+                if (controller.hasClients) {
+                  controller.position.pointerScroll(-details.delta.dx);
+                }
+              },
+              onHorizontalDragEnd: (_) => _collapse(),
               child: _buildCard(expanded: true),
             ),
           ),
