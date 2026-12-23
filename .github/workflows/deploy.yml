@@ -40,7 +40,7 @@ jobs:
         run: flutter build web --release --base-href "/${{ github.event.repository.name }}/" --web-content-hash
 
       - name: Write deployment version
-        run: echo "{\\"version\\":\\"${GITHUB_SHA}\\"}" > build/web/version.json
+        run: printf '{"version":"%s"}\n' "$GITHUB_SHA" > build/web/version.json
 
 
       - name: Upload artifact
