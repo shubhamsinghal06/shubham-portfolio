@@ -249,13 +249,14 @@ class PortfolioData {
       period: '25 Sep 2023 - 30 Jun 2025',
       location: 'Bangalore (Remote)',
       achievements: [
-        'Designed and delivered high-impact mobile SDKs for iOS and Android, enabling new partner experiences and revenue streams worth millions',
-        'Hall of Fame Award (2025) for exceptional performance across 2024',
-        'Q3 Department Award (2024) for outstanding contributions',
-        '7 consecutive monthly Associate Recognitions for consistent excellence',
-        'Served as a Mobile Subject Matter Expert, mentoring engineers and coordinating onshore and offshore teams to deliver reliable mobile solutions',
-        'Integrated and supported critical third-party SDKs, including FraudNet, Adobe Target, Adobe Analytics and Decibel, strengthening fraud prevention, analytics and product experimentation',
-        'Certified in Targeted Selection Interview techniques - applied in hiring',
+        'Solely Developed and Delivered a High-Impact Mobile SDK across iOS and Android, enabling new revenue streams. Built the iOS SDK using Swift, UIKit, and SwiftUI, distributed through CocoaPods and Swift Package Manager; built the Android SDK using Kotlin, Jetpack Compose, and XML-based UI, distributed through Maven Central.',
+        'Received the Hall of Fame Award (2025) for exceptional contributions throughout 2024, along with the Q3 Department Award (2024) and 7 Consecutive Monthly Associate Recognitions for consistent performance and dedication.',
+        'Spearheaded Solution Documentation and Feature Requirements, translating functional needs into technical solutions and supporting seamless integration of new mobile application features.',
+        'Established Comprehensive Mobile Development Guidelines covering Engineer Onboarding, Coding Standards, Git Pre-PR Checklists, Deployment Workflows, and Team Collaboration Processes, ensuring consistency across development teams.',
+        'Led and Supervised Mobile Releases across iOS and Android, ensuring streamlined deployments and consistent delivery.',
+        'Fostered Cross-Team Collaboration to maintain operational excellence, coordinate engineering efforts, and meet project timelines.',
+        'Contributed to Mobile Developer Hiring and earned certification in Targeted Selection Interview techniques.'
+      
       ],
     ),
     Experience(
