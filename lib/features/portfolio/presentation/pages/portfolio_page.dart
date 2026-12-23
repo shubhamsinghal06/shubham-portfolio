@@ -24,6 +24,27 @@ class PortfolioPage extends StatefulWidget {
 class _PortfolioPageState extends State<PortfolioPage> {
   final _scrollController = ScrollController();
   final _scrollContentKey = GlobalKey();
+  double _lastScrollOffset = 0;
+  bool _showMobileHeader = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(_handleScroll);
+  }
+
+  void _handleScroll() {
+    if (!mounted || MediaQuery.sizeOf(context).width >= 650) return;
+
+    final currentOffset = _scrollController.position.pixels;
+    final delta = currentOffset - _lastScrollOffset;
+    _lastScrollOffset = currentOffset;
+
+    final shouldShow = currentOffset <= 0 || delta < -2;
+    if (shouldShow != _showMobileHeader) {
+      setState(() => _showMobileHeader = shouldShow);
+    }
+  }
 
   // Use the same labels as the navigation menu so section titles, menu
   // entries and navigation identifiers cannot drift apart.
@@ -64,6 +85,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
 
   @override
   void dispose() {
+    _scrollController.removeListener(_handleScroll);
     _scrollController.dispose();
     super.dispose();
   }
@@ -85,7 +107,15 @@ class _PortfolioPageState extends State<PortfolioPage> {
         child: LayoutBuilder(
         builder: (context, constraints) => Column(
           children: [
-            PortfolioHeader(onNavigate: _navigate),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeInOut,
+              alignment: Alignment.topCenter,
+              child: MediaQuery.sizeOf(context).width >= 650 ||
+                      _showMobileHeader
+                  ? PortfolioHeader(onNavigate: _navigate)
+                  : const SizedBox(width: double.infinity, height: 0),
+            ),
             Expanded(
               child: SelectionArea(
                 child: SingleChildScrollView(
