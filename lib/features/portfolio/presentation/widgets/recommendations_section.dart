@@ -68,7 +68,7 @@ class _RecommendationsSectionState extends State<RecommendationsSection> {
             ),
           ),
         SizedBox(
-            height: 350,
+            height: 300,
             child: ListView.separated(
             controller: _scrollController,
             scrollDirection: Axis.horizontal,
