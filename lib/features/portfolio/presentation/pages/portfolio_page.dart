@@ -28,6 +28,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
   double _lastScrollOffset = 0;
   double _scrollDeltaAccumulator = 0;
   bool _showMobileHeader = true;
+  VoidCallback? _collapseExpandedRecommendation;
 
   @override
   void initState() {
@@ -131,7 +132,12 @@ class _PortfolioPageState extends State<PortfolioPage> {
                   : const SizedBox(width: double.infinity, height: 0),
             ),
             Expanded(
-              child: SingleChildScrollView(
+              child: Listener(
+                // The expanded recommendation is an overlay. Taps outside it
+                // land on this page listener and collapse it, while the
+                // underlying control still receives its normal interaction.
+                onPointerDown: (_) => _collapseExpandedRecommendation?.call(),
+                child: SingleChildScrollView(
                   controller: _scrollController,
                   child: SizedBox(
                     key: _scrollContentKey,
@@ -170,6 +176,8 @@ class _PortfolioPageState extends State<PortfolioPage> {
                                 title: 'Recommendations',
                                 child: RecommendationsSection(
                                   pageScrollController: _scrollController,
+                                  onRegisterCollapse: (collapse) =>
+                                      _collapseExpandedRecommendation = collapse,
                                 ),
                               ),
                               PortfolioSection(
@@ -232,6 +240,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
                     ),
                   ),
                 ),
+              ),
             ),
           ],
         ),
