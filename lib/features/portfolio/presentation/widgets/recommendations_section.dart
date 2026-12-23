@@ -288,7 +288,7 @@ class _RecommendationCardState extends State<_RecommendationCard> {
                 onTap: _openProfile,
                 borderRadius: BorderRadius.circular(10),
                 child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     ClipOval(
                       child: Image.network(
@@ -338,10 +338,13 @@ class _RecommendationCardState extends State<_RecommendationCard> {
                       ),
                     ),
                     const SizedBox(width: 6),
-                    const Icon(
-                      Icons.open_in_new_rounded,
-                      size: 14,
-                      color: AppColors.muted,
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: const Icon(
+                        Icons.open_in_new_rounded,
+                        size: 14,
+                        color: AppColors.muted,
+                      ),
                     ),
                   ],
                 ),
