@@ -73,9 +73,8 @@ class _PortfolioPageState extends State<PortfolioPage> {
       return;
     }
 
-    // Navigate to each section's divider so the heading remains comfortably
-    // visible below it. Measuring within the
-    // scroll content avoids ensureVisible issues with browser pinch-zoom.
+    // Align the section heading itself at the top of the scroll content.
+    // Measuring within the scroll content avoids ensureVisible issues with browser pinch-zoom.
     final targetObject = target.findRenderObject();
     final contentObject = contentContext.findRenderObject();
     if (targetObject is! RenderBox || contentObject is! RenderBox) return;
@@ -131,8 +130,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
                   : const SizedBox(width: double.infinity, height: 0),
             ),
             Expanded(
-              child: SelectionArea(
-                child: SingleChildScrollView(
+              child: SingleChildScrollView(
                   controller: _scrollController,
                   child: SizedBox(
                     key: _scrollContentKey,
@@ -152,48 +150,56 @@ class _PortfolioPageState extends State<PortfolioPage> {
                               const SizedBox(height: 10),
                               PortfolioSection(
                                 headingKey: _keys['About'],
+                                onHeadingTap: () => _navigate('About'),
                                 number: '01',
                                 title: 'About',
                                 child: AboutSection(),
                               ),
                               PortfolioSection(
                                 headingKey: _keys['Experience'],
+                                onHeadingTap: () => _navigate('Experience'),
                                 number: '02',
                                 title: 'Experience',
                                 child: ExperienceSection(),
                               ),
                               PortfolioSection(
                                 headingKey: _keys['Projects'],
+                                onHeadingTap: () => _navigate('Projects'),
                                 number: '03',
                                 title: 'Projects',
                                 child: ProjectsSection(onOpen: _open),
                               ),
                               PortfolioSection(
                                 headingKey: _keys['Skills'],
+                                onHeadingTap: () => _navigate('Skills'),
                                 number: '04',
                                 title: 'Skills',
                                 child: SkillsSection(),
                               ),
                               PortfolioSection(
                                 headingKey: _keys['Recognition'],
+                                onHeadingTap: () => _navigate('Recognition'),
                                 number: '05',
                                 title: 'Recognition',
                                 child: RecognitionSection(),
                               ),
                               PortfolioSection(
                                 headingKey: _keys['Education'],
+                                onHeadingTap: () => _navigate('Education'),
                                 number: '06',
                                 title: 'Education',
                                 child: EducationSection(),
                               ),
                               PortfolioSection(
                                 headingKey: _keys['Certifications'],
+                                onHeadingTap: () => _navigate('Certifications'),
                                 number: '07',
                                 title: 'Certifications',
                                 child: CertificationsSection(),
                               ),
                               PortfolioSection(
                                 headingKey: _keys['Contact'],
+                                onHeadingTap: () => _navigate('Contact'),
                                 number: '08',
                                 title: 'Contact',
                                 child: ContactSection(onOpen: _open),
@@ -216,7 +222,6 @@ class _PortfolioPageState extends State<PortfolioPage> {
                     ),
                   ),
                 ),
-              ),
             ),
           ],
         ),
