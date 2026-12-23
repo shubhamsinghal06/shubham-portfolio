@@ -280,9 +280,7 @@ class _RecommendationCardState extends State<_RecommendationCard> {
         ),
         child: Padding(
           padding: const EdgeInsets.all(18),
-          child: SingleChildScrollView(
-            physics: const ClampingScrollPhysics(),
-            child: Column(
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -360,22 +358,32 @@ class _RecommendationCardState extends State<_RecommendationCard> {
               const SizedBox(height: 12),
               const Divider(height: 1, color: AppColors.line),
               const SizedBox(height: 12),
-              AnimatedSize(
-                duration: const Duration(milliseconds: 320),
-                curve: Curves.easeInOutCubic,
-                alignment: Alignment.topCenter,
-                child: Text(
+              if (expanded)
+                Flexible(
+                  fit: FlexFit.loose,
+                  child: SingleChildScrollView(
+                    physics: const ClampingScrollPhysics(),
+                    child: Text(
+                      recommendation.text,
+                      style: const TextStyle(
+                        color: AppColors.ink,
+                        fontSize: 12,
+                        height: 1.65,
+                      ),
+                    ),
+                  ),
+                )
+              else
+                Text(
                   recommendation.text,
-                  maxLines: expanded ? null : 5,
-                  overflow:
-                      expanded ? TextOverflow.visible : TextOverflow.ellipsis,
+                  maxLines: 5,
+                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: AppColors.ink,
                     fontSize: 12,
                     height: 1.65,
                   ),
                 ),
-              ),
               const SizedBox(height: 8),
               Align(
                 alignment: Alignment.centerLeft,
@@ -410,7 +418,6 @@ class _RecommendationCardState extends State<_RecommendationCard> {
                 ),
               ),
             ],
-          ),
           ),
         ),
       ),
