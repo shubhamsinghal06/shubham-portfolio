@@ -136,7 +136,7 @@ class PortfolioData {
     ),
     Project(
       name: 'HTH GeoBlue',
-      description: 'Optimized for inclusive use — from finding doctors to submitting claims. Built a native Okta Flutter plugin enabling secure global healthcare services. Full TalkBack & VoiceOver support.',
+      description: 'Optimized for inclusive use - from finding doctors to submitting claims. Built a native Okta Flutter plugin enabling secure global healthcare services. Full TalkBack & VoiceOver support.',
       tags: ['Flutter', 'Okta Plugin', 'Accessibility', 'Healthcare'],
       highlight: 'Global healthcare at scale',
       links: [
@@ -196,7 +196,7 @@ class PortfolioData {
     ),
     Project(
       name: 'Base Classes Package',
-      description: 'Published reusable widget package on pub.dev — easy integration for widget creation.',
+      description: 'Published reusable widget package on pub.dev - easy integration for widget creation.',
       tags: ['pub.dev', 'Flutter', 'Open Source'],
       highlight: 'Open source on pub.dev',
       links: [ProjectLink('pub.dev', 'https://pub.dev/packages/base_classes')],
@@ -218,8 +218,8 @@ class PortfolioData {
   static const List<Experience> experiences = [
     Experience(
       company: 'Tide',
-      role: 'Engineer, Mobile — 3',
-      period: '01 Sep 2025 – 06 Feb 2027',
+      role: 'Engineer, Mobile - 3',
+      period: '01 Sep 2025 - 06 Feb 2027',
       location: 'Delhi (Remote)',
       achievements: [
         'Recognized by Head of Engineering & UK CEO for delivering a stable, high-performing Profile Entry Point',
@@ -232,8 +232,8 @@ class PortfolioData {
     ),
     Experience(
       company: 'Bread Financial',
-      role: 'Engineer 3 — Floater Tech Lead',
-      period: '01 Jul 2025 – 31 Aug 2025',
+      role: 'Engineer 3 - Floater Tech Lead',
+      period: '01 Jul 2025 - 31 Aug 2025',
       location: 'Bangalore (Remote)',
       achievements: [
         'Served as Floater Tech Lead for all four mobile teams, providing technical leadership, architectural guidance and cross-team support',
@@ -245,7 +245,7 @@ class PortfolioData {
     Experience(
       company: 'Bread Financial',
       role: 'Engineer 2',
-      period: '25 Sep 2023 – 30 Jun 2025',
+      period: '25 Sep 2023 - 30 Jun 2025',
       location: 'Bangalore (Remote)',
       achievements: [
         'Designed and delivered high-impact mobile SDKs for iOS and Android, enabling new partner experiences and revenue streams worth millions',
@@ -254,13 +254,13 @@ class PortfolioData {
         '7 consecutive monthly Associate Recognitions for consistent excellence',
         'Served as a Mobile Subject Matter Expert, mentoring engineers and coordinating onshore and offshore teams to deliver reliable mobile solutions',
         'Integrated and supported critical third-party SDKs, including FraudNet, Adobe Target, Adobe Analytics and Decibel, strengthening fraud prevention, analytics and product experimentation',
-        'Certified in Targeted Selection Interview techniques — applied in hiring',
+        'Certified in Targeted Selection Interview techniques - applied in hiring',
       ],
     ),
     Experience(
       company: 'Cognizant',
       role: 'Associate Project',
-      period: '22 Oct 2021 – 22 Sep 2023',
+      period: '22 Oct 2021 - 22 Sep 2023',
       location: 'Noida',
       achievements: [
         'Received recognition from Cognizant CEO Ravi Kumar for designing and developing a native-backed Okta Flutter plugin that was adopted across multiple Flutter projects',
@@ -273,7 +273,7 @@ class PortfolioData {
     Experience(
       company: 'Algoworks',
       role: 'Software Developer',
-      period: '25 Feb 2019 – 20 Oct 2021',
+      period: '25 Feb 2019 - 20 Oct 2021',
       location: 'Noida',
       achievements: [
         'Led and supported junior Flutter developers across multiple projects, coordinating implementation, reviewing progress and helping the team deliver to plan',
@@ -286,7 +286,7 @@ class PortfolioData {
     Experience(
       company: 'iWebServices',
       role: 'Software Engineer',
-      period: '11 Jun 2018 – 15 Feb 2019',
+      period: '11 Jun 2018 - 15 Feb 2019',
       location: 'Noida',
       achievements: [
         'Developed native Android applications and implemented Bluetooth Low Energy (BLE) integrations for connected-device experiences',
@@ -310,39 +310,39 @@ class PortfolioData {
       'Consistent exceptional performance & dedication.',
     ),
     Award(
-      'CEO Recognition — Okta Flutter Plugin',
-      'Recognized by Cognizant CEO Ravi Kumar — plugin adopted across multiple Flutter projects.',
+      'CEO Recognition - Okta Flutter Plugin',
+      'Recognized by Cognizant CEO Ravi Kumar - plugin adopted across multiple Flutter projects.',
     ),
   ];
 
   static const List<Education> education = [
     Education(
       'Deenbandhu Chhotu Ram University',
-      'MBA — International Business',
-      '2019 – 2021 · CGPA 5.95',
+      'MBA - International Business',
+      '2019 - 2021 · CGPA 5.95',
     ),
     Education(
       'Deenbandhu Chhotu Ram University',
-      'B.Tech — Computer Science Engineering',
-      '2014 – 2018 · 7.41',
+      'B.Tech - Computer Science Engineering',
+      '2014 - 2018 · 7.41',
     ),
     Education(
       'Bright Scholar Senior Secondary School',
-      '12th CBSE — 86.2%',
+      '12th CBSE - 86.2%',
       '2014',
     ),
     Education(
       'Bright Scholar Senior Secondary School',
-      '10th CBSE — 9.2 CGPA',
+      '10th CBSE - 9.2 CGPA',
       '2012',
     ),
   ];
 
   static const List<String> certifications = [
-    'Targeted Selection Interview Techniques — 2024',
-    'Flutter 101 — Cognizant, 2023',
-    'iOS 101 — Cognizant, 2022',
-    'Native Android Application Development — APSMiND, 2016',
-    'C/C++ Programming — MexCom, 2010',
+    'Targeted Selection Interview Techniques - 2024',
+    'Flutter 101 - Cognizant, 2023',
+    'iOS 101 - Cognizant, 2022',
+    'Native Android Application Development - APSMiND, 2016',
+    'C/C++ Programming - MexCom, 2010',
   ];
 }
