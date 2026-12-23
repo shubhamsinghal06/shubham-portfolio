@@ -291,9 +291,9 @@ class PortfolioData {
       period: '11 Jun 2018 - 15 Feb 2019',
       location: 'Noida',
       achievements: [
-        'Developed native Android applications and implemented Bluetooth Low Energy (BLE) integrations for connected-device experiences',
-        'Built image-processing capabilities that improved application functionality and the end-user experience',
-        'Created a conversational chatbot using Dialogflow to make user interactions more accessible and engaging',
+        'Specialized in Native Android Application Development across multiple projects, implementing Bluetooth Low Energy (BLE) Integrations for connected-device functionality.',
+        'Developed Image Processing Solutions to enhance application capabilities and improve user experience.',
+        'Built a Chatbot using Dialogflow, improving user interactions and engagement.',
       ],
     ),
   ];
