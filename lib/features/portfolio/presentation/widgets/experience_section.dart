@@ -80,7 +80,7 @@ class ExperienceSection extends StatelessWidget {
                             final paragraph = job.achievements
                                 .map((item) => item.trim())
                                 .where((item) => item.isNotEmpty)
-                                .join('. ');
+                                .join(' ');
                             await Clipboard.setData(
                               ClipboardData(text: paragraph),
                             );
