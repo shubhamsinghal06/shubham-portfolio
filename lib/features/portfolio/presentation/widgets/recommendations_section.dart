@@ -30,51 +30,117 @@ class _RecommendationsSectionState extends State<RecommendationsSection> {
 
   @override
   Widget build(BuildContext context) {
-    final compact = MediaQuery.sizeOf(context).width < 650;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final compact = constraints.maxWidth < 650;
+        // On mobile, keep each card narrower than the viewport so the next
+        // recommendation remains visible as a clear horizontal-scroll cue.
+        final cardWidth = compact
+            ? (constraints.maxWidth * 0.78).clamp(250.0, 310.0)
+            : 440.0;
+        const cardGap = 16.0;
+        final sideInset = (constraints.maxWidth - cardWidth) / 2;
+        final itemExtent = cardWidth + cardGap;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-            height: 300,
-            child: ListView.separated(
-            controller: _scrollController,
-            scrollDirection: Axis.horizontal,
-            clipBehavior: Clip.none,
-            padding: const EdgeInsets.only(top: 4, bottom: 14, right: 8),
-            itemCount: PortfolioData.recommendations.length,
-            separatorBuilder: (context, index) => const SizedBox(width: 16),
-            itemBuilder: (context, index) => SizedBox(
-              width: compact ? 300 : 440,
-              child: Align(
-                alignment: Alignment.topLeft,
-                heightFactor: 1,
-                child: _RecommendationCard(
-                  recommendation: PortfolioData.recommendations[index],
-                  width: compact ? 300 : 440,
-                  pageScrollController: widget.pageScrollController,
-                  carouselScrollController: _scrollController,
-                  onExpand: (collapse) {
-                      widget.onRegisterCollapse(collapse);
-                  },
-                  onCollapse: () {
-                      widget.onRegisterCollapse(null);
-                  },
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              height: 300,
+              child: ListView.separated(
+                controller: _scrollController,
+                scrollDirection: Axis.horizontal,
+                physics: _RecommendationSnapPhysics(itemExtent: itemExtent),
+                clipBehavior: Clip.none,
+                padding: EdgeInsets.only(
+                  left: sideInset,
+                  top: 4,
+                  bottom: 14,
+                  right: sideInset,
+                ),
+                itemCount: PortfolioData.recommendations.length,
+                separatorBuilder: (context, index) =>
+                    const SizedBox(width: cardGap),
+                itemBuilder: (context, index) => SizedBox(
+                  width: cardWidth,
+                  child: Align(
+                    alignment: Alignment.topLeft,
+                    heightFactor: 1,
+                    child: _RecommendationCard(
+                      recommendation: PortfolioData.recommendations[index],
+                      width: cardWidth,
+                      carouselItemExtent: itemExtent,
+                      pageScrollController: widget.pageScrollController,
+                      carouselScrollController: _scrollController,
+                      onExpand: widget.onRegisterCollapse,
+                      onCollapse: () => widget.onRegisterCollapse(null),
+                    ),
+                  ),
                 ),
               ),
             ),
+            const SizedBox(height: 2),
+            Text(
+              'Recommendations from people I have worked with',
+              style: TextStyle(
+                color: AppColors.muted.withValues(alpha: 0.9),
+                fontSize: 11,
+                letterSpacing: 0.1,
+              ),
             ),
-          ),
-        const SizedBox(height: 2),
-        Text(
-          'Recommendations from people I have worked with',
-          style: TextStyle(
-            color: AppColors.muted.withValues(alpha: 0.9),
-            fontSize: 11,
-            letterSpacing: 0.1,
-          ),
-        ),
-      ],
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _RecommendationSnapPhysics extends ScrollPhysics {
+  const _RecommendationSnapPhysics({required this.itemExtent, super.parent});
+
+  final double itemExtent;
+
+  @override
+  _RecommendationSnapPhysics applyTo(ScrollPhysics? ancestor) {
+    return _RecommendationSnapPhysics(
+      itemExtent: itemExtent,
+      parent: buildParent(ancestor),
+    );
+  }
+
+  @override
+  Simulation? createBallisticSimulation(
+    ScrollMetrics position,
+    double velocity,
+  ) {
+    final tolerance = toleranceFor(position);
+    if ((velocity.abs() <= tolerance.velocity) &&
+        (position.pixels - position.minScrollExtent).abs() <=
+            tolerance.distance) {
+      return null;
+    }
+
+    var page = (position.pixels / itemExtent).round();
+    if (velocity > 300) {
+      page = (position.pixels / itemExtent).floor() + 1;
+    } else if (velocity < -300) {
+      page = (position.pixels / itemExtent).ceil() - 1;
+    }
+
+    final target = (page * itemExtent)
+        .clamp(position.minScrollExtent, position.maxScrollExtent)
+        .toDouble();
+
+    if ((target - position.pixels).abs() <= tolerance.distance) {
+      return null;
+    }
+
+    return ScrollSpringSimulation(
+      SpringDescription(mass: 1, stiffness: 180, damping: 24),
+      position.pixels,
+      target,
+      velocity,
+      tolerance: tolerance,
     );
   }
 }
@@ -83,6 +149,7 @@ class _RecommendationCard extends StatefulWidget {
   const _RecommendationCard({
     required this.recommendation,
     required this.width,
+    required this.carouselItemExtent,
     required this.pageScrollController,
     required this.carouselScrollController,
     required this.onExpand,
@@ -91,6 +158,7 @@ class _RecommendationCard extends StatefulWidget {
 
   final Recommendation recommendation;
   final double width;
+  final double carouselItemExtent;
   final ScrollController pageScrollController;
   final ScrollController carouselScrollController;
   final ValueChanged<VoidCallback> onExpand;
@@ -120,6 +188,20 @@ class _RecommendationCardState extends State<_RecommendationCard> {
     widget.onCollapse();
   }
 
+  void _snapCarouselToNearestCard() {
+    final controller = widget.carouselScrollController;
+    if (!controller.hasClients) return;
+
+    final position = controller.position;
+    final target = (position.pixels / widget.carouselItemExtent).round() *
+        widget.carouselItemExtent;
+    controller.animateTo(
+      target.clamp(position.minScrollExtent, position.maxScrollExtent).toDouble(),
+      duration: const Duration(milliseconds: 260),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return OverlayPortal(
@@ -136,9 +218,8 @@ class _RecommendationCardState extends State<_RecommendationCard> {
           child: SizedBox(
             width: widget.width,
             child: GestureDetector(
-              // The expanded card lives in an overlay, so the page's
-              // SingleChildScrollView cannot receive vertical drag gestures.
-              // Forward those drags to the page while preserving button taps.
+              // The expanded card lives in an overlay, so forward vertical
+              // drags to the page and horizontal drags to the carousel.
               behavior: HitTestBehavior.translucent,
               onVerticalDragUpdate: (details) {
                 final controller = widget.pageScrollController;
@@ -152,7 +233,10 @@ class _RecommendationCardState extends State<_RecommendationCard> {
                   controller.position.pointerScroll(-details.delta.dx);
                 }
               },
-              onHorizontalDragEnd: (_) => _collapse(),
+              onHorizontalDragEnd: (_) {
+                _snapCarouselToNearestCard();
+                _collapse();
+              },
               child: _buildCard(expanded: true),
             ),
           ),
@@ -276,7 +360,8 @@ class _RecommendationCardState extends State<_RecommendationCard> {
                 child: Text(
                   recommendation.text,
                   maxLines: expanded ? null : 5,
-                  overflow: expanded ? TextOverflow.visible : TextOverflow.ellipsis,
+                  overflow:
+                      expanded ? TextOverflow.visible : TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: AppColors.ink,
                     fontSize: 12,
@@ -291,7 +376,8 @@ class _RecommendationCardState extends State<_RecommendationCard> {
                   onPressed: expanded ? _collapse : _expand,
                   style: TextButton.styleFrom(
                     foregroundColor: AppColors.accent,
-                    padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 0, vertical: 4),
                     minimumSize: const Size(0, 30),
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
