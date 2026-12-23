@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../data/portfolio_data.dart';
+import '../../domain/entities/portfolio_entities.dart';
 
 class RecommendationsSection extends StatefulWidget {
   const RecommendationsSection({super.key});
