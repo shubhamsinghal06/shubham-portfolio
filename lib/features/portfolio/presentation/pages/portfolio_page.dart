@@ -12,6 +12,7 @@ import '../widgets/portfolio_header.dart';
 import '../widgets/portfolio_section.dart';
 import '../widgets/projects_section.dart';
 import '../widgets/recognition_section.dart';
+import '../widgets/recommendations_section.dart';
 import '../widgets/skills_section.dart';
 
 class PortfolioPage extends StatefulWidget {
@@ -163,44 +164,51 @@ class _PortfolioPageState extends State<PortfolioPage> {
                                 child: ExperienceSection(),
                               ),
                               PortfolioSection(
+                                headingKey: _keys['Recommendations'],
+                                onHeadingTap: () => _navigate('Recommendations'),
+                                number: '03',
+                                title: 'Recommendations',
+                                child: RecommendationsSection(),
+                              ),
+                              PortfolioSection(
                                 headingKey: _keys['Projects'],
                                 onHeadingTap: () => _navigate('Projects'),
-                                number: '03',
+                                number: '04',
                                 title: 'Projects',
                                 child: ProjectsSection(onOpen: _open),
                               ),
                               PortfolioSection(
                                 headingKey: _keys['Skills'],
                                 onHeadingTap: () => _navigate('Skills'),
-                                number: '04',
+                                number: '05',
                                 title: 'Skills',
                                 child: SkillsSection(),
                               ),
                               PortfolioSection(
                                 headingKey: _keys['Recognition'],
                                 onHeadingTap: () => _navigate('Recognition'),
-                                number: '05',
+                                number: '06',
                                 title: 'Recognition',
                                 child: RecognitionSection(),
                               ),
                               PortfolioSection(
                                 headingKey: _keys['Education'],
                                 onHeadingTap: () => _navigate('Education'),
-                                number: '06',
+                                number: '07',
                                 title: 'Education',
                                 child: EducationSection(),
                               ),
                               PortfolioSection(
                                 headingKey: _keys['Certifications'],
                                 onHeadingTap: () => _navigate('Certifications'),
-                                number: '07',
+                                number: '08',
                                 title: 'Certifications',
                                 child: CertificationsSection(),
                               ),
                               PortfolioSection(
                                 headingKey: _keys['Contact'],
                                 onHeadingTap: () => _navigate('Contact'),
-                                number: '08',
+                                number: '09',
                                 title: 'Contact',
                                 child: ContactSection(onOpen: _open),
                               ),
