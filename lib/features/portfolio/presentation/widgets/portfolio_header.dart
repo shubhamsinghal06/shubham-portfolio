@@ -9,6 +9,7 @@ class PortfolioHeader extends StatelessWidget {
   static const items = [
     'About',
     'Experience',
+    'Recommendations',
     'Projects',
     'Skills',
     'Recognition',
