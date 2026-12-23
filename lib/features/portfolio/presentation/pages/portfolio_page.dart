@@ -25,6 +25,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
   final _scrollController = ScrollController();
   final _scrollContentKey = GlobalKey();
   double _lastScrollOffset = 0;
+  double _scrollDeltaAccumulator = 0;
   bool _showMobileHeader = true;
 
   @override
@@ -40,9 +41,29 @@ class _PortfolioPageState extends State<PortfolioPage> {
     final delta = currentOffset - _lastScrollOffset;
     _lastScrollOffset = currentOffset;
 
-    final shouldShow = currentOffset <= 0 || delta < -2;
-    if (shouldShow != _showMobileHeader) {
-      setState(() => _showMobileHeader = shouldShow);
+    // Accumulate movement to avoid toggling the header on tiny scroll
+    // reversals, including offset adjustments while the header animates.
+    _scrollDeltaAccumulator += delta;
+
+    final reachedTop = currentOffset <= _scrollController.position.minScrollExtent;
+    final shouldShow = reachedTop ||
+        (_showMobileHeader
+            ? _scrollDeltaAccumulator < -16
+            : _scrollDeltaAccumulator < -16);
+
+    final shouldHide = _scrollDeltaAccumulator > 16;
+
+    if (reachedTop) {
+      _scrollDeltaAccumulator = 0;
+      if (!_showMobileHeader) {
+        setState(() => _showMobileHeader = true);
+      }
+    } else if (!_showMobileHeader && shouldShow) {
+      _scrollDeltaAccumulator = 0;
+      setState(() => _showMobileHeader = true);
+    } else if (_showMobileHeader && shouldHide) {
+      _scrollDeltaAccumulator = 0;
+      setState(() => _showMobileHeader = false);
     }
   }
 
