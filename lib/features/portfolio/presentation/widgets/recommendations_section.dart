@@ -258,6 +258,12 @@ class _RecommendationCardState extends State<_RecommendationCard> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 260),
         curve: Curves.easeOutCubic,
+        constraints: expanded
+            ? BoxConstraints(
+                maxHeight: MediaQuery.sizeOf(context).height * 0.75,
+              )
+            : const BoxConstraints(),
+        clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(14),
@@ -274,7 +280,9 @@ class _RecommendationCardState extends State<_RecommendationCard> {
         ),
         child: Padding(
           padding: const EdgeInsets.all(18),
-          child: Column(
+          child: SingleChildScrollView(
+            physics: const ClampingScrollPhysics(),
+            child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -402,6 +410,7 @@ class _RecommendationCardState extends State<_RecommendationCard> {
                 ),
               ),
             ],
+          ),
           ),
         ),
       ),
