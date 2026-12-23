@@ -236,10 +236,11 @@ class PortfolioData {
       period: '01 Jul 2025 - 31 Aug 2025',
       location: 'Bangalore (Remote)',
       achievements: [
-        'Served as Floater Tech Lead for all four mobile teams, providing technical leadership, architectural guidance and cross-team support',
-        'Acted as a technical gatekeeper for the mobile codebase, maintaining engineering quality, consistency and long-term scalability',
-        'Served as the escalation point for high-priority engineering issues that required support beyond individual teams',
-        'Prioritized and resolved critical technical debt in the CI/CD workflow, improving delivery reliability and overall development efficiency',
+        'Provided Technical Leadership and Architectural Oversight across multiple iOS and Android mobile teams.',
+        'Acted as the Gatekeeper for the Mobile Codebase, ensuring engineering quality, consistency, and scalability.',
+        'Served as the Escalation Point for High-Priority Issues that required deeper technical investigation beyond individual team engineers.',
+        'Led Mentoring and Onboarding of engineers, serving as a Go-to Expert for System Architecture, Application Flows, and Integration Patterns.',
+        'Addressed critical Technical Debt to improve the CI/CD Process and enhance Development Efficiency.',
       ],
     ),
     Experience(
