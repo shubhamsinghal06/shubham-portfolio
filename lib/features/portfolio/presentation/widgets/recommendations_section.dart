@@ -281,7 +281,6 @@ class _RecommendationCardState extends State<_RecommendationCard> {
         child: Padding(
           padding: const EdgeInsets.all(18),
           child: SingleChildScrollView(
-            shrinkWrap: true,
             physics: const ClampingScrollPhysics(),
             child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
