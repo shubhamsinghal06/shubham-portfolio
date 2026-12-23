@@ -265,11 +265,11 @@ class PortfolioData {
       period: '22 Oct 2021 - 22 Sep 2023',
       location: 'Noida',
       achievements: [
-        'Received recognition from Cognizant CEO Ravi Kumar for designing and developing a native-backed Okta Flutter plugin that was adopted across multiple Flutter projects',
-        'Trained more than 50 associates in Flutter, ranging from entry-level engineers to senior architects, helping strengthen mobile engineering capability across teams',
-        'Led the release lifecycle for multiple client mobile applications on both iOS and Android, coordinating readiness and store delivery',
-        'Prepared High-Level Design (HLD) and Low-Level Design (LLD) documents to clarify technical decisions and streamline the integration of new features',
-        'Assisted in mobile developer hiring',
+        'Received CEO Ravi Kumar\'s Recognition for designing and developing a Native-Backed Okta Flutter Plugin, which was subsequently adopted across multiple Flutter projects at Cognizant.',
+        'Trained 50+ Associates in Flutter development, ranging from Entry-Level Engineers to Senior Architects, strengthening Flutter expertise across the organization.',
+        'Led the Release of Multiple Mobile Applications for a single client across iOS and Android, ensuring smooth deployments and compliance with platform guidelines.',
+        'Authored High-Level Design (HLD) and Low-Level Design (LLD) Documents to define technical solutions and streamline the integration of new features.',
+        'Contributed to Mobile Developer Hiring by participating in recruitment processes.'
       ],
     ),
     Experience(
