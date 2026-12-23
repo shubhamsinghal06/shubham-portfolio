@@ -32,7 +32,7 @@ class ShubhamPortfolioApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'Shubham Singhal — Mobile Engineering Specialist',
+    title: 'Shubham Singhal - Mobile Engineering Specialist',
     debugShowCheckedModeBanner: false,
     theme: AppTheme.light,
     home: const PortfolioPage(),
