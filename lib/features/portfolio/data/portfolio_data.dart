@@ -221,14 +221,13 @@ class PortfolioData {
       role: 'Engineer, Mobile - 3',
       period: '01 Sep 2025 - 06 Feb 2027',
       location: 'Delhi (Remote)',
-      achievements: [
-        'Recognized by Head of Engineering & UK CEO for delivering a stable, high-performing Profile Entry Point',
-        'Built Multi-Payment Options (Account, Cards, UPI AutoPay) and led UPI Payments integration across all billing flows',
-        'Co-authored auto-charge architecture that reversed subscription conversion drops',
-        'Led end-to-end Business Phone Number (eSIM) delivery: provisioning, porting, Data Boost',
-        'Built Server-Driven UI (SDUI) widgets that enabled upsells and pricing updates without requiring app releases',
-        'Improved localization across the UK, EU and India, supported by Patrol end-to-end testing and controlled LaunchDarkly rollouts',
-      ],
+      achievements:         'Led the implementation and rollout of UPI Payments across all billing flows, expanding payment capabilities.',
+        'Built & Deployed the Multi-Payment Page, enabling a seamless billing experience with multiple payment options.',
+        'Delivered Business Phone Number (eSIM) capabilities, including provisioning, number porting, and Data Boost.',
+        'Worked on Subscription features, including Plan Upgrades & Downgrades, enhancing subscription management.',
+        'Leveraged Backend-for-Frontend (BFF) services to deliver dynamic Server-Driven UI (SDUI) and remotely configurable content.',
+        'Collaborated with cross-functional teams to deliver scalable, high-quality mobile billing solutions.'
+      ,
     ),
     Experience(
       company: 'Bread Financial',
