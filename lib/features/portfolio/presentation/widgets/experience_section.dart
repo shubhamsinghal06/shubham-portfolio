@@ -108,12 +108,20 @@ class ExperienceSection extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 2),
-                    Text(
-                      job.period,
-                      style: const TextStyle(
-                        color: AppColors.muted,
-                        fontSize: 12,
-                      ),
+                    Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 2,
+                      children: [
+                        _buildCopyableDate(context, job.period.split(' - ').first, 'start'),
+                        const Text(
+                          ' - ',
+                          style: TextStyle(
+                            color: AppColors.muted,
+                            fontSize: 12,
+                          ),
+                        ),
+                        _buildCopyableDate(context, job.period.split(' - ').last, 'end'),
+                      ],
                     ),
                     const SizedBox(height: 5),
                     Text(
@@ -167,4 +175,70 @@ class ExperienceSection extends StatelessWidget {
       );
     }).toList(),
   );
+
+  Widget _buildCopyableDate(
+    BuildContext context,
+    String date,
+    String dateType,
+  ) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          date,
+          style: const TextStyle(
+            color: AppColors.muted,
+            fontSize: 12,
+          ),
+        ),
+        IconButton(
+          tooltip: 'Copy $dateType date as DD/MM/YYYY',
+          onPressed: () async {
+            final formattedDate = _formatDateForClipboard(date);
+            await Clipboard.setData(ClipboardData(text: formattedDate));
+            if (context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text('$dateType date copied: $formattedDate'),
+                  duration: const Duration(seconds: 2),
+                ),
+              );
+            }
+          },
+          icon: const Icon(Icons.copy_rounded, size: 12),
+          color: AppColors.muted,
+          padding: const EdgeInsets.symmetric(horizontal: 3),
+          constraints: const BoxConstraints(
+            minWidth: 22,
+            minHeight: 22,
+          ),
+          visualDensity: VisualDensity.compact,
+        ),
+      ],
+    );
+  }
+
+  String _formatDateForClipboard(String date) {
+    final parts = date.trim().split(RegExp(r'\\s+'));
+    if (parts.length != 3) return date;
+
+    const months = {
+      'Jan': '01',
+      'Feb': '02',
+      'Mar': '03',
+      'Apr': '04',
+      'May': '05',
+      'Jun': '06',
+      'Jul': '07',
+      'Aug': '08',
+      'Sep': '09',
+      'Oct': '10',
+      'Nov': '11',
+      'Dec': '12',
+    };
+
+    final month = months[parts[1]];
+    if (month == null) return date;
+    return '${parts[0].padLeft(2, '0')}/$month/${parts[2]}';
+  }
 }
