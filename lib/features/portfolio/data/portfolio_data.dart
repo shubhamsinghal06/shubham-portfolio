@@ -278,11 +278,11 @@ class PortfolioData {
       period: '25 Feb 2019 - 20 Oct 2021',
       location: 'Noida',
       achievements: [
-        'Led and supported junior Flutter developers across multiple projects, coordinating implementation, reviewing progress and helping the team deliver to plan',
-        'Frequently took ownership of delayed projects, identified delivery risks and brought execution back on track through practical planning and focused coordination',
-        'Prepared detailed estimates for hybrid and native mobile projects, helping teams plan effort, allocate resources and set realistic delivery timelines',
-        'Delivered multiple iOS and Android applications to their respective app stores, following platform guidelines and managing smooth release cycles',
-        'Contributed to recruitment by interviewing mobile engineering candidates and supporting the hiring of backend engineers',
+        'Trusted to revive delayed projects, successfully bringing them back on track through strategic planning, execution and effective coordination to achieve timely delivery.',
+        'Led and managed teams of junior Flutter developers across multiple projects, ensuring smooth execution, team coordination and timely completion.',
+        'Delivered multiple iOS and Android applications to their respective app stores, ensuring platform compliance and seamless release cycles.',
+        'Provided accurate project estimates for hybrid and native mobile applications, supporting effective resource allocation and realistic project timelines.',
+        'Contributed to technical recruitment by conducting interviews for mobile engineering candidates and assisting in backend engineer hiring.',
       ],
     ),
     Experience(
