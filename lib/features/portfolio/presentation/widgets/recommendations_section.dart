@@ -71,25 +71,9 @@ class _RecommendationsSectionState extends State<RecommendationsSection> {
             itemBuilder: (context, index) => SizedBox(
               width: compact ? 300 : 440,
               height: 330,
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  Positioned(
-                    top: 0,
-                    left: 0,
-                    child: OverflowBox(
-                      alignment: Alignment.topLeft,
-                      minHeight: 0,
-                      maxHeight: double.infinity,
-                      child: SizedBox(
-                        width: compact ? 300 : 440,
-                        child: _RecommendationCard(
-                          recommendation: PortfolioData.recommendations[index],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+              child: _RecommendationCard(
+                recommendation: PortfolioData.recommendations[index],
+                width: compact ? 300 : 440,
               ),
             ),
           ),
@@ -109,16 +93,21 @@ class _RecommendationsSectionState extends State<RecommendationsSection> {
 }
 
 class _RecommendationCard extends StatefulWidget {
-  const _RecommendationCard({required this.recommendation});
+  const _RecommendationCard({
+    required this.recommendation,
+    required this.width,
+  });
 
   final Recommendation recommendation;
+  final double width;
 
   @override
   State<_RecommendationCard> createState() => _RecommendationCardState();
 }
 
 class _RecommendationCardState extends State<_RecommendationCard> {
-  bool _expanded = false;
+  final _overlayController = OverlayPortalController();
+  final _layerLink = LayerLink();
   bool _hovered = false;
 
   Future<void> _openProfile() async {
@@ -126,8 +115,36 @@ class _RecommendationCardState extends State<_RecommendationCard> {
     await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
+  void _expand() {
+    _overlayController.show();
+  }
+
+  void _collapse() {
+    _overlayController.hide();
+  }
+
   @override
   Widget build(BuildContext context) {
+    return OverlayPortal(
+      controller: _overlayController,
+      overlayChildBuilder: (context) => CompositedTransformFollower(
+        link: _layerLink,
+        showWhenUnlinked: false,
+        targetAnchor: Alignment.topLeft,
+        followerAnchor: Alignment.topLeft,
+        child: SizedBox(
+          width: widget.width,
+          child: _buildCard(expanded: true),
+        ),
+      ),
+      child: CompositedTransformTarget(
+        link: _layerLink,
+        child: _buildCard(expanded: false),
+      ),
+    );
+  }
+
+  Widget _buildCard({required bool expanded}) {
     final recommendation = widget.recommendation;
 
     return MouseRegion(
@@ -144,10 +161,10 @@ class _RecommendationCardState extends State<_RecommendationCard> {
           boxShadow: [
             BoxShadow(
               color: AppColors.ink.withValues(
-                alpha: _expanded ? 0.13 : (_hovered ? 0.09 : 0.055),
+                alpha: expanded ? 0.13 : (_hovered ? 0.09 : 0.055),
               ),
-              blurRadius: _expanded ? 28 : (_hovered ? 20 : 14),
-              offset: Offset(0, _expanded ? 12 : (_hovered ? 8 : 5)),
+              blurRadius: expanded ? 28 : (_hovered ? 20 : 14),
+              offset: Offset(0, expanded ? 12 : (_hovered ? 8 : 5)),
             ),
           ],
         ),
@@ -237,8 +254,8 @@ class _RecommendationCardState extends State<_RecommendationCard> {
                 alignment: Alignment.topCenter,
                 child: Text(
                   recommendation.text,
-                  maxLines: _expanded ? null : 5,
-                  overflow: _expanded ? TextOverflow.visible : TextOverflow.ellipsis,
+                  maxLines: expanded ? null : 5,
+                  overflow: expanded ? TextOverflow.visible : TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: AppColors.ink,
                     fontSize: 12,
@@ -250,7 +267,7 @@ class _RecommendationCardState extends State<_RecommendationCard> {
               Align(
                 alignment: Alignment.centerLeft,
                 child: TextButton(
-                  onPressed: () => setState(() => _expanded = !_expanded),
+                  onPressed: expanded ? _collapse : _expand,
                   style: TextButton.styleFrom(
                     foregroundColor: AppColors.accent,
                     padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 4),
@@ -261,7 +278,7 @@ class _RecommendationCardState extends State<_RecommendationCard> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        _expanded ? 'Read less' : 'Read more',
+                        expanded ? 'Read less' : 'Read more',
                         style: const TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
@@ -269,7 +286,7 @@ class _RecommendationCardState extends State<_RecommendationCard> {
                       ),
                       const SizedBox(width: 4),
                       Icon(
-                        _expanded
+                        expanded
                             ? Icons.keyboard_arrow_up_rounded
                             : Icons.keyboard_arrow_down_rounded,
                         size: 16,
