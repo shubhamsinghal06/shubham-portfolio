@@ -221,13 +221,14 @@ class PortfolioData {
       role: 'Engineer, Mobile - 3',
       period: '01 Sep 2025 - 06 Feb 2027',
       location: 'Delhi (Remote)',
-      achievements:         'Led the implementation and rollout of UPI Payments across all billing flows, expanding payment capabilities.',
+      achievements: [
+        'Led the implementation and rollout of UPI Payments across all billing flows, expanding payment capabilities.',
         'Built & Deployed the Multi-Payment Page, enabling a seamless billing experience with multiple payment options.',
         'Delivered Business Phone Number (eSIM) capabilities, including provisioning, number porting, and Data Boost.',
         'Worked on Subscription features, including Plan Upgrades & Downgrades, enhancing subscription management.',
         'Leveraged Backend-for-Frontend (BFF) services to deliver dynamic Server-Driven UI (SDUI) and remotely configurable content.',
         'Collaborated with cross-functional teams to deliver scalable, high-quality mobile billing solutions.'
-      ,
+      ],
     ),
     Experience(
       company: 'Bread Financial',
