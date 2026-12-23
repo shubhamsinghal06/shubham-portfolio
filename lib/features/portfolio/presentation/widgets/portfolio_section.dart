@@ -28,13 +28,13 @@ class PortfolioSection extends StatelessWidget {
         children: [
           const SizedBox(height: 28),
           Divider(
+            key: headingKey,
             height: 1,
             thickness: 1,
             color: AppColors.line,
           ),
           const SizedBox(height: 28),
           InkWell(
-            key: headingKey,
             onTap: onHeadingTap,
             borderRadius: BorderRadius.circular(7),
             child: Row(
