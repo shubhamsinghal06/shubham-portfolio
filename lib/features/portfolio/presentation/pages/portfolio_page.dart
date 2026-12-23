@@ -46,24 +46,17 @@ class _PortfolioPageState extends State<PortfolioPage> {
     _scrollDeltaAccumulator += delta;
 
     final reachedTop = currentOffset <= _scrollController.position.minScrollExtent;
-    final shouldShow = reachedTop ||
-        (_showMobileHeader
-            ? _scrollDeltaAccumulator < -16
-            : _scrollDeltaAccumulator < -16);
-
-    final shouldHide = _scrollDeltaAccumulator > 16;
-
     if (reachedTop) {
       _scrollDeltaAccumulator = 0;
       if (!_showMobileHeader) {
         setState(() => _showMobileHeader = true);
       }
-    } else if (!_showMobileHeader && shouldShow) {
-      _scrollDeltaAccumulator = 0;
-      setState(() => _showMobileHeader = true);
-    } else if (_showMobileHeader && shouldHide) {
+    } else if (_showMobileHeader && _scrollDeltaAccumulator > 16) {
       _scrollDeltaAccumulator = 0;
       setState(() => _showMobileHeader = false);
+    } else if (!_showMobileHeader && _scrollDeltaAccumulator < -16) {
+      _scrollDeltaAccumulator = 0;
+      setState(() => _showMobileHeader = true);
     }
   }
 
