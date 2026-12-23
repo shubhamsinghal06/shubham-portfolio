@@ -31,10 +31,9 @@ class ExperienceSection extends StatelessWidget {
                     Positioned(
                       left: 4,
                       top: timelineTop,
-                      bottom: isLast ? null : -25,
+                      bottom: isLast ? 0 : -25,
                       child: Container(
                         width: 1.5,
-                        height: isLast ? 18 : null,
                         color: AppColors.line,
                       ),
                     ),
