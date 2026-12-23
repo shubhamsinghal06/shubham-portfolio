@@ -9,9 +9,11 @@ class RecommendationsSection extends StatefulWidget {
   const RecommendationsSection({
     super.key,
     required this.pageScrollController,
+    required this.onRegisterCollapse,
   });
 
   final ScrollController pageScrollController;
+  final ValueChanged<VoidCallback?> onRegisterCollapse;
 
   @override
   State<RecommendationsSection> createState() => _RecommendationsSectionState();
@@ -66,11 +68,7 @@ class _RecommendationsSectionState extends State<RecommendationsSection> {
               ],
             ),
           ),
-        Listener(
-          // A tap outside the overlay lands on the underlying page. Close
-          // the expanded card without consuming that underlying interaction.
-          onPointerDown: (_) => _collapseExpandedCard?.call(),
-          child: SizedBox(
+        SizedBox(
             height: 350,
             child: ListView.separated(
             controller: _scrollController,
@@ -81,19 +79,23 @@ class _RecommendationsSectionState extends State<RecommendationsSection> {
             separatorBuilder: (context, index) => const SizedBox(width: 16),
             itemBuilder: (context, index) => SizedBox(
               width: compact ? 300 : 440,
-              height: 330,
               child: _RecommendationCard(
                 recommendation: PortfolioData.recommendations[index],
                 width: compact ? 300 : 440,
                 pageScrollController: widget.pageScrollController,
                 carouselScrollController: _scrollController,
-                onExpand: (collapse) => _collapseExpandedCard = collapse,
-                onCollapse: () => _collapseExpandedCard = null,
+                onExpand: (collapse) {
+                  _collapseExpandedCard = collapse;
+                  widget.onRegisterCollapse(collapse);
+                },
+                onCollapse: () {
+                  _collapseExpandedCard = null;
+                  widget.onRegisterCollapse(null);
+                },
               ),
             ),
             ),
           ),
-        ),
         const SizedBox(height: 2),
         Text(
           'Recommendations from people I have worked with',
