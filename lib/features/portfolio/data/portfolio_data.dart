@@ -309,6 +309,33 @@ class PortfolioData {
     ),
   ];
 
+  static const List<Recommendation> recommendations = [
+    Recommendation(
+      name: 'Branislav Stojkovic',
+      designation: 'Senior Engineering Lead',
+      date: 'December 15, 2026',
+      context: 'Managed Shubham directly',
+      profileUrl: 'https://www.linkedin.com/in/branislav-stojkovic/',
+      photoUrl:
+          'https://media.licdn.com/dms/image/v2/D4D03AQGXMWFTGUZU9A/profile-displayphoto-scale_100_100/B4DaF3fRu7GUAY-/0/1793006052405?e=1799884800&v=beta&t=o1nx7ZJvn2joibMuKP6sJD6PPq4McNDwdyl3Cd1CLds',
+      text:
+          'Had a pleasure of working directly with Shubham at Tide. During that time he demonstrated good technical skills and high level of professionalism and team-work. He completed his tasks on time and communicated with the rest of the team effectively. He handled ambiguity well and adapted to change when necessary.',
+    ),
+    Recommendation(
+      name: 'Eric Narvaez',
+      designation: 'Senior Software Engineering Manager - Mobile Build and Support',
+      date: 'August 29, 2025',
+      context: 'Managed Shubham directly',
+      profileUrl: 'https://www.linkedin.com/in/eric-narvaez/',
+      photoUrl:
+          'https://media.licdn.com/dms/image/v2/C4E03AQGNuhnqcLqk8w/profile-displayphoto-shrink_100_100/profile-displayphoto-shrink_100_100/0/1610840011072?e=1799884800&v=beta&t=cabpg4IsuX9jWV3dnYNreP1ZNBfqN-6-Fd7KsXpToiA',
+      text:
+          'Shubham was a fantastic asset to the Mobile Software Engineering team while at Bread Financial. He was a team player from day one all the way until a project was completed. His progression within the organization speaks for itself, and he was a "go-to" person for many Software Engineers to get insights on new ideas, integrations, and implementation approaches.\\n\\n'
+          'He is someone who serves for the betterment of the Software Engineering teams, even if it goes beyond a normal workday\\'s set of hours. He is focused, driven, and delivers on what he commits to. He takes on new challenges head-first and keeps bigger picture items in mind, such as Architecture and multi-channel impact.\\n\\n'
+          'Shubham can lead a team effectively, with a great culture-building stride in his approach. Any team that he is leading will be well-positioned to be successful in their endeavors.',
+    ),
+  ];
+
   static const List<Award> awards = [
     Award(
       'Hall of Fame Award 2025',
