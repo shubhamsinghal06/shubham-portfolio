@@ -21,7 +21,6 @@ class RecommendationsSection extends StatefulWidget {
 
 class _RecommendationsSectionState extends State<RecommendationsSection> {
   final _scrollController = ScrollController();
-  VoidCallback? _collapseExpandedCard;
 
   void _scroll(bool forward) {
     if (!_scrollController.hasClients) return;
@@ -88,12 +87,10 @@ class _RecommendationsSectionState extends State<RecommendationsSection> {
                   pageScrollController: widget.pageScrollController,
                   carouselScrollController: _scrollController,
                   onExpand: (collapse) {
-                    _collapseExpandedCard = collapse;
-                    widget.onRegisterCollapse(collapse);
+                      widget.onRegisterCollapse(collapse);
                   },
                   onCollapse: () {
-                    _collapseExpandedCard = null;
-                    widget.onRegisterCollapse(null);
+                      widget.onRegisterCollapse(null);
                   },
                 ),
               ),
