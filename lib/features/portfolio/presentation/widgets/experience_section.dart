@@ -181,40 +181,34 @@ class ExperienceSection extends StatelessWidget {
     String date,
     String dateType,
   ) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          date,
-          style: const TextStyle(
-            color: AppColors.muted,
-            fontSize: 12,
+    final formattedDate = _formatDateForClipboard(date);
+
+    return Tooltip(
+      message: 'Tap to copy $formattedDate',
+      child: InkWell(
+        onTap: () async {
+          await Clipboard.setData(ClipboardData(text: formattedDate));
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('$dateType date copied: $formattedDate'),
+                duration: const Duration(seconds: 2),
+              ),
+            );
+          }
+        },
+        borderRadius: BorderRadius.circular(4),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 3),
+          child: Text(
+            date,
+            style: const TextStyle(
+              color: AppColors.muted,
+              fontSize: 12,
+            ),
           ),
         ),
-        IconButton(
-          tooltip: 'Copy $dateType date as DD/MM/YYYY',
-          onPressed: () async {
-            final formattedDate = _formatDateForClipboard(date);
-            await Clipboard.setData(ClipboardData(text: formattedDate));
-            if (context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text('$dateType date copied: $formattedDate'),
-                  duration: const Duration(seconds: 2),
-                ),
-              );
-            }
-          },
-          icon: const Icon(Icons.copy_rounded, size: 12),
-          color: AppColors.muted,
-          padding: const EdgeInsets.symmetric(horizontal: 3),
-          constraints: const BoxConstraints(
-            minWidth: 22,
-            minHeight: 22,
-          ),
-          visualDensity: VisualDensity.compact,
-        ),
-      ],
+      ),
     );
   }
 
