@@ -33,8 +33,15 @@ jobs:
       - name: Get dependencies
         run: flutter pub get
 
+      - name: Inject deployment version
+        run: sed -i "s/__PORTFOLIO_BUILD_VERSION__/${GITHUB_SHA}/g" web/index.html
+
       - name: Build web
-        run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
+        run: flutter build web --release --base-href "/${{ github.event.repository.name }}/" --web-content-hash
+
+      - name: Write deployment version
+        run: echo "{\\"version\\":\\"${GITHUB_SHA}\\"}" > build/web/version.json
+
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
