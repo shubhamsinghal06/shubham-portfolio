@@ -57,3 +57,23 @@ class Education {
   final String detail;
   const Education(this.institution, this.degree, this.detail);
 }
+
+class Recommendation {
+  final String name;
+  final String designation;
+  final String date;
+  final String context;
+  final String profileUrl;
+  final String photoUrl;
+  final String text;
+
+  const Recommendation({
+    required this.name,
+    required this.designation,
+    required this.date,
+    required this.context,
+    required this.profileUrl,
+    required this.photoUrl,
+    required this.text,
+  });
+}
