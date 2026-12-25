@@ -250,6 +250,8 @@ class _RecommendationCardState extends State<_RecommendationCard> {
 
   Widget _buildCard({required bool expanded}) {
     final recommendation = widget.recommendation;
+    final avatarCacheSize =
+        (48 * MediaQuery.devicePixelRatioOf(context)).round();
 
     return MouseRegion(
       cursor: SystemMouseCursors.basic,
@@ -296,6 +298,8 @@ class _RecommendationCardState extends State<_RecommendationCard> {
                         width: 48,
                         height: 48,
                         fit: BoxFit.cover,
+                        cacheWidth: avatarCacheSize,
+                        cacheHeight: avatarCacheSize,
                         errorBuilder: (context, error, stackTrace) => Container(
                           width: 48,
                           height: 48,

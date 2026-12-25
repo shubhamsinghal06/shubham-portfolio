@@ -15,23 +15,28 @@ class ProjectsSection extends StatelessWidget {
       final width = constraints.maxWidth;
       final columns = width >= 500 ? 3 : 2;
 
-      return GridView.builder(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        itemCount: PortfolioData.projects.length,
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: columns,
-          crossAxisSpacing: 14,
-          mainAxisSpacing: 14,
-          childAspectRatio: width >= 900 ? 2.0 : 1.4,
-        ),
-        itemBuilder: (context, index) {
-          final project = PortfolioData.projects[index];
-          return _ProjectCard(
-            project: project,
-            onTap: () => _showProjectDetails(context, project),
+      // This section is part of the page's outer scroll view. A nested,
+      // shrink-wrapped GridView creates a second viewport and has to measure
+      // its full contents. A Wrap preserves the same grid geometry without
+      // the extra viewport/layout pass.
+      const spacing = 14.0;
+      final aspectRatio = width >= 900 ? 2.0 : 1.4;
+      final tileWidth = (width - spacing * (columns - 1)) / columns;
+      final tileHeight = tileWidth / aspectRatio;
+
+      return Wrap(
+        spacing: spacing,
+        runSpacing: spacing,
+        children: PortfolioData.projects.map((project) {
+          return SizedBox(
+            width: tileWidth,
+            height: tileHeight,
+            child: _ProjectCard(
+              project: project,
+              onTap: () => _showProjectDetails(context, project),
+            ),
           );
-        },
+        }).toList(),
       );
     },
   );

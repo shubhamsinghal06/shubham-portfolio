@@ -27,7 +27,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
   final _scrollContentKey = GlobalKey();
   double _lastScrollOffset = 0;
   double _scrollDeltaAccumulator = 0;
-  bool _showMobileHeader = true;
+  final ValueNotifier<bool> _showMobileHeader = ValueNotifier(true);
   VoidCallback? _collapseExpandedRecommendation;
 
   @override
@@ -50,15 +50,15 @@ class _PortfolioPageState extends State<PortfolioPage> {
     final reachedTop = currentOffset <= _scrollController.position.minScrollExtent;
     if (reachedTop) {
       _scrollDeltaAccumulator = 0;
-      if (!_showMobileHeader) {
-        setState(() => _showMobileHeader = true);
+      if (!_showMobileHeader.value) {
+        _showMobileHeader.value = true;
       }
-    } else if (_showMobileHeader && _scrollDeltaAccumulator > 16) {
+    } else if (_showMobileHeader.value && _scrollDeltaAccumulator > 16) {
       _scrollDeltaAccumulator = 0;
-      setState(() => _showMobileHeader = false);
-    } else if (!_showMobileHeader && _scrollDeltaAccumulator < -16) {
+      _showMobileHeader.value = false;
+    } else if (!_showMobileHeader.value && _scrollDeltaAccumulator < -16) {
       _scrollDeltaAccumulator = 0;
-      setState(() => _showMobileHeader = true);
+      _showMobileHeader.value = true;
     }
   }
 
@@ -102,6 +102,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
   void dispose() {
     _scrollController.removeListener(_handleScroll);
     _scrollController.dispose();
+    _showMobileHeader.dispose();
     super.dispose();
   }
 
@@ -122,14 +123,17 @@ class _PortfolioPageState extends State<PortfolioPage> {
         child: LayoutBuilder(
         builder: (context, constraints) => Column(
           children: [
-            AnimatedSize(
-              duration: const Duration(milliseconds: 220),
-              curve: Curves.easeInOut,
-              alignment: Alignment.topCenter,
-              child: MediaQuery.sizeOf(context).width >= 650 ||
-                      _showMobileHeader
-                  ? PortfolioHeader(onNavigate: _navigate)
-                  : const SizedBox(width: double.infinity, height: 0),
+            ValueListenableBuilder<bool>(
+              valueListenable: _showMobileHeader,
+              builder: (context, showMobileHeader, _) => AnimatedSize(
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeInOut,
+                alignment: Alignment.topCenter,
+                child: MediaQuery.sizeOf(context).width >= 650 ||
+                        showMobileHeader
+                    ? PortfolioHeader(onNavigate: _navigate)
+                    : const SizedBox(width: double.infinity, height: 0),
+              ),
             ),
             Expanded(
               child: Listener(
