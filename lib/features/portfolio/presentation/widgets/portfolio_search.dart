@@ -9,12 +9,16 @@ class PortfolioSearchEntry {
     required this.detail,
     required this.section,
     required this.searchableText,
+    this.target,
+    this.subtarget,
   });
 
   final String title;
   final String detail;
   final String section;
   final String searchableText;
+  final String? target;
+  final String? subtarget;
 }
 
 class PortfolioSearchIndex {
@@ -40,6 +44,8 @@ class PortfolioSearchIndex {
         detail: 'Experience · ${job.period} · ${job.location}',
         section: 'Experience',
         searchableText: '${job.company} ${job.role} ${job.period} ${job.location}',
+        target: job.company,
+        subtarget: job.role,
       ));
       for (final achievement in job.achievements) {
         results.add(PortfolioSearchEntry(
@@ -47,6 +53,8 @@ class PortfolioSearchIndex {
           detail: 'Experience · $achievement',
           section: 'Experience',
           searchableText: '${job.company} ${job.role} $achievement',
+          target: job.company,
+          subtarget: job.role,
         ));
       }
     }
@@ -57,6 +65,7 @@ class PortfolioSearchIndex {
         detail: 'Recommendation · ${recommendation.designation} · ${recommendation.context}',
         section: 'Recommendations',
         searchableText: '${recommendation.name} ${recommendation.designation} ${recommendation.date} ${recommendation.context} ${recommendation.text}',
+        target: recommendation.name,
       ));
     }
 
@@ -65,7 +74,8 @@ class PortfolioSearchIndex {
         title: project.name,
         detail: 'Project · ${project.highlight}',
         section: 'Projects',
-        searchableText: '${project.name} ${project.description} ${project.highlight} ${project.tags.join(' ')} ${project.links.map((link) => link.label).join(' ')}',
+        searchableText: '${project.name} ${project.description} ${project.highlight} ${project.tags.join(' ')} ${project.links.map((link) => link.label).join(' ') }',
+        target: project.name,
       ));
     }
 

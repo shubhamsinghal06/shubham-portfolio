@@ -10,10 +10,16 @@ class ExperienceSection extends StatefulWidget {
   const ExperienceSection({super.key});
 
   @override
-  State<ExperienceSection> createState() => _ExperienceSectionState();
+  State<ExperienceSection> createState() => ExperienceSectionState();
 }
 
-class _ExperienceSectionState extends State<ExperienceSection> {
+class ExperienceSectionState extends State<ExperienceSection> {
+  void openCompany(String company, {String? role}) {
+    final index = PortfolioData.experiences.indexWhere((job) =>
+        job.company == company && (role == null || job.role == role));
+    if (index < 0) return;
+    setState(() => _expandedIndex = index);
+  }
   int _expandedIndex = -1;
 
   @override

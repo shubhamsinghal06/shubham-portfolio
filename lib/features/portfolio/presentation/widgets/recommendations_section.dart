@@ -16,11 +16,33 @@ class RecommendationsSection extends StatefulWidget {
   final ValueChanged<VoidCallback?> onRegisterCollapse;
 
   @override
-  State<RecommendationsSection> createState() => _RecommendationsSectionState();
+  State<RecommendationsSection> createState() => RecommendationsSectionState();
 }
 
-class _RecommendationsSectionState extends State<RecommendationsSection> {
+class RecommendationsSectionState extends State<RecommendationsSection> {
   final _scrollController = ScrollController();
+  late final List<GlobalKey<_RecommendationCardState>> _cardKeys =
+      List.generate(PortfolioData.recommendations.length, (_) => GlobalKey<_RecommendationCardState>());
+
+  Future<void> openRecommendation(String name) async {
+    final index = PortfolioData.recommendations.indexWhere((item) => item.name == name);
+    if (index < 0) return;
+    if (_scrollController.hasClients) {
+      final screenWidth = MediaQuery.sizeOf(context).width;
+      final cardWidth = screenWidth < 650
+          ? (screenWidth * 0.78).clamp(250.0, 310.0).toDouble()
+          : 440.0;
+      final extent = cardWidth + 16.0;
+      await _scrollController.animateTo(
+        (index * extent).clamp(0.0, _scrollController.position.maxScrollExtent),
+        duration: const Duration(milliseconds: 320),
+        curve: Curves.easeOutCubic,
+      );
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _cardKeys[index].currentState?._expand();
+    });
+  }
 
   @override
   void dispose() {
@@ -66,6 +88,7 @@ class _RecommendationsSectionState extends State<RecommendationsSection> {
                     alignment: Alignment.topLeft,
                     heightFactor: 1,
                     child: _RecommendationCard(
+                      key: _cardKeys[index],
                       recommendation: PortfolioData.recommendations[index],
                       width: cardWidth,
                       carouselItemExtent: itemExtent,

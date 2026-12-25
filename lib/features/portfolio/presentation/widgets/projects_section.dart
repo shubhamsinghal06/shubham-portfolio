@@ -5,9 +5,20 @@ import '../../data/portfolio_data.dart';
 import '../../domain/entities/portfolio_entities.dart';
 import '../shared/tag_chip.dart';
 
-class ProjectsSection extends StatelessWidget {
+class ProjectsSection extends StatefulWidget {
   const ProjectsSection({super.key, required this.onOpen});
   final ValueChanged<String> onOpen;
+
+  @override
+  State<ProjectsSection> createState() => ProjectsSectionState();
+}
+
+class ProjectsSectionState extends State<ProjectsSection> {
+  void openProject(String name) {
+    final matches = PortfolioData.projects.where((project) => project.name == name);
+    if (matches.isEmpty) return;
+    _showProjectDetails(context, matches.first);
+  }
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -149,7 +160,7 @@ class ProjectsSection extends StatelessWidget {
                     runSpacing: 10,
                     children: project.links.map((link) {
                       return OutlinedButton.icon(
-                        onPressed: () => onOpen(link.url),
+                        onPressed: () => widget.onOpen(link.url),
                         icon: const Icon(Icons.open_in_new_rounded, size: 15),
                         label: Text(link.label),
                         style: OutlinedButton.styleFrom(

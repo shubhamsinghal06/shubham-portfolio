@@ -28,6 +28,9 @@ class _PortfolioPageState extends State<PortfolioPage> {
   final _scrollController = ScrollController();
   final _keyboardFocusNode = FocusNode();
   final _scrollContentKey = GlobalKey();
+  final _experienceKey = GlobalKey<ExperienceSectionState>();
+  final _recommendationsKey = GlobalKey<RecommendationsSectionState>();
+  final _projectsKey = GlobalKey<ProjectsSectionState>();
   VoidCallback? _collapseExpandedRecommendation;
 
   // Use the same labels as the navigation menu so section titles, menu
@@ -44,6 +47,19 @@ class _PortfolioPageState extends State<PortfolioPage> {
     );
     if (!mounted || result == null) return;
     _navigate(result.section);
+    await Future<void>.delayed(const Duration(milliseconds: 430));
+    if (!mounted || result.target == null) return;
+    switch (result.section) {
+      case 'Experience':
+        _experienceKey.currentState?.openCompany(result.target!, role: result.subtarget);
+        break;
+      case 'Recommendations':
+        await _recommendationsKey.currentState?.openRecommendation(result.target!);
+        break;
+      case 'Projects':
+        _projectsKey.currentState?.openProject(result.target!);
+        break;
+    }
   }
 
   KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
@@ -157,7 +173,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
                                 onHeadingTap: () => _navigate('Experience'),
                                 number: '02',
                                 title: 'Experience',
-                                child: ExperienceSection(),
+                                child: ExperienceSection(key: _experienceKey),
                               ),
                               PortfolioSection(
                                 headingKey: _keys['Recommendations'],
@@ -165,6 +181,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
                                 number: '03',
                                 title: 'Recommendations',
                                 child: RecommendationsSection(
+                                  key: _recommendationsKey,
                                   pageScrollController: _scrollController,
                                   onRegisterCollapse: (collapse) =>
                                       _collapseExpandedRecommendation = collapse,
@@ -175,7 +192,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
                                 onHeadingTap: () => _navigate('Projects'),
                                 number: '04',
                                 title: 'Projects',
-                                child: ProjectsSection(onOpen: _open),
+                                child: ProjectsSection(key: _projectsKey, onOpen: _open),
                               ),
                               PortfolioSection(
                                 headingKey: _keys['Skills'],
