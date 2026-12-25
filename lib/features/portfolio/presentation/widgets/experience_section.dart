@@ -95,7 +95,7 @@ class ExperienceSectionState extends State<ExperienceSection> {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         spacing: 3,
                         children: [
-                          _buildCopyableDate(context, earliestStart, 'start'),
+                          _buildDate(earliestStart),
                           const Text(
                             ' - ',
                             style: TextStyle(
@@ -103,7 +103,7 @@ class ExperienceSectionState extends State<ExperienceSection> {
                               fontSize: 11,
                             ),
                           ),
-                          _buildCopyableDate(context, latestEnd, 'end'),
+                          _buildDate(latestEnd),
                         ],
                       ),
                       if (isMultiRole) ...[
@@ -209,7 +209,7 @@ class ExperienceSectionState extends State<ExperienceSection> {
                         spacing: 3,
                         runSpacing: 3,
                         children: [
-                          _buildCopyableDate(context, dates.first, 'start'),
+                          _buildDate(dates.first),
                           const Text(
                             ' - ',
                             style: TextStyle(
@@ -217,7 +217,7 @@ class ExperienceSectionState extends State<ExperienceSection> {
                               fontSize: 11,
                             ),
                           ),
-                          _buildCopyableDate(context, dates.last, 'end'),
+                          _buildDate(dates.last),
                         ],
                       ),
                       const SizedBox(height: 4),
@@ -343,64 +343,16 @@ class ExperienceSectionState extends State<ExperienceSection> {
     );
   }
 
-  Widget _buildCopyableDate(
-    BuildContext context,
-    String date,
-    String dateType,
-  ) {
-    final formattedDate = _formatDateForClipboard(date);
-
-    return Tooltip(
-      message: 'Tap to copy $formattedDate',
-      child: InkWell(
-        onTap: () async {
-          await Clipboard.setData(ClipboardData(text: formattedDate));
-          if (!context.mounted) return;
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('$dateType date copied: $formattedDate'),
-              duration: const Duration(seconds: 2),
-            ),
-          );
-        },
-        borderRadius: BorderRadius.circular(4),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 3),
-          child: Text(
-            date,
-            style: const TextStyle(
-              color: AppColors.muted,
-              fontSize: 11,
-            ),
-          ),
-        ),
+  Widget _buildDate(String date) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 3),
+    child: Text(
+      date,
+      style: const TextStyle(
+        color: AppColors.muted,
+        fontSize: 11,
       ),
-    );
-  }
-
-  String _formatDateForClipboard(String date) {
-    final parts = date.trim().split(RegExp(r'\s+'));
-    if (parts.length != 3) return date;
-
-    const months = {
-      'Jan': '01',
-      'Feb': '02',
-      'Mar': '03',
-      'Apr': '04',
-      'May': '05',
-      'Jun': '06',
-      'Jul': '07',
-      'Aug': '08',
-      'Sep': '09',
-      'Oct': '10',
-      'Nov': '11',
-      'Dec': '12',
-    };
-
-    final month = months[parts[1]];
-    if (month == null) return date;
-    return '${parts[0].padLeft(2, '0')}/$month/${parts[2]}';
-  }
+    ),
+  );
 }
 
 class _CompanyExperienceGroup {
