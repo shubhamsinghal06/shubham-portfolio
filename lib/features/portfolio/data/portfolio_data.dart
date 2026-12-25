@@ -226,11 +226,11 @@ class PortfolioData {
   /// Company logo URLs used by the Experience section.
   /// Replace these placeholder URLs with the final hosted logo assets.
   static const Map<String, String> companyLogoUrls = {
-    'Tide': 'https://example.com/company-logos/tide.png',
-    'Bread Financial': 'https://example.com/company-logos/bread-financial.png',
-    'Cognizant': 'https://example.com/company-logos/cognizant.png',
-    'Algoworks': 'https://example.com/company-logos/algoworks.png',
-    'iWebServices': 'https://example.com/company-logos/iwebservices.png',
+    'Tide': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTbd4C3qIn0T8bMTw5_hdspHDylk_ng_WfrietmUDwL0YdIhbYGQjcXKEn&s=10',
+    'Bread Financial': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaVYWLf7kyp_UaPkWwX6pbUCcSzwAeiMgR9rkq856ksg&s=10',
+    'Cognizant': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGn90XCq5BrWiT2A_nBiq8ceucc9dF1U7f8Ug6qk1QmQ&s=10',
+    'Algoworks': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLduj_gT6kPhqcu-Nxri_0xJQ6j7qqLs6xMc3kzweK0Q&s=10',
+    'iWebServices': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMPWM7OZ7dgW2Xx11lg-pEnna-c5eIILTfv1Z27Xz20w&s=10',
   };
 
   static const String defaultCompanyLogoUrl =
