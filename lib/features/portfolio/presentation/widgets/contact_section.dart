@@ -55,63 +55,56 @@ class ContactSection extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 12),
-        Material(
-          color: AppColors.paper,
-          borderRadius: BorderRadius.circular(8),
-          child: InkWell(
-            onTap: () => onOpen(
-              'tel:${PortfolioData.phone.replaceAll(RegExp(r'[^0-9+]'), '')}',
-            ),
-            borderRadius: BorderRadius.circular(8),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-              decoration: BoxDecoration(
-                border: Border.all(color: AppColors.line),
-                borderRadius: BorderRadius.circular(8),
+        const SizedBox(height: 14),
+        FilledButton(
+          onPressed: () => onOpen(
+            'tel:${PortfolioData.phone.replaceAll(RegExp(r'[^0-9+]'), '')}',
+          ),
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.accent,
+            foregroundColor: Colors.white,
+            elevation: 0,
+            padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 11),
+            shape: const StadiumBorder(),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 34,
+                height: 34,
+                decoration: const BoxDecoration(
+                  color: Color.fromARGB(40, 255, 255, 255),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.call_rounded, size: 17),
               ),
-              child: Row(
+              const SizedBox(width: 11),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(
-                    Icons.phone_in_talk_rounded,
-                    size: 16,
-                    color: AppColors.accent,
+                  const Text(
+                    'CALL ME',
+                    style: TextStyle(
+                      fontSize: 9,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.15,
+                    ),
                   ),
-                  const SizedBox(width: 9),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Text(
-                        'CALL ME',
-                        style: TextStyle(
-                          color: AppColors.muted,
-                          fontSize: 9,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 1,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        PortfolioData.phone,
-                        style: const TextStyle(
-                          color: AppColors.ink,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(width: 10),
-                  const Icon(
-                    Icons.north_east_rounded,
-                    size: 13,
-                    color: AppColors.muted,
+                  const SizedBox(height: 2),
+                  Text(
+                    PortfolioData.phone,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ],
               ),
-            ),
+              const SizedBox(width: 13),
+              const Icon(Icons.arrow_outward_rounded, size: 15),
+            ],
           ),
         ),
         const SizedBox(height: 12),
