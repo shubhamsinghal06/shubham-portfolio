@@ -307,23 +307,31 @@ class _CompanyLogo extends StatelessWidget {
   final String logoUrl;
 
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) => SizedBox(
     width: 42,
     height: 42,
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(8),
-      border: Border.all(color: AppColors.line, width: 0.8),
-    ),
-    clipBehavior: Clip.antiAlias,
-    child: CachedNetworkImage(
-      imageUrl: logoUrl,
-      fit: BoxFit.contain,
-      placeholder: (context, url) => const SizedBox.expand(),
-      errorWidget: (context, url, error) => const Center(
-        child: Icon(
-          Icons.business_rounded,
-          color: AppColors.muted,
-          size: 20,
+    child: ShaderMask(
+      blendMode: BlendMode.dstIn,
+      shaderCallback: (bounds) => const RadialGradient(
+        center: Alignment.center,
+        radius: 0.78,
+        colors: [
+          Colors.white,
+          Color(0xF2FFFFFF),
+          Color(0x00FFFFFF),
+        ],
+        stops: [0.48, 0.76, 1],
+      ).createShader(bounds),
+      child: CachedNetworkImage(
+        imageUrl: logoUrl,
+        fit: BoxFit.contain,
+        placeholder: (context, url) => const SizedBox.expand(),
+        errorWidget: (context, url, error) => const Center(
+          child: Icon(
+            Icons.business_rounded,
+            color: AppColors.muted,
+            size: 20,
+          ),
         ),
       ),
     ),
