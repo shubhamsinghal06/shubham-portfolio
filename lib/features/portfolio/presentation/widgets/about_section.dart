@@ -76,7 +76,7 @@ class _EditorialBio extends StatelessWidget {
         color: AppColors.ink,
         fontSize: 15,
         height: 1.9,
-        fontWeight: FontWeight.w450,
+        fontWeight: FontWeight.w400,
       ),
       children: [
         const TextSpan(text: 'I build '),
