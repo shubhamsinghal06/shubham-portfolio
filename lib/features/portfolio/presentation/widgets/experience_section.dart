@@ -47,7 +47,7 @@ class _ExperienceSectionState extends State<ExperienceSection> {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        _CompanyMark(company: job.company),
+                        _CompanyLogo(company: job.company),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Column(
@@ -72,6 +72,18 @@ class _ExperienceSectionState extends State<ExperienceSection> {
                               ),
                             ],
                           ),
+                        ),
+                        IconButton(
+                          tooltip: 'Copy achievements',
+                          onPressed: () => _copyAchievements(context, job),
+                          icon: const Icon(Icons.copy_rounded, size: 15),
+                          color: AppColors.accent,
+                          padding: const EdgeInsets.all(4),
+                          constraints: const BoxConstraints(
+                            minWidth: 30,
+                            minHeight: 30,
+                          ),
+                          visualDensity: VisualDensity.compact,
                         ),
                         AnimatedRotation(
                           turns: isExpanded ? 0.5 : 0,
@@ -154,22 +166,6 @@ class _ExperienceSectionState extends State<ExperienceSection> {
                                           ),
                                         ),
                                       ),
-                                      IconButton(
-                                        tooltip: 'Copy achievements',
-                                        onPressed: () =>
-                                            _copyAchievements(context, job),
-                                        icon: const Icon(
-                                          Icons.copy_rounded,
-                                          size: 15,
-                                        ),
-                                        color: AppColors.accent,
-                                        padding: const EdgeInsets.all(4),
-                                        constraints: const BoxConstraints(
-                                          minWidth: 28,
-                                          minHeight: 28,
-                                        ),
-                                        visualDensity: VisualDensity.compact,
-                                      ),
                                     ],
                                   ),
                                   ...job.achievements.map(
@@ -209,24 +205,7 @@ class _ExperienceSectionState extends State<ExperienceSection> {
                                 ],
                               ),
                             )
-                          : Padding(
-                              padding: const EdgeInsets.only(
-                                left: 54,
-                                top: 9,
-                              ),
-                              child: Text(
-                                job.achievements.isEmpty
-                                    ? ''
-                                    : job.achievements.first,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  color: AppColors.muted,
-                                  fontSize: 11,
-                                  height: 1.45,
-                                ),
-                              ),
-                            ),
+                          : const SizedBox.shrink(),
                     ),
                   ],
                 ),
@@ -313,40 +292,41 @@ class _ExperienceSectionState extends State<ExperienceSection> {
   }
 }
 
-class _CompanyMark extends StatelessWidget {
-  const _CompanyMark({required this.company});
+class _CompanyLogo extends StatelessWidget {
+  const _CompanyLogo({required this.company});
 
   final String company;
 
-  @override
-  Widget build(BuildContext context) {
-    final mark = switch (company) {
-      'Tide' => 'T',
-      'Bread Financial' => 'BF',
-      'Cognizant' => 'C',
-      'Algoworks' => 'A',
-      'iWebServices' => 'iW',
-      _ => company.isEmpty ? '?' : company[0].toUpperCase(),
-    };
+  String get _logoUrl => switch (company) {
+    'Tide' => 'https://example.com/company-logos/tide.png',
+    'Bread Financial' => 'https://example.com/company-logos/bread-financial.png',
+    'Cognizant' => 'https://example.com/company-logos/cognizant.png',
+    'Algoworks' => 'https://example.com/company-logos/algoworks.png',
+    'iWebServices' => 'https://example.com/company-logos/iwebservices.png',
+    _ => 'https://example.com/company-logos/company.png',
+  };
 
-    return Container(
-      width: 42,
-      height: 42,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: AppColors.soft,
-        borderRadius: BorderRadius.circular(11),
-        border: Border.all(color: AppColors.line),
-      ),
-      child: Text(
-        mark,
-        style: TextStyle(
-          color: AppColors.accent,
-          fontSize: mark.length > 1 ? 12 : 17,
-          fontWeight: FontWeight.w800,
-          letterSpacing: mark.length > 1 ? -0.5 : 0,
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 42,
+    height: 42,
+    padding: const EdgeInsets.all(5),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(11),
+      border: Border.all(color: AppColors.line),
+    ),
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(7),
+      child: Image.network(
+        _logoUrl,
+        fit: BoxFit.contain,
+        errorBuilder: (context, error, stackTrace) => const Icon(
+          Icons.business_rounded,
+          color: AppColors.muted,
+          size: 22,
         ),
       ),
-    );
-  }
+    ),
+  );
 }
