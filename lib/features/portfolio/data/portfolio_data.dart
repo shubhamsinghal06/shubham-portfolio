@@ -12,6 +12,29 @@ class PortfolioData {
       'Across 8+ years in fintech, insurance, e-commerce, logistics, and healthcare, I have turned complex product requirements into accessible, polished digital experiences. '
       'My contributions have been recognised with the Hall of Fame Award (2025), alongside recognition from the UK CEO and Cognizant CEO.';
 
+  static const List<ImpactHighlight> impactHighlights = [
+    ImpactHighlight(
+      'Hall of Fame Award · 2025',
+      'Recognised for impactful contributions and exceptional performance throughout 2024; also received the Q3 Department Award.',
+      Icons.emoji_events_outlined,
+    ),
+    ImpactHighlight(
+      'Cognizant CEO Recognition',
+      'Designed and developed a native-backed Okta Flutter plugin that was adopted across multiple Flutter projects.',
+      Icons.verified_outlined,
+    ),
+    ImpactHighlight(
+      'Tide UK CEO Recognition',
+      'Received direct recognition for improving profile performance, with feedback describing the experience as roughly 2× faster. This was not a formally benchmarked measurement.',
+      Icons.speed_rounded,
+    ),
+    ImpactHighlight(
+      '7× Monthly Associate Recognition',
+      'Recognised across seven consecutive months for consistent performance and contribution.',
+      Icons.workspace_premium_outlined,
+    ),
+  ];
+
   static const String location = 'Sonipat, Haryana, India · Remote / Delhi NCR';
   static const String email = 'shubham61722@gmail.com';
   static const String phone = '+91-9254715136';
