@@ -289,7 +289,7 @@ class _ExperienceSectionState extends State<ExperienceSection> {
   }
 
   String _formatDateForClipboard(String date) {
-    final parts = date.trim().split(RegExp(r'\\s+'));
+    final parts = date.trim().split(RegExp(r'\s+'));
     if (parts.length != 3) return date;
 
     const months = {
