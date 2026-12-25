@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../data/portfolio_data.dart';
@@ -309,21 +310,20 @@ class _CompanyLogo extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     width: 42,
     height: 42,
-    padding: const EdgeInsets.all(5),
     decoration: BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(11),
-      border: Border.all(color: AppColors.line),
+      borderRadius: BorderRadius.circular(8),
+      border: Border.all(color: AppColors.line, width: 0.8),
     ),
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(7),
-      child: Image.network(
-        logoUrl,
-        fit: BoxFit.contain,
-        errorBuilder: (context, error, stackTrace) => const Icon(
+    clipBehavior: Clip.antiAlias,
+    child: CachedNetworkImage(
+      imageUrl: logoUrl,
+      fit: BoxFit.contain,
+      placeholder: (context, url) => const SizedBox.expand(),
+      errorWidget: (context, url, error) => const Center(
+        child: Icon(
           Icons.business_rounded,
           color: AppColors.muted,
-          size: 22,
+          size: 20,
         ),
       ),
     ),
