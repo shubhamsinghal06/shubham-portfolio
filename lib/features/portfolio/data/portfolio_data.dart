@@ -3,7 +3,6 @@ import '../domain/entities/portfolio_entities.dart';
 /// Single source of truth for the portfolio's static content.
 class PortfolioData {
   static const String name = 'SHUBHAM SINGHAL';
-  static const String alias = 'THE DARK KNIGHT OF CODE';
   static const String role = 'Mobile Engineering Specialist';
   static const String tagline =
       '8+ years forging high-impact cross-platform apps & mobile SDKs with Flutter, Swift & Kotlin.';

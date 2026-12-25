@@ -28,7 +28,7 @@ class PortfolioSearchIndex {
         title: 'About Shubham',
         detail: 'About · ${PortfolioData.role}',
         section: 'About',
-        searchableText: '${PortfolioData.name} ${PortfolioData.alias} ${PortfolioData.role} ${PortfolioData.tagline} ${PortfolioData.bio} ${PortfolioData.location} ${PortfolioData.domains.join(' ')}',
+        searchableText: '${PortfolioData.name} ${PortfolioData.role} ${PortfolioData.tagline} ${PortfolioData.bio} ${PortfolioData.location} ${PortfolioData.domains.join(' ')}',
       ),
       PortfolioSearchEntry(
         title: 'Contact details',
