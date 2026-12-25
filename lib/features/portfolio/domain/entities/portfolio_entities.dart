@@ -1,4 +1,14 @@
 /// Domain entities used by the portfolio feature.
+
+/// A concise, evidence-led achievement displayed in the About section.
+class ImpactHighlight {
+  final String title;
+  final String description;
+  final String icon;
+
+  const ImpactHighlight(this.title, this.description, this.icon);
+}
+
 class SkillGroup {
   final String title;
   final List<String> skills;
