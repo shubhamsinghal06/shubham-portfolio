@@ -94,7 +94,7 @@ class _EditorialBio extends StatelessWidget {
         ),
         TextSpan(
           text: 'Flutter, Swift, and Kotlin',
-          style: GoogleFonts.manrope(
+          style: GoogleFonts.outfit(
             color: _forest,
             fontSize: 14.5,
             fontWeight: FontWeight.w700,
@@ -115,7 +115,7 @@ class _EditorialBio extends StatelessWidget {
         ),
         TextSpan(
           text: 'accessible, polished digital experiences',
-          style: GoogleFonts.spaceGrotesk(
+          style: GoogleFonts.dmSans(
             color: _forest,
             fontSize: 16,
             fontWeight: FontWeight.w700,
