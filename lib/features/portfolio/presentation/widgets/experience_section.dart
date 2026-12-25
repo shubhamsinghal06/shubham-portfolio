@@ -49,7 +49,11 @@ class _ExperienceSectionState extends State<ExperienceSection> {
                       children: [
                         Padding(
                           padding: const EdgeInsets.only(top: 2),
-                          child: _CompanyLogo(company: job.company),
+                          child: _CompanyLogo(
+                            logoUrl:
+                                PortfolioData.companyLogoUrls[job.company] ??
+                                PortfolioData.defaultCompanyLogoUrl,
+                          ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -287,18 +291,9 @@ class _ExperienceSectionState extends State<ExperienceSection> {
 }
 
 class _CompanyLogo extends StatelessWidget {
-  const _CompanyLogo({required this.company});
+  const _CompanyLogo({required this.logoUrl});
 
-  final String company;
-
-  String get _logoUrl => switch (company) {
-    'Tide' => 'https://example.com/company-logos/tide.png',
-    'Bread Financial' => 'https://example.com/company-logos/bread-financial.png',
-    'Cognizant' => 'https://example.com/company-logos/cognizant.png',
-    'Algoworks' => 'https://example.com/company-logos/algoworks.png',
-    'iWebServices' => 'https://example.com/company-logos/iwebservices.png',
-    _ => 'https://example.com/company-logos/company.png',
-  };
+  final String logoUrl;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -313,7 +308,7 @@ class _CompanyLogo extends StatelessWidget {
     child: ClipRRect(
       borderRadius: BorderRadius.circular(7),
       child: Image.network(
-        _logoUrl,
+        logoUrl,
         fit: BoxFit.contain,
         errorBuilder: (context, error, stackTrace) => const Icon(
           Icons.business_rounded,

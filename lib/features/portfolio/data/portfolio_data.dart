@@ -223,6 +223,19 @@ class PortfolioData {
     ),
   ];
 
+  /// Company logo URLs used by the Experience section.
+  /// Replace these placeholder URLs with the final hosted logo assets.
+  static const Map<String, String> companyLogoUrls = {
+    'Tide': 'https://example.com/company-logos/tide.png',
+    'Bread Financial': 'https://example.com/company-logos/bread-financial.png',
+    'Cognizant': 'https://example.com/company-logos/cognizant.png',
+    'Algoworks': 'https://example.com/company-logos/algoworks.png',
+    'iWebServices': 'https://example.com/company-logos/iwebservices.png',
+  };
+
+  static const String defaultCompanyLogoUrl =
+      'https://example.com/company-logos/company.png';
+
   static const List<Experience> experiences = [
     Experience(
       company: 'Tide',
