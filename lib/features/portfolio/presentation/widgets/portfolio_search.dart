@@ -222,7 +222,7 @@ class _PortfolioSearchDialogState extends State<PortfolioSearchDialog> {
                           shrinkWrap: true,
                           padding: const EdgeInsets.symmetric(vertical: 6),
                           itemCount: matches.length,
-                          separatorBuilder: (_, __) => const Divider(
+                          separatorBuilder: (_, _) => const Divider(
                             height: 1,
                             indent: 54,
                             endIndent: 16,
