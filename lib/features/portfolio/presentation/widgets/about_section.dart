@@ -82,18 +82,19 @@ class _EditorialBio extends StatelessWidget {
         const TextSpan(text: 'I build '),
         TextSpan(
           text: 'dependable, intuitive',
-          style: TextStyle(
-            color: AppColors.accent,
-            fontWeight: FontWeight.w800,
-            backgroundColor: AppColors.soft,
+          style: GoogleFonts.spaceGrotesk(
+            color: const Color(0xFF527A9B),
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
           ),
         ),
         const TextSpan(text: ' mobile products and SDKs, combining cross-platform and native engineering with '),
-        const TextSpan(
+        TextSpan(
           text: 'Flutter, Swift, and Kotlin',
-          style: TextStyle(
-            color: AppColors.accent,
-            fontWeight: FontWeight.w800,
+          style: GoogleFonts.ibmPlexMono(
+            color: const Color(0xFF527A9B),
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
           ),
         ),
         const TextSpan(text: '. Across '),
@@ -115,11 +116,12 @@ class _EditorialBio extends StatelessWidget {
           ),
         ),
         const TextSpan(text: '. My contributions have been recognised with the '),
-        const TextSpan(
+        TextSpan(
           text: 'Hall of Fame Award (2025)',
-          style: TextStyle(
-            color: AppColors.accent,
-            fontWeight: FontWeight.w800,
+          style: GoogleFonts.playfairDisplay(
+            color: const Color(0xFF9A6848),
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
           ),
         ),
         const TextSpan(text: ', alongside recognition from the UK CEO and Cognizant CEO.'),
