@@ -25,42 +25,7 @@ class PortfolioPage extends StatefulWidget {
 class _PortfolioPageState extends State<PortfolioPage> {
   final _scrollController = ScrollController();
   final _scrollContentKey = GlobalKey();
-  double _lastScrollOffset = 0;
-  double _scrollDeltaAccumulator = 0;
-  final ValueNotifier<bool> _showMobileHeader = ValueNotifier(true);
   VoidCallback? _collapseExpandedRecommendation;
-
-  @override
-  void initState() {
-    super.initState();
-    _scrollController.addListener(_handleScroll);
-  }
-
-  void _handleScroll() {
-    if (!mounted || MediaQuery.sizeOf(context).width >= 650) return;
-
-    final currentOffset = _scrollController.position.pixels;
-    final delta = currentOffset - _lastScrollOffset;
-    _lastScrollOffset = currentOffset;
-
-    // Accumulate movement to avoid toggling the header on tiny scroll
-    // reversals, including offset adjustments while the header animates.
-    _scrollDeltaAccumulator += delta;
-
-    final reachedTop = currentOffset <= _scrollController.position.minScrollExtent;
-    if (reachedTop) {
-      _scrollDeltaAccumulator = 0;
-      if (!_showMobileHeader.value) {
-        _showMobileHeader.value = true;
-      }
-    } else if (_showMobileHeader.value && _scrollDeltaAccumulator > 16) {
-      _scrollDeltaAccumulator = 0;
-      _showMobileHeader.value = false;
-    } else if (!_showMobileHeader.value && _scrollDeltaAccumulator < -16) {
-      _scrollDeltaAccumulator = 0;
-      _showMobileHeader.value = true;
-    }
-  }
 
   // Use the same labels as the navigation menu so section titles, menu
   // entries and navigation identifiers cannot drift apart.
@@ -100,9 +65,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
 
   @override
   void dispose() {
-    _scrollController.removeListener(_handleScroll);
     _scrollController.dispose();
-    _showMobileHeader.dispose();
     super.dispose();
   }
 
@@ -123,18 +86,8 @@ class _PortfolioPageState extends State<PortfolioPage> {
         child: LayoutBuilder(
         builder: (context, constraints) => Column(
           children: [
-            ValueListenableBuilder<bool>(
-              valueListenable: _showMobileHeader,
-              builder: (context, showMobileHeader, _) => AnimatedSize(
-                duration: const Duration(milliseconds: 220),
-                curve: Curves.easeInOut,
-                alignment: Alignment.topCenter,
-                child: MediaQuery.sizeOf(context).width >= 650 ||
-                        showMobileHeader
-                    ? PortfolioHeader(onNavigate: _navigate)
-                    : const SizedBox(width: double.infinity, height: 0),
-              ),
-            ),
+            if (MediaQuery.sizeOf(context).width >= 650)
+              PortfolioHeader(onNavigate: _navigate),
             Expanded(
               child: Listener(
                 // The expanded recommendation is an overlay. Taps outside it
