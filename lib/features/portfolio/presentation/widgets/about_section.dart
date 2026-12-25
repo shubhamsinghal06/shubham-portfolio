@@ -14,12 +14,15 @@ class AboutSection extends StatelessWidget {
     children: [
       Row(
         children: [
-          const Icon(
-            Icons.auto_awesome_rounded,
-            size: 13,
-            color: AppColors.accent,
+          Container(
+            width: 3,
+            height: 15,
+            decoration: BoxDecoration(
+              color: AppColors.accent,
+              borderRadius: BorderRadius.circular(2),
+            ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 10),
           Text(
             'A LITTLE ABOUT ME',
             style: GoogleFonts.manrope(
@@ -29,12 +32,12 @@ class AboutSection extends StatelessWidget {
               letterSpacing: 1.7,
             ),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: 14),
           Expanded(child: Container(height: 1, color: AppColors.line)),
         ],
       ),
-      const SizedBox(height: 17),
-      _EditorialBio(),
+      const SizedBox(height: 18),
+      const _EditorialBio(),
       const SizedBox(height: 30),
       Row(
         children: [
@@ -47,18 +50,11 @@ class AboutSection extends StatelessWidget {
               fontWeight: FontWeight.w800,
             ),
           ),
-          const SizedBox(width: 9),
-          Container(
-            width: 5,
-            height: 5,
-            decoration: const BoxDecoration(
-              color: AppColors.accent,
-              shape: BoxShape.circle,
-            ),
-          ),
+          const SizedBox(width: 10),
+          Expanded(child: Container(height: 1, color: AppColors.line)),
         ],
       ),
-      const SizedBox(height: 11),
+      const SizedBox(height: 12),
       Wrap(
         spacing: 8,
         runSpacing: 8,
@@ -69,13 +65,18 @@ class AboutSection extends StatelessWidget {
 }
 
 class _EditorialBio extends StatelessWidget {
+  const _EditorialBio();
+
+  static const _forest = Color(0xFF315C4B);
+  static const _brass = Color(0xFF967044);
+
   @override
   Widget build(BuildContext context) => RichText(
     text: TextSpan(
       style: GoogleFonts.manrope(
         color: AppColors.ink,
         fontSize: 15,
-        height: 1.9,
+        height: 1.85,
         fontWeight: FontWeight.w400,
       ),
       children: [
@@ -83,48 +84,56 @@ class _EditorialBio extends StatelessWidget {
         TextSpan(
           text: 'dependable, intuitive',
           style: GoogleFonts.spaceGrotesk(
-            color: const Color(0xFF527A9B),
-            fontSize: 16,
+            color: _forest,
+            fontSize: 15.5,
             fontWeight: FontWeight.w700,
           ),
         ),
-        const TextSpan(text: ' mobile products and SDKs, combining cross-platform and native engineering with '),
+        const TextSpan(
+          text: ' mobile products and SDKs, combining cross-platform and native engineering with ',
+        ),
         TextSpan(
           text: 'Flutter, Swift, and Kotlin',
-          style: GoogleFonts.ibmPlexMono(
-            color: const Color(0xFF527A9B),
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
+          style: GoogleFonts.manrope(
+            color: _forest,
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
           ),
         ),
         const TextSpan(text: '. Across '),
         TextSpan(
           text: '8+ years',
-          style: GoogleFonts.dmSerifDisplay(
-            color: const Color(0xFF9A6848),
-            fontSize: 19,
+          style: GoogleFonts.playfairDisplay(
+            color: _brass,
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
           ),
         ),
-        const TextSpan(text: ' in fintech, insurance, e-commerce, logistics, and healthcare, I have turned complex product requirements into '),
+        const TextSpan(
+          text: ' in fintech, insurance, e-commerce, logistics, and healthcare, I have turned complex product requirements into ',
+        ),
         TextSpan(
           text: 'accessible, polished digital experiences',
-          style: GoogleFonts.caveat(
-            color: const Color(0xFF9A6848),
-            fontSize: 23,
+          style: GoogleFonts.spaceGrotesk(
+            color: _forest,
+            fontSize: 15.5,
             fontWeight: FontWeight.w700,
-            height: 1.15,
           ),
         ),
-        const TextSpan(text: '. My contributions have been recognised with the '),
+        const TextSpan(
+          text: '. My contributions have been recognised with the ',
+        ),
         TextSpan(
           text: 'Hall of Fame Award (2025)',
-          style: GoogleFonts.playfairDisplay(
-            color: const Color(0xFF9A6848),
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
+          style: GoogleFonts.manrope(
+            color: _brass,
+            fontSize: 14.5,
+            fontWeight: FontWeight.w800,
           ),
         ),
-        const TextSpan(text: ', alongside recognition from the UK CEO and Cognizant CEO.'),
+        const TextSpan(
+          text: ', alongside recognition from the UK CEO and Cognizant CEO.',
+        ),
       ],
     ),
   );
