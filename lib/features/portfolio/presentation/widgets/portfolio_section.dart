@@ -81,7 +81,7 @@ class PortfolioSection extends StatelessWidget {
             ),
           ],
           const SizedBox(height: 16),
-          child,
+          RepaintBoundary(child: child),
         ],
       ),
     );

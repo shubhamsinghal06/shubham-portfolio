@@ -124,94 +124,14 @@
   <meta name="portfolio-build-version" content="__PORTFOLIO_BUILD_VERSION__">
 
   <script>
-    (async function () {
+    (function () {
       const baseUrl = new URL(document.querySelector('base').href);
       const buildVersion = document.querySelector(
         'meta[name="portfolio-build-version"]'
       ).content;
-      const cleanupParameter = 'portfolio-sw-cleanup';
 
-      // Flutter's local development server does not receive the deployment
-      // version injected by GitHub Actions. Skip deployment cache checks locally.
-      if (
-        buildVersion === '__PORTFOLIO_BUILD_VERSION__' ||
-        window.location.hostname === 'localhost' ||
-        window.location.hostname === '127.0.0.1'
-      ) {
-        const localUrl = new URL(window.location.href);
-        localUrl.searchParams.delete('portfolio-version');
-        localUrl.searchParams.delete(cleanupParameter);
-        window.history.replaceState({}, '', localUrl.href);
-
-        const bootstrap = document.createElement('script');
-        bootstrap.src = new URL('flutter_bootstrap.js', baseUrl).href;
-        bootstrap.async = true;
-        document.body.appendChild(bootstrap);
-        return;
-      }
-
-      try {
-        // Only unregister service workers scoped to this portfolio path.
-        if ('serviceWorker' in navigator) {
-          const registrations = await navigator.serviceWorker.getRegistrations();
-          const portfolioRegistrations = registrations.filter((registration) => {
-            const scope = new URL(registration.scope);
-            return scope.origin === baseUrl.origin &&
-              scope.pathname.startsWith(baseUrl.pathname);
-          });
-
-          const currentUrl = new URL(window.location.href);
-          if (portfolioRegistrations.length > 0) {
-            await Promise.all(
-              portfolioRegistrations.map((registration) => registration.unregister())
-            );
-
-            if (currentUrl.searchParams.get(cleanupParameter) !== '1') {
-              currentUrl.searchParams.set(cleanupParameter, '1');
-              window.location.replace(currentUrl.href);
-              return;
-            }
-          } else if (currentUrl.searchParams.has(cleanupParameter)) {
-            currentUrl.searchParams.delete(cleanupParameter);
-            window.history.replaceState({}, '', currentUrl.href);
-          }
-        }
-
-        // Remove only caches explicitly owned by this portfolio.
-        if ('caches' in window) {
-          const cacheNames = await caches.keys();
-          await Promise.all(
-            cacheNames
-              .filter((name) => name.startsWith('shubham-portfolio:'))
-              .map((name) => caches.delete(name))
-          );
-        }
-
-        // Check the deployed version without relying on the browser HTTP cache.
-        const versionUrl = new URL('version.json', baseUrl);
-        versionUrl.searchParams.set('check', Date.now().toString());
-        const response = await fetch(versionUrl.href, { cache: 'no-store' });
-
-        if (response.ok) {
-          const deployment = await response.json();
-          const currentUrl = new URL(window.location.href);
-          if (
-            deployment.version &&
-            deployment.version !== buildVersion &&
-            currentUrl.searchParams.get('portfolio-version') !== deployment.version
-          ) {
-            currentUrl.searchParams.set('portfolio-version', deployment.version);
-            currentUrl.searchParams.delete(cleanupParameter);
-            window.location.replace(currentUrl.href);
-            return;
-          }
-        }
-      } catch (error) {
-        // A cache/version check must never prevent the portfolio from opening.
-        console.warn('Portfolio cache refresh check failed:', error);
-      }
-
-      // The build ID gives the bootstrap script a fresh URL after each deploy.
+      // Start Flutter immediately. Deployment checks run in the background and
+      // must never delay the first frame.
       const bootstrap = document.createElement('script');
       bootstrap.src = new URL(
         'flutter_bootstrap.js?v=' + encodeURIComponent(buildVersion),
@@ -219,6 +139,41 @@
       ).href;
       bootstrap.async = true;
       document.body.appendChild(bootstrap);
+
+      // Flutter's local development server has no injected deployment version.
+      if (
+        buildVersion === '__PORTFOLIO_BUILD_VERSION__' ||
+        window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1'
+      ) {
+        return;
+      }
+
+      // Detect a newer deployment after startup. Reload at most once for the
+      // version found, avoiding a reload loop if an edge cache is stale.
+      fetch(new URL('version.json', baseUrl).href + '?check=' + Date.now(), {
+        cache: 'no-store'
+      })
+        .then(function (response) {
+          if (!response.ok) return null;
+          return response.json();
+        })
+        .then(function (deployment) {
+          if (!deployment || !deployment.version) return;
+
+          const currentUrl = new URL(window.location.href);
+          if (
+            deployment.version !== buildVersion &&
+            currentUrl.searchParams.get('portfolio-version') !== deployment.version
+          ) {
+            currentUrl.searchParams.set('portfolio-version', deployment.version);
+            window.location.replace(currentUrl.href);
+          }
+        })
+        .catch(function (error) {
+          // A version check must never prevent the portfolio from opening.
+          console.warn('Portfolio version check failed:', error);
+        });
     })();
   </script>
 </body>
