@@ -110,6 +110,10 @@ class _PortfolioPageState extends State<PortfolioPage> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                              if (MediaQuery.sizeOf(context).width < 650) ...[
+                                PortfolioHeader(onNavigate: _navigate),
+                                const SizedBox(height: 24),
+                              ],
                               HeroSection(onNavigate: _navigate, onOpen: _open),
                               const SizedBox(height: 10),
                               PortfolioSection(
