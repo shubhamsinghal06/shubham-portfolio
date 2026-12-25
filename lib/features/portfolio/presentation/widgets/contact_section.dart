@@ -56,9 +56,39 @@ class ContactSection extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 12),
-        Text(
-          '${PortfolioData.phone} · ${PortfolioData.location}',
-          style: const TextStyle(color: AppColors.muted, fontSize: 12),
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 4,
+          children: [
+            TextButton(
+              onPressed: () => onOpen(
+                'tel:${PortfolioData.phone.replaceAll(RegExp(r'[^0-9+]'), '')}',
+              ),
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.muted,
+                padding: EdgeInsets.zero,
+                minimumSize: Size.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                visualDensity: VisualDensity.compact,
+              ),
+              child: Text(
+                PortfolioData.phone,
+                style: const TextStyle(
+                  fontSize: 12,
+                  decoration: TextDecoration.underline,
+                  decorationColor: AppColors.muted,
+                ),
+              ),
+            ),
+            const Text(
+              '·',
+              style: TextStyle(color: AppColors.muted, fontSize: 12),
+            ),
+            Text(
+              PortfolioData.location,
+              style: const TextStyle(color: AppColors.muted, fontSize: 12),
+            ),
+          ],
         ),
       ],
     ),
