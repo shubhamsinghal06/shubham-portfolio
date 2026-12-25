@@ -97,20 +97,21 @@ class _EditorialBio extends StatelessWidget {
           ),
         ),
         const TextSpan(text: '. Across '),
-        const TextSpan(
+        TextSpan(
           text: '8+ years',
-          style: TextStyle(
-            color: AppColors.accent,
-            fontWeight: FontWeight.w800,
+          style: GoogleFonts.dmSerifDisplay(
+            color: const Color(0xFF9A6848),
+            fontSize: 19,
           ),
         ),
         const TextSpan(text: ' in fintech, insurance, e-commerce, logistics, and healthcare, I have turned complex product requirements into '),
-        const TextSpan(
+        TextSpan(
           text: 'accessible, polished digital experiences',
-          style: TextStyle(
+          style: GoogleFonts.caveat(
+            color: const Color(0xFF9A6848),
+            fontSize: 23,
             fontWeight: FontWeight.w700,
-            fontStyle: FontStyle.italic,
-            backgroundColor: AppColors.soft,
+            height: 1.15,
           ),
         ),
         const TextSpan(text: '. My contributions have been recognised with the '),
