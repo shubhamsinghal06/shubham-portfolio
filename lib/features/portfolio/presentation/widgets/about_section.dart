@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../data/portfolio_data.dart';
+import '../../domain/entities/portfolio_entities.dart';
 import '../shared/tag_chip.dart';
 
 class AboutSection extends StatelessWidget {

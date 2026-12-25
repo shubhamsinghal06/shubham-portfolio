@@ -1,4 +1,4 @@
-/// Domain entities used by the portfolio feature.
+// Domain entities used by the portfolio feature.
 
 /// A concise, evidence-led achievement displayed in the About section.
 class ImpactHighlight {
