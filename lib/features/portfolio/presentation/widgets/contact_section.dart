@@ -45,13 +45,15 @@ class ContactSection extends StatelessWidget {
                 foregroundColor: Colors.white,
               ),
             ),
-            OutlinedButton(
+            OutlinedButton.icon(
               onPressed: () => onOpen(PortfolioData.linkedin),
-              child: const Text('LinkedIn'),
+              icon: const Icon(Icons.work_outline_rounded, size: 17),
+              label: const Text('LinkedIn'),
             ),
-            OutlinedButton(
+            OutlinedButton.icon(
               onPressed: () => onOpen(PortfolioData.github),
-              child: const Text('GitHub'),
+              icon: const Icon(Icons.code_rounded, size: 17),
+              label: const Text('GitHub'),
             ),
           ],
         ),
@@ -70,15 +72,7 @@ class ContactSection extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                width: 36,
-                height: 36,
-                decoration: const BoxDecoration(
-                  color: Color.fromARGB(48, 255, 255, 255),
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(Icons.call_rounded, size: 17),
-              ),
+              const Icon(Icons.call_rounded, size: 19),
               const SizedBox(width: 11),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
