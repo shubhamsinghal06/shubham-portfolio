@@ -253,7 +253,7 @@ class PortfolioData {
     ),
     Experience(
       company: 'Bread Financial',
-      role: 'Engineer 3 - Floater Tech Lead',
+      role: 'Engineer 3',
       period: '01 Jul 2025 - 31 Aug 2025',
       location: 'Bangalore (Remote)',
       achievements: [
