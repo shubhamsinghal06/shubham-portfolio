@@ -23,31 +23,30 @@ class ProjectsSectionState extends State<ProjectsSection> {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
-      final width = constraints.maxWidth;
-      final columns = width >= 500 ? 3 : 2;
+      final compact = constraints.maxWidth < 650;
+      final cardWidth = compact ? 286.0 : 330.0;
 
-      // This section is part of the page's outer scroll view. A nested,
-      // shrink-wrapped GridView creates a second viewport and has to measure
-      // its full contents. A Wrap preserves the same grid geometry without
-      // the extra viewport/layout pass.
-      const spacing = 14.0;
-      final aspectRatio = width >= 900 ? 2.0 : 1.4;
-      final tileWidth = (width - spacing * (columns - 1)) / columns;
-      final tileHeight = tileWidth / aspectRatio;
-
-      return Wrap(
-        spacing: spacing,
-        runSpacing: spacing,
-        children: PortfolioData.projects.map((project) {
-          return SizedBox(
-            width: tileWidth,
-            height: tileHeight,
-            child: _ProjectCard(
-              project: project,
-              onTap: () => _showProjectDetails(context, project),
-            ),
-          );
-        }).toList(),
+      // A horizontal lazy list avoids the eager Wrap/grid layout and lets
+      // each card use a compact, content-focused design instead of an
+      // aspect-ratio-derived tile height.
+      return SizedBox(
+        height: 190,
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.only(right: 20, bottom: 8, top: 2),
+          itemCount: PortfolioData.projects.length,
+          separatorBuilder: (context, index) => const SizedBox(width: 14),
+          itemBuilder: (context, index) {
+            final project = PortfolioData.projects[index];
+            return SizedBox(
+              width: cardWidth,
+              child: _ProjectCard(
+                project: project,
+                onTap: () => _showProjectDetails(context, project),
+              ),
+            );
+          },
+        ),
       );
     },
   );
@@ -205,13 +204,12 @@ class _ProjectCard extends StatelessWidget {
           border: Border.all(color: AppColors.line),
           borderRadius: BorderRadius.circular(14),
         ),
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            const SizedBox(height: 5),
             Row(
-              mainAxisAlignment: .spaceBetween,
               children: [
                 Expanded(
                   child: Text(
@@ -225,25 +223,26 @@ class _ProjectCard extends StatelessWidget {
                     ),
                   ),
                 ),
+                const SizedBox(width: 8),
                 const Icon(
                   Icons.arrow_outward_rounded,
                   color: AppColors.muted,
-                  size: 18,
+                  size: 17,
                 ),
               ],
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 9),
             Text(
               project.description,
-              maxLines: 2,
+              maxLines: 3,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
                 color: AppColors.muted,
                 fontSize: 12,
-                height: 1.4,
+                height: 1.45,
               ),
             ),
-            const SizedBox(height: 6),
+            const Spacer(),
             Text(
               project.highlight,
               maxLines: 1,
