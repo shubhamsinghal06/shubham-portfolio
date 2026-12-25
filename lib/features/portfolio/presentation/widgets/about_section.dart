@@ -135,18 +135,18 @@ class _EditorialBio extends StatelessWidget {
         const TextSpan(text: ', alongside recognition from the '),
         TextSpan(
           text: 'UK CEO',
-          style: GoogleFonts.dmSans(
+          style: GoogleFonts.caveat(
             color: _forest,
-            fontSize: 16,
+            fontSize: 21,
             fontWeight: FontWeight.w700,
           ),
         ),
         const TextSpan(text: ' and '),
         TextSpan(
           text: 'Cognizant CEO',
-          style: GoogleFonts.dmSans(
+          style: GoogleFonts.caveat(
             color: _forest,
-            fontSize: 16,
+            fontSize: 21,
             fontWeight: FontWeight.w700,
           ),
         ),
