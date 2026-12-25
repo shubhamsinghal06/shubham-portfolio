@@ -14,223 +14,319 @@ class ExperienceSection extends StatefulWidget {
 }
 
 class ExperienceSectionState extends State<ExperienceSection> {
+  Experience? _expandedExperience;
+
   void openCompany(String company, {String? role}) {
-    final index = PortfolioData.experiences.indexWhere((job) =>
-        job.company == company && (role == null || job.role == role));
+    final index = PortfolioData.experiences.indexWhere(
+      (job) => job.company == company && (role == null || job.role == role),
+    );
     if (index < 0) return;
-    setState(() => _expandedIndex = index);
+    setState(() => _expandedExperience = PortfolioData.experiences[index]);
   }
-  int _expandedIndex = -1;
+
+  List<_CompanyExperienceGroup> _groupExperiences() {
+    final groups = <String, List<Experience>>{};
+    for (final job in PortfolioData.experiences) {
+      groups.putIfAbsent(job.company, () => []).add(job);
+    }
+    return groups.entries
+        .map((entry) => _CompanyExperienceGroup(entry.key, entry.value))
+        .toList();
+  }
 
   @override
-  Widget build(BuildContext context) => Column(
-    children: PortfolioData.experiences.asMap().entries.map((entry) {
-      final index = entry.key;
-      final job = entry.value;
-      final isExpanded = _expandedIndex == index;
-      final isLast = index == PortfolioData.experiences.length - 1;
+  Widget build(BuildContext context) {
+    final groups = _groupExperiences();
 
-      return Padding(
-        padding: EdgeInsets.only(bottom: isLast ? 0 : 12),
-        child: Container(
-          decoration: BoxDecoration(
-            color: AppColors.paper,
-            border: Border.all(color: AppColors.line),
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Material(
-            color: Colors.transparent,
-            borderRadius: BorderRadius.circular(14),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(14),
-              onTap: () => setState(() {
-                _expandedIndex = isExpanded ? -1 : index;
-              }),
-              child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(top: 2),
-                          child: _CompanyLogo(
-                            logoUrl:
-                                PortfolioData.companyLogoUrls[job.company] ??
-                                PortfolioData.defaultCompanyLogoUrl,
-                          ),
+    return Column(
+      children: groups.asMap().entries.map((entry) {
+        final index = entry.key;
+        final group = entry.value;
+        return Padding(
+          padding: EdgeInsets.only(bottom: index == groups.length - 1 ? 0 : 12),
+          child: _buildCompanyCard(context, group),
+        );
+      }).toList(),
+    );
+  }
+
+  Widget _buildCompanyCard(
+    BuildContext context,
+    _CompanyExperienceGroup group,
+  ) {
+    // Experience entries are ordered newest first.
+    final earliestStart = group.roles.last.period.split(' - ').first;
+    final latestEnd = group.roles.first.period.split(' - ').last;
+    final isMultiRole = group.roles.length > 1;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.paper,
+        border: Border.all(color: AppColors.line),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                _CompanyLogo(
+                  logoUrl: PortfolioData.companyLogoUrls[group.company] ??
+                      PortfolioData.defaultCompanyLogoUrl,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        group.company,
+                        style: const TextStyle(
+                          color: AppColors.ink,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
                         ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                job.company,
-                                style: const TextStyle(
-                                  color: AppColors.ink,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                              const SizedBox(height: 5),
-                              Text(
-                                job.role,
-                                style: const TextStyle(
-                                  color: AppColors.accent,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              const SizedBox(height: 5),
-                              Wrap(
-                                crossAxisAlignment: WrapCrossAlignment.center,
-                                spacing: 3,
-                                runSpacing: 3,
-                                children: [
-                                  _buildCopyableDate(
-                                    context,
-                                    job.period.split(' - ').first,
-                                    'start',
-                                  ),
-                                  const Text(
-                                    ' - ',
-                                    style: TextStyle(
-                                      color: AppColors.muted,
-                                      fontSize: 11,
-                                    ),
-                                  ),
-                                  _buildCopyableDate(
-                                    context,
-                                    job.period.split(' - ').last,
-                                    'end',
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 5),
-                              Text(
-                                job.location,
-                                style: const TextStyle(
-                                  color: AppColors.muted,
-                                  fontSize: 11,
-                                ),
-                              ),
-                            ],
+                      ),
+                      const SizedBox(height: 4),
+                      Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 3,
+                        children: [
+                          _buildCopyableDate(context, earliestStart, 'start'),
+                          const Text(
+                            ' - ',
+                            style: TextStyle(
+                              color: AppColors.muted,
+                              fontSize: 11,
+                            ),
                           ),
-                        ),
-                        SizedBox(
-                          width: 30,
-                          height: 30,
-                          child: IconButton(
-                            tooltip: 'Copy achievements',
-                            onPressed: () => _copyAchievements(context, job),
-                            icon: const Icon(Icons.copy_rounded, size: 15),
+                          _buildCopyableDate(context, latestEnd, 'end'),
+                        ],
+                      ),
+                      if (isMultiRole) ...[
+                        const SizedBox(height: 4),
+                        Text(
+                          '${group.roles.length} roles · Career progression',
+                          style: const TextStyle(
                             color: AppColors.accent,
-                            padding: EdgeInsets.zero,
-                            constraints: const BoxConstraints.tightFor(
-                              width: 30,
-                              height: 30,
-                            ),
-                            visualDensity: VisualDensity.standard,
-                          ),
-                        ),
-                        SizedBox(
-                          width: 30,
-                          height: 30,
-                          child: Center(
-                            child: AnimatedRotation(
-                              turns: isExpanded ? 0.5 : 0,
-                              duration: const Duration(milliseconds: 220),
-                              child: const Icon(
-                                Icons.keyboard_arrow_down_rounded,
-                                color: AppColors.muted,
-                                size: 22,
-                              ),
-                            ),
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ],
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            ...group.roles.asMap().entries.map((entry) {
+              final roleIndex = entry.key;
+              final job = entry.value;
+              final isExpanded = identical(_expandedExperience, job);
+              final isLastRole = roleIndex == group.roles.length - 1;
+
+              return Column(
+                children: [
+                  _buildRole(context, job, isExpanded),
+                  if (!isLastRole) ...[
+                    Padding(
+                      padding: const EdgeInsets.only(
+                        left: 10,
+                        top: 9,
+                        bottom: 9,
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 2,
+                            height: 15,
+                            decoration: BoxDecoration(
+                              color: AppColors.line,
+                              borderRadius: BorderRadius.circular(2),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          const Expanded(
+                            child: Divider(height: 1, color: AppColors.line),
+                          ),
+                        ],
+                      ),
                     ),
-                    AnimatedSize(
-                      duration: const Duration(milliseconds: 260),
-                      curve: Curves.easeInOutCubic,
-                      alignment: Alignment.topCenter,
-                      child: isExpanded
-                          ? Padding(
-                              padding: const EdgeInsets.only(top: 13),
-                              child: Column(
+                  ],
+                ],
+              );
+            }),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildRole(BuildContext context, Experience job, bool isExpanded) {
+    final dates = job.period.split(' - ');
+
+    return InkWell(
+      onTap: () => setState(() {
+        _expandedExperience = isExpanded ? null : job;
+      }),
+      borderRadius: BorderRadius.circular(8),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 2),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Icon(
+                    Icons.circle,
+                    size: 8,
+                    color: isExpanded ? AppColors.accent : AppColors.muted,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        job.role,
+                        style: TextStyle(
+                          color: isExpanded ? AppColors.accent : AppColors.ink,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 3,
+                        runSpacing: 3,
+                        children: [
+                          _buildCopyableDate(context, dates.first, 'start'),
+                          const Text(
+                            ' - ',
+                            style: TextStyle(
+                              color: AppColors.muted,
+                              fontSize: 11,
+                            ),
+                          ),
+                          _buildCopyableDate(context, dates.last, 'end'),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        job.location,
+                        style: const TextStyle(
+                          color: AppColors.muted,
+                          fontSize: 10,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(
+                  width: 30,
+                  height: 30,
+                  child: IconButton(
+                    tooltip: 'Copy achievements',
+                    onPressed: () => _copyAchievements(context, job),
+                    icon: const Icon(Icons.copy_rounded, size: 14),
+                    color: AppColors.accent,
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints.tightFor(
+                      width: 30,
+                      height: 30,
+                    ),
+                    visualDensity: VisualDensity.standard,
+                  ),
+                ),
+                SizedBox(
+                  width: 26,
+                  height: 30,
+                  child: Center(
+                    child: AnimatedRotation(
+                      turns: isExpanded ? 0.5 : 0,
+                      duration: const Duration(milliseconds: 220),
+                      child: const Icon(
+                        Icons.keyboard_arrow_down_rounded,
+                        color: AppColors.muted,
+                        size: 22,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 260),
+              curve: Curves.easeInOutCubic,
+              alignment: Alignment.topCenter,
+              child: isExpanded
+                  ? Padding(
+                      padding: const EdgeInsets.only(left: 20, top: 12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Divider(height: 1, color: AppColors.line),
+                          const SizedBox(height: 12),
+                          const Text(
+                            'KEY CONTRIBUTIONS',
+                            style: TextStyle(
+                              color: AppColors.muted,
+                              fontSize: 9,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1.1,
+                            ),
+                          ),
+                          const SizedBox(height: 9),
+                          ...job.achievements.map(
+                            (item) => Padding(
+                              padding: const EdgeInsets.only(bottom: 8),
+                              child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Divider(
-                                    height: 1,
-                                    color: AppColors.line,
-                                  ),
-                                  const SizedBox(height: 12),
-                                  Row(
-                                    children: [
-                                      const Expanded(
-                                        child: Text(
-                                          'KEY CONTRIBUTIONS',
-                                          style: TextStyle(
-                                            color: AppColors.muted,
-                                            fontSize: 9,
-                                            fontWeight: FontWeight.w800,
-                                            letterSpacing: 1.1,
-                                          ),
-                                        ),
+                                  const Padding(
+                                    padding: EdgeInsets.only(top: 1),
+                                    child: Text(
+                                      '•',
+                                      style: TextStyle(
+                                        color: AppColors.accent,
+                                        fontSize: 14,
                                       ),
-                                    ],
+                                    ),
                                   ),
-                                  ...job.achievements.map(
-                                    (item) => Padding(
-                                      padding: const EdgeInsets.only(
-                                        bottom: 8,
-                                      ),
-                                      child: Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          const Padding(
-                                            padding: EdgeInsets.only(top: 1),
-                                            child: Text(
-                                              '•',
-                                              style: TextStyle(
-                                                color: AppColors.accent,
-                                                fontSize: 14,
-                                              ),
-                                            ),
-                                          ),
-                                          const SizedBox(width: 9),
-                                          Expanded(
-                                            child: Text(
-                                              item,
-                                              style: const TextStyle(
-                                                color: AppColors.muted,
-                                                fontSize: 12,
-                                                height: 1.55,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
+                                  const SizedBox(width: 9),
+                                  Expanded(
+                                    child: Text(
+                                      item,
+                                      style: const TextStyle(
+                                        color: AppColors.muted,
+                                        fontSize: 12,
+                                        height: 1.55,
                                       ),
                                     ),
                                   ),
                                 ],
                               ),
-                            )
-                          : const SizedBox.shrink(),
-                    ),
-                  ],
-                ),
-              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  : const SizedBox.shrink(),
             ),
-          ),
+          ],
         ),
-      );
-    }).toList(),
-  );
+      ),
+    );
+  }
 
   Future<void> _copyAchievements(BuildContext context, Experience job) async {
     final paragraph = job.achievements
@@ -305,6 +401,13 @@ class ExperienceSectionState extends State<ExperienceSection> {
     if (month == null) return date;
     return '${parts[0].padLeft(2, '0')}/$month/${parts[2]}';
   }
+}
+
+class _CompanyExperienceGroup {
+  const _CompanyExperienceGroup(this.company, this.roles);
+
+  final String company;
+  final List<Experience> roles;
 }
 
 class _CompanyLogo extends StatelessWidget {
