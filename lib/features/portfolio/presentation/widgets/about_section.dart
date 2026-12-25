@@ -132,9 +132,25 @@ class _EditorialBio extends StatelessWidget {
             fontWeight: FontWeight.w800,
           ),
         ),
-        const TextSpan(
-          text: ', alongside recognition from the UK CEO and Cognizant CEO.',
+        const TextSpan(text: ', alongside recognition from the '),
+        TextSpan(
+          text: 'UK CEO',
+          style: GoogleFonts.playfairDisplay(
+            color: _forest,
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+          ),
         ),
+        const TextSpan(text: ' and '),
+        TextSpan(
+          text: 'Cognizant CEO',
+          style: GoogleFonts.playfairDisplay(
+            color: _forest,
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const TextSpan(text: '.'),
       ],
     ),
   );
