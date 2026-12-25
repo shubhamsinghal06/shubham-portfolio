@@ -19,45 +19,42 @@ class ExperienceSection extends StatelessWidget {
           builder: (context, constraints) {
             final timelineTop = constraints.maxWidth < 600 ? 16.0 : 7.0;
 
-            return IntrinsicHeight(
-              child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SizedBox(
-                width: 18,
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    Positioned(
-                      left: 4,
-                      top: timelineTop,
-                      bottom: isLast ? 0 : -25,
-                      child: Container(
-                        width: 1.5,
-                        color: AppColors.line,
-                      ),
-                    ),
-                    Positioned(
-                      left: 0,
-                      top: timelineTop,
-                      child: Container(
-                        width: 10,
-                        height: 10,
-                        decoration: BoxDecoration(
-                          color: AppColors.accent,
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: AppColors.paper,
-                            width: 2,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
+            // Paint the timeline independently of the content height so
+            // we can avoid IntrinsicHeight's extra measurement pass per job.
+            return Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned(
+                  left: 4,
+                  top: timelineTop,
+                  bottom: isLast ? 0 : -25,
+                  child: Container(
+                    width: 1.5,
+                    color: AppColors.line,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
+                Positioned(
+                  left: 0,
+                  top: timelineTop,
+                  child: Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: AppColors.accent,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: AppColors.paper,
+                        width: 2,
+                      ),
+                    ),
+                  ),
+                ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(width: 18),
+                    const SizedBox(width: 10),
+                    Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -165,10 +162,10 @@ class ExperienceSection extends StatelessWidget {
                     ),
                   ],
                 ),
+                  ),
+                ],
               ),
-              ],
-            ),
-          );
+            );
           },
         ),
       );
