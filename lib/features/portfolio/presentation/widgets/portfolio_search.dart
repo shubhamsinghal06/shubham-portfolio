@@ -136,7 +136,7 @@ class _PortfolioSearchDialogState extends State<PortfolioSearchDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final terms = _query.trim().toLowerCase().split(RegExp(r'\\s+'))
+    final terms = _query.trim().toLowerCase().split(RegExp(r'\s+'))
       ..removeWhere((term) => term.isEmpty);
     final matches = terms.isEmpty
         ? <PortfolioSearchEntry>[]
