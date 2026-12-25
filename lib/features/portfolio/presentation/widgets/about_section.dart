@@ -85,7 +85,7 @@ class _EditorialBio extends StatelessWidget {
           text: 'dependable, intuitive',
           style: GoogleFonts.spaceGrotesk(
             color: _forest,
-            fontSize: 15.5,
+            fontSize: 16.5,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -96,17 +96,18 @@ class _EditorialBio extends StatelessWidget {
           text: 'Flutter, Swift, and Kotlin',
           style: GoogleFonts.manrope(
             color: _forest,
-            fontSize: 14,
+            fontSize: 14.5,
             fontWeight: FontWeight.w700,
           ),
         ),
         const TextSpan(text: '. Across '),
         TextSpan(
           text: '8+ years',
-          style: GoogleFonts.playfairDisplay(
+          style: GoogleFonts.spaceGrotesk(
             color: _brass,
-            fontSize: 18,
-            fontWeight: FontWeight.w700,
+            fontSize: 22,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.6,
           ),
         ),
         const TextSpan(
@@ -116,7 +117,7 @@ class _EditorialBio extends StatelessWidget {
           text: 'accessible, polished digital experiences',
           style: GoogleFonts.spaceGrotesk(
             color: _forest,
-            fontSize: 15.5,
+            fontSize: 16,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -127,7 +128,7 @@ class _EditorialBio extends StatelessWidget {
           text: 'Hall of Fame Award (2025)',
           style: GoogleFonts.manrope(
             color: _brass,
-            fontSize: 14.5,
+            fontSize: 15,
             fontWeight: FontWeight.w800,
           ),
         ),
