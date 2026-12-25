@@ -9,7 +9,6 @@ class HeroSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context).textTheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -38,28 +37,7 @@ class HeroSection extends StatelessWidget {
             height: 1.05,
           ),
         ),
-        const SizedBox(height: 14),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 700),
-          child: Text(
-            'I build thoughtful mobile experiences, scalable apps and developer-friendly SDKs.',
-            style: theme.headlineSmall?.copyWith(
-              color: AppColors.ink,
-              fontWeight: FontWeight.w500,
-              height: 1.35,
-              letterSpacing: -0.5,
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 680),
-          child: Text(
-            PortfolioData.tagline,
-            style: theme.bodyLarge?.copyWith(color: AppColors.muted, height: 1.75),
-          ),
-        ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 28),
         Row(
           children: [
             Expanded(

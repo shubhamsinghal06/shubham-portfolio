@@ -2,9 +2,15 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/app_colors.dart';
 
 class PortfolioHeader extends StatelessWidget {
-  const PortfolioHeader({super.key, required this.onNavigate, required this.onSearch});
+  const PortfolioHeader({
+    super.key,
+    required this.onNavigate,
+    required this.onSearch,
+    this.horizontalPadding = 24,
+  });
   final ValueChanged<String> onNavigate;
   final VoidCallback onSearch;
+  final double horizontalPadding;
 
   // The shared section labels used by both desktop and mobile navigation.
   static const items = [
@@ -30,7 +36,10 @@ class PortfolioHeader extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 920),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+            padding: EdgeInsets.symmetric(
+              horizontal: horizontalPadding,
+              vertical: 12,
+            ),
             child: LayoutBuilder(
               builder: (context, constraints) {
                 final compact = constraints.maxWidth < 650;

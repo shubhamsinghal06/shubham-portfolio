@@ -33,6 +33,9 @@ jobs:
       - name: Get dependencies
         run: flutter pub get
 
+      - name: Analyze Dart code
+        run: dart analyze
+
       - name: Inject deployment version
         run: sed -i "s/__PORTFOLIO_BUILD_VERSION__/${GITHUB_SHA}/g" web/index.html
 
