@@ -165,6 +165,7 @@ class ExperienceSection extends StatelessWidget {
                   ),
                 ],
               ),
+              ],
             );
           },
         ),
