@@ -139,9 +139,22 @@ class HeroSection extends StatelessWidget {
             TextLink('LinkedIn', () => onOpen(PortfolioData.linkedin)),
             TextLink('GitHub', () => onOpen(PortfolioData.github)),
             TextLink('Email', () => onOpen('mailto:${PortfolioData.email}')),
-            Text(
-              PortfolioData.location,
-              style: const TextStyle(color: AppColors.muted, fontSize: 12),
+          ],
+        ),
+        const SizedBox(height: 11),
+        Row(
+          children: [
+            const Icon(
+              Icons.location_on_outlined,
+              size: 15,
+              color: AppColors.muted,
+            ),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Text(
+                PortfolioData.location,
+                style: const TextStyle(color: AppColors.muted, fontSize: 12),
+              ),
             ),
           ],
         ),
