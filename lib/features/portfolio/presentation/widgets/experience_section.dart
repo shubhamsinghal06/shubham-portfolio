@@ -113,25 +113,35 @@ class _ExperienceSectionState extends State<ExperienceSection> {
                             ],
                           ),
                         ),
-                        IconButton(
-                          tooltip: 'Copy achievements',
-                          onPressed: () => _copyAchievements(context, job),
-                          icon: const Icon(Icons.copy_rounded, size: 15),
-                          color: AppColors.accent,
-                          padding: const EdgeInsets.all(4),
-                          constraints: const BoxConstraints(
-                            minWidth: 30,
-                            minHeight: 30,
+                        SizedBox(
+                          width: 30,
+                          height: 30,
+                          child: IconButton(
+                            tooltip: 'Copy achievements',
+                            onPressed: () => _copyAchievements(context, job),
+                            icon: const Icon(Icons.copy_rounded, size: 15),
+                            color: AppColors.accent,
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints.tightFor(
+                              width: 30,
+                              height: 30,
+                            ),
+                            visualDensity: VisualDensity.standard,
                           ),
-                          visualDensity: VisualDensity.compact,
                         ),
-                        AnimatedRotation(
-                          turns: isExpanded ? 0.5 : 0,
-                          duration: const Duration(milliseconds: 220),
-                          child: const Icon(
-                            Icons.keyboard_arrow_down_rounded,
-                            color: AppColors.muted,
-                            size: 22,
+                        SizedBox(
+                          width: 30,
+                          height: 30,
+                          child: Center(
+                            child: AnimatedRotation(
+                              turns: isExpanded ? 0.5 : 0,
+                              duration: const Duration(milliseconds: 220),
+                              child: const Icon(
+                                Icons.keyboard_arrow_down_rounded,
+                                color: AppColors.muted,
+                                size: 22,
+                              ),
+                            ),
                           ),
                         ),
                       ],
