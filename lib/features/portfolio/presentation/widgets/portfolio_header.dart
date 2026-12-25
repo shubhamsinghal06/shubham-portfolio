@@ -2,8 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/app_colors.dart';
 
 class PortfolioHeader extends StatelessWidget {
-  const PortfolioHeader({super.key, required this.onNavigate});
+  const PortfolioHeader({super.key, required this.onNavigate, required this.onSearch});
   final ValueChanged<String> onNavigate;
+  final VoidCallback onSearch;
 
   // The shared section labels used by both desktop and mobile navigation.
   static const items = [
@@ -48,6 +49,11 @@ class PortfolioHeader extends StatelessWidget {
                       ),
                     ),
                     const Spacer(),
+                    IconButton(
+                      tooltip: 'Search portfolio (Ctrl+F / ⌘F)',
+                      onPressed: onSearch,
+                      icon: const Icon(Icons.search_rounded, color: AppColors.ink),
+                    ),
                     if (compact)
                       PopupMenuButton<String>(
                         tooltip: 'Navigate',

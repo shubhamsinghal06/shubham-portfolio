@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -14,6 +15,7 @@ import '../widgets/projects_section.dart';
 import '../widgets/recognition_section.dart';
 import '../widgets/recommendations_section.dart';
 import '../widgets/skills_section.dart';
+import '../widgets/portfolio_search.dart';
 
 class PortfolioPage extends StatefulWidget {
   const PortfolioPage({super.key});
@@ -24,6 +26,7 @@ class PortfolioPage extends StatefulWidget {
 
 class _PortfolioPageState extends State<PortfolioPage> {
   final _scrollController = ScrollController();
+  final _keyboardFocusNode = FocusNode();
   final _scrollContentKey = GlobalKey();
   VoidCallback? _collapseExpandedRecommendation;
 
@@ -32,6 +35,27 @@ class _PortfolioPageState extends State<PortfolioPage> {
   final _keys = <String, GlobalKey>{
     for (final label in PortfolioHeader.items) label: GlobalKey(),
   };
+
+  void _openSearch() async {
+    final result = await showDialog<PortfolioSearchEntry>(
+      context: context,
+      barrierColor: AppColors.ink.withValues(alpha: 0.38),
+      builder: (_) => const PortfolioSearchDialog(),
+    );
+    if (!mounted || result == null) return;
+    _navigate(result.section);
+  }
+
+  KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
+    if (event is KeyDownEvent &&
+        event.logicalKey == LogicalKeyboardKey.keyF &&
+        (HardwareKeyboard.instance.isControlPressed ||
+            HardwareKeyboard.instance.isMetaPressed)) {
+      _openSearch();
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
+  }
 
   void _navigate(String label) {
     final target = _keys[label]?.currentContext;
@@ -65,6 +89,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
 
   @override
   void dispose() {
+    _keyboardFocusNode.dispose();
     _scrollController.dispose();
     super.dispose();
   }
@@ -80,14 +105,18 @@ class _PortfolioPageState extends State<PortfolioPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.paper,
-      body: SafeArea(
+      body: Focus(
+        autofocus: true,
+        focusNode: _keyboardFocusNode,
+        onKeyEvent: _handleKeyEvent,
+        child: SafeArea(
         top: true,
         bottom: MediaQuery.sizeOf(context).width >= 650,
         child: LayoutBuilder(
         builder: (context, constraints) => Column(
           children: [
             if (MediaQuery.sizeOf(context).width >= 650)
-              PortfolioHeader(onNavigate: _navigate),
+              PortfolioHeader(onNavigate: _navigate, onSearch: _openSearch),
             Expanded(
               child: Listener(
                 // The expanded recommendation is an overlay. Taps outside it
@@ -111,7 +140,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               if (MediaQuery.sizeOf(context).width < 650) ...[
-                                PortfolioHeader(onNavigate: _navigate),
+                                PortfolioHeader(onNavigate: _navigate, onSearch: _openSearch),
                                 const SizedBox(height: 24),
                               ],
                               HeroSection(onNavigate: _navigate, onOpen: _open),
@@ -205,6 +234,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
             ),
           ],
         ),
+      ),
       ),
       ),
       bottomNavigationBar: MediaQuery.sizeOf(context).width < 650
