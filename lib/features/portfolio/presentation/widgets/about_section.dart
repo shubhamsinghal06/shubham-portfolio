@@ -96,7 +96,7 @@ class _ImpactCard extends StatelessWidget {
             color: const Color(0xFFF2F0E7),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Icon(item.icon, size: 17, color: const Color(0xFF8A7139)),
+          child: Icon(_iconFor(item.icon), size: 17, color: const Color(0xFF8A7139)),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -166,3 +166,17 @@ class _ImpactMetric extends StatelessWidget {
     ),
   );
 }
+
+IconData _iconFor(String name) {
+  switch (name) {
+    case 'trophy':
+      return Icons.emoji_events_outlined;
+    case 'verified':
+      return Icons.verified_outlined;
+    case 'speed':
+      return Icons.speed_rounded;
+    default:
+      return Icons.workspace_premium_outlined;
+  }
+}
+
