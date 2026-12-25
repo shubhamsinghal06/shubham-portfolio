@@ -45,9 +45,12 @@ class _ExperienceSectionState extends State<ExperienceSection> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        _CompanyLogo(company: job.company),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 2),
+                          child: _CompanyLogo(company: job.company),
+                        ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Column(
@@ -61,13 +64,46 @@ class _ExperienceSectionState extends State<ExperienceSection> {
                                   fontWeight: FontWeight.w800,
                                 ),
                               ),
-                              const SizedBox(height: 3),
+                              const SizedBox(height: 5),
                               Text(
                                 job.role,
                                 style: const TextStyle(
                                   color: AppColors.accent,
                                   fontSize: 12,
                                   fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              const SizedBox(height: 5),
+                              Wrap(
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                spacing: 3,
+                                runSpacing: 3,
+                                children: [
+                                  _buildCopyableDate(
+                                    context,
+                                    job.period.split(' - ').first,
+                                    'start',
+                                  ),
+                                  const Text(
+                                    ' - ',
+                                    style: TextStyle(
+                                      color: AppColors.muted,
+                                      fontSize: 11,
+                                    ),
+                                  ),
+                                  _buildCopyableDate(
+                                    context,
+                                    job.period.split(' - ').last,
+                                    'end',
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 5),
+                              Text(
+                                job.location,
+                                style: const TextStyle(
+                                  color: AppColors.muted,
+                                  fontSize: 11,
                                 ),
                               ),
                             ],
@@ -95,48 +131,6 @@ class _ExperienceSectionState extends State<ExperienceSection> {
                           ),
                         ),
                       ],
-                    ),
-                    const SizedBox(height: 10),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 54),
-                      child: Wrap(
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        spacing: 5,
-                        runSpacing: 4,
-                        children: [
-                          _buildCopyableDate(
-                            context,
-                            job.period.split(' - ').first,
-                            'start',
-                          ),
-                          const Text(
-                            ' - ',
-                            style: TextStyle(
-                              color: AppColors.muted,
-                              fontSize: 11,
-                            ),
-                          ),
-                          _buildCopyableDate(
-                            context,
-                            job.period.split(' - ').last,
-                            'end',
-                          ),
-                          const Text(
-                            '·',
-                            style: TextStyle(
-                              color: AppColors.line,
-                              fontSize: 13,
-                            ),
-                          ),
-                          Text(
-                            job.location,
-                            style: const TextStyle(
-                              color: AppColors.muted,
-                              fontSize: 11,
-                            ),
-                          ),
-                        ],
-                      ),
                     ),
                     AnimatedSize(
                       duration: const Duration(milliseconds: 260),
