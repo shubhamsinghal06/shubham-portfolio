@@ -169,6 +169,7 @@ class _RecommendationSnapPhysics extends ScrollPhysics {
 
 class _RecommendationCard extends StatefulWidget {
   const _RecommendationCard({
+    super.key,
     required this.recommendation,
     required this.width,
     required this.carouselItemExtent,

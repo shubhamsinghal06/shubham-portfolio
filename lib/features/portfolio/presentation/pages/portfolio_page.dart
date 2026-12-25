@@ -148,9 +148,11 @@ class _PortfolioPageState extends State<PortfolioPage> {
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 920),
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 24,
-                            vertical: 34,
+                          padding: EdgeInsets.only(
+                            left: 24,
+                            right: 24,
+                            top: MediaQuery.sizeOf(context).width < 650 ? 0 : 34,
+                            bottom: 34,
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
