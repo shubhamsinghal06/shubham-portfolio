@@ -31,75 +31,71 @@ class ContactSection extends StatelessWidget {
           'I would be happy to connect and talk about mobile engineering, product development or collaboration.',
           style: TextStyle(color: AppColors.muted, height: 1.65, fontSize: 13),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 18),
+        SizedBox(
+          width: double.infinity,
+          child: FilledButton.icon(
+            onPressed: () => onOpen('mailto:${PortfolioData.email}'),
+            icon: const Icon(Icons.mail_outline_rounded, size: 18),
+            label: Text(PortfolioData.email),
+            style: FilledButton.styleFrom(
+              backgroundColor: AppColors.ink,
+              foregroundColor: Colors.white,
+              alignment: Alignment.centerLeft,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
         Wrap(
           spacing: 9,
           runSpacing: 9,
           children: [
-            FilledButton.icon(
-              onPressed: () => onOpen('mailto:${PortfolioData.email}'),
-              icon: const Icon(Icons.mail_outline, size: 17),
-              label: Text(PortfolioData.email),
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.ink,
-                foregroundColor: Colors.white,
+            OutlinedButton.icon(
+              onPressed: () => onOpen(
+                'tel:${PortfolioData.phone.replaceAll(RegExp(r'[^0-9+]'), '')}',
+              ),
+              icon: const Icon(Icons.call_rounded, size: 17),
+              label: const Text('Call me'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.ink,
+                side: const BorderSide(color: AppColors.line),
+                padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
               ),
             ),
             OutlinedButton.icon(
               onPressed: () => onOpen(PortfolioData.linkedin),
               icon: const Icon(Icons.work_outline_rounded, size: 17),
               label: const Text('LinkedIn'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.ink,
+                side: const BorderSide(color: AppColors.line),
+                padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
             ),
             OutlinedButton.icon(
               onPressed: () => onOpen(PortfolioData.github),
               icon: const Icon(Icons.code_rounded, size: 17),
               label: const Text('GitHub'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.ink,
+                side: const BorderSide(color: AppColors.line),
+                padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
             ),
           ],
-        ),
-        const SizedBox(height: 14),
-        FilledButton(
-          onPressed: () => onOpen(
-            'tel:${PortfolioData.phone.replaceAll(RegExp(r'[^0-9+]'), '')}',
-          ),
-          style: FilledButton.styleFrom(
-            backgroundColor: AppColors.accent,
-            foregroundColor: Colors.white,
-            elevation: 0,
-            padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 14),
-            shape: const StadiumBorder(),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.call_rounded, size: 19),
-              const SizedBox(width: 11),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text(
-                    'CALL ME',
-                    style: TextStyle(
-                      fontSize: 9,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.15,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    PortfolioData.phone,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(width: 13),
-              const Icon(Icons.arrow_outward_rounded, size: 15),
-            ],
-          ),
         ),
         const SizedBox(height: 12),
         Text(

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../data/portfolio_data.dart';
-import '../shared/text_link.dart';
 
 class HeroSection extends StatelessWidget {
   const HeroSection({super.key, required this.onNavigate, required this.onOpen});
@@ -131,17 +130,6 @@ class HeroSection extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 22),
-        Wrap(
-          spacing: 18,
-          runSpacing: 8,
-          children: [
-            TextLink('LinkedIn', () => onOpen(PortfolioData.linkedin)),
-            TextLink('GitHub', () => onOpen(PortfolioData.github)),
-            TextLink('Email', () => onOpen('mailto:${PortfolioData.email}')),
-          ],
-        ),
-        const SizedBox(height: 11),
         Row(
           children: [
             const Icon(
