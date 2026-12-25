@@ -8,11 +8,9 @@ class PortfolioData {
       '8+ years forging high-impact cross-platform apps & mobile SDKs with Flutter, Swift & Kotlin.';
 
   static const String bio =
-      'By day, a mobile engineer building fintech & enterprise solutions. '
-      'By night, crafting pixel-perfect experiences with Flutter, SwiftUI & Jetpack Compose. '
-      '8+ years in the trenches of fintech, insurance, e-commerce, logistics & healthcare. '
-      'Hall of Fame Award 2025. Recognized by UK CEO & Cognizant CEO. '
-      'I don\'t build apps. I protect users from bad UX.';
+      'I build dependable, intuitive mobile products and SDKs, combining cross-platform and native engineering with Flutter, Swift, and Kotlin. '
+      'Across 8+ years in fintech, insurance, e-commerce, logistics, and healthcare, I have turned complex product requirements into accessible, polished digital experiences. '
+      'My contributions have been recognised with the Hall of Fame Award (2025), alongside recognition from the UK CEO and Cognizant CEO.';
 
   static const String location = 'Sonipat, Haryana, India · Remote / Delhi NCR';
   static const String email = 'shubham61722@gmail.com';
