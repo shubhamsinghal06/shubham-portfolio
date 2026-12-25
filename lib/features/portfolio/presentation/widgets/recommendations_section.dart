@@ -61,7 +61,6 @@ class RecommendationsSectionState extends State<RecommendationsSection> {
             ? (constraints.maxWidth * 0.78).clamp(250.0, 310.0).toDouble()
             : 440.0;
         const cardGap = 16.0;
-        final itemExtent = cardWidth + cardGap;
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -71,7 +70,6 @@ class RecommendationsSectionState extends State<RecommendationsSection> {
               child: ListView.separated(
                 controller: _scrollController,
                 scrollDirection: Axis.horizontal,
-                physics: _RecommendationSnapPhysics(itemExtent: itemExtent),
                 clipBehavior: Clip.none,
                 padding: EdgeInsets.only(
                   left: 0,
@@ -91,7 +89,6 @@ class RecommendationsSectionState extends State<RecommendationsSection> {
                       key: _cardKeys[index],
                       recommendation: PortfolioData.recommendations[index],
                       width: cardWidth,
-                      carouselItemExtent: itemExtent,
                       pageScrollController: widget.pageScrollController,
                       carouselScrollController: _scrollController,
                       onExpand: widget.onRegisterCollapse,
@@ -117,62 +114,11 @@ class RecommendationsSectionState extends State<RecommendationsSection> {
   }
 }
 
-class _RecommendationSnapPhysics extends ScrollPhysics {
-  const _RecommendationSnapPhysics({required this.itemExtent, super.parent});
-
-  final double itemExtent;
-
-  @override
-  _RecommendationSnapPhysics applyTo(ScrollPhysics? ancestor) {
-    return _RecommendationSnapPhysics(
-      itemExtent: itemExtent,
-      parent: buildParent(ancestor),
-    );
-  }
-
-  @override
-  Simulation? createBallisticSimulation(
-    ScrollMetrics position,
-    double velocity,
-  ) {
-    final tolerance = toleranceFor(position);
-    if ((velocity.abs() <= tolerance.velocity) &&
-        (position.pixels - position.minScrollExtent).abs() <=
-            tolerance.distance) {
-      return null;
-    }
-
-    var page = (position.pixels / itemExtent).round();
-    if (velocity > 300) {
-      page = (position.pixels / itemExtent).floor() + 1;
-    } else if (velocity < -300) {
-      page = (position.pixels / itemExtent).ceil() - 1;
-    }
-
-    final target = (page * itemExtent)
-        .clamp(position.minScrollExtent, position.maxScrollExtent)
-        .toDouble();
-
-    if ((target - position.pixels).abs() <= tolerance.distance) {
-      return null;
-    }
-
-    return ScrollSpringSimulation(
-      SpringDescription(mass: 1, stiffness: 180, damping: 24),
-      position.pixels,
-      target,
-      velocity,
-      tolerance: tolerance,
-    );
-  }
-}
-
 class _RecommendationCard extends StatefulWidget {
   const _RecommendationCard({
     super.key,
     required this.recommendation,
     required this.width,
-    required this.carouselItemExtent,
     required this.pageScrollController,
     required this.carouselScrollController,
     required this.onExpand,
@@ -181,7 +127,6 @@ class _RecommendationCard extends StatefulWidget {
 
   final Recommendation recommendation;
   final double width;
-  final double carouselItemExtent;
   final ScrollController pageScrollController;
   final ScrollController carouselScrollController;
   final ValueChanged<VoidCallback> onExpand;
@@ -209,20 +154,6 @@ class _RecommendationCardState extends State<_RecommendationCard> {
   void _collapse() {
     _overlayController.hide();
     widget.onCollapse();
-  }
-
-  void _snapCarouselToNearestCard() {
-    final controller = widget.carouselScrollController;
-    if (!controller.hasClients) return;
-
-    final position = controller.position;
-    final target = (position.pixels / widget.carouselItemExtent).round() *
-        widget.carouselItemExtent;
-    controller.animateTo(
-      target.clamp(position.minScrollExtent, position.maxScrollExtent).toDouble(),
-      duration: const Duration(milliseconds: 260),
-      curve: Curves.easeOutCubic,
-    );
   }
 
   @override
@@ -256,10 +187,7 @@ class _RecommendationCardState extends State<_RecommendationCard> {
                   controller.position.pointerScroll(-details.delta.dx);
                 }
               },
-              onHorizontalDragEnd: (_) {
-                _snapCarouselToNearestCard();
-                _collapse();
-              },
+              onHorizontalDragEnd: (_) => _collapse(),
               child: _buildCard(expanded: true),
             ),
           ),

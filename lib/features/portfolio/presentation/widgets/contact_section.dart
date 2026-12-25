@@ -64,17 +64,17 @@ class ContactSection extends StatelessWidget {
             backgroundColor: AppColors.accent,
             foregroundColor: Colors.white,
             elevation: 0,
-            padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 11),
+            padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 14),
             shape: const StadiumBorder(),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                width: 34,
-                height: 34,
+                width: 36,
+                height: 36,
                 decoration: const BoxDecoration(
-                  color: Color.fromARGB(40, 255, 255, 255),
+                  color: Color.fromARGB(48, 255, 255, 255),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(Icons.call_rounded, size: 17),
